@@ -13,8 +13,8 @@
 
 const CONFIG = {
   // Replace with your live GitHub Pages URL (no trailing slash).
-  BASE_URL: "https://YOUR_USERNAME.github.io/YOUR_REPO/data",
-  DASHBOARD_URL: "https://YOUR_USERNAME.github.io/YOUR_REPO/",
+  BASE_URL: "https://wxvol09.github.io/RRFS-MOS/data",
+  DASHBOARD_URL: "https://wxvol09.github.io/RRFS-MOS/",
   // Comma-separated email recipient(s).
   RECIPIENT: "you@example.com",
   // Stations to highlight in the email summary + MAV block.
