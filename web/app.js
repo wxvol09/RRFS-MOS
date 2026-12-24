@@ -75,11 +75,174 @@
     manifest: null,
     activeIcao: null,
     stationCache: {},
+    liveMetars: {},
+    lastMetarRefreshMs: 0,
     colorize: true,
     compareGfs: true,
     localTime: false,
     selectedCell: null,
   };
+
+  const KMH_TO_KT = 0.5399568;
+  const MS_TO_KT = 1.9438445;
+  const M_TO_FT = 3.2808399;
+  const M_TO_SM = 0.0006213712;
+
+  function convertWindToKt(obj) {
+    if (!obj || obj.value === null || obj.value === undefined) return null;
+    const unit = obj.unitCode || "";
+    if (unit.includes("km_h-1")) return Math.round(obj.value * KMH_TO_KT);
+    if (unit.includes("m_s-1")) return Math.round(obj.value * MS_TO_KT);
+    return Math.round(obj.value);
+  }
+
+  function parseNwsObservation(icao, props) {
+    if (!props) return null;
+    const raw = (props.rawMessage || "").trim();
+    const tC = props.temperature?.value;
+    const dC = props.dewpoint?.value;
+    const visM = props.visibility?.value;
+    const visSm = visM !== null && visM !== undefined ? Math.round(visM * M_TO_SM * 10) / 10 : null;
+
+    let altimHpa = props.barometricPressure?.value ? props.barometricPressure.value / 100.0 : null;
+    if (altimHpa === null && raw) {
+      const mAlt = raw.match(/\bA(\d{4})\b/);
+      if (mAlt) {
+        altimHpa = (Number(mAlt[1]) / 100.0) / 0.02952998;
+      }
+    }
+
+    let wgstKt = convertWindToKt(props.windGust);
+    if (wgstKt === null && raw) {
+      const mGust = raw.match(/\b(?:\d{3}|VRB)\d{2,3}G(\d{2,3})KT\b/);
+      if (mGust) wgstKt = Number(mGust[1]);
+    }
+
+    let ceilFt = null;
+    let cover = "CLR";
+    const rank = { CLR: 0, SKC: 0, FEW: 1, SCT: 2, BKN: 3, OVC: 4, VV: 4 };
+    let bestRank = -1;
+    const layers = Array.isArray(props.cloudLayers) ? props.cloudLayers : [];
+    for (const layer of layers) {
+      const amt = (layer.amount || "").toUpperCase();
+      const baseM = layer.base?.value;
+      const baseFt = baseM !== null && baseM !== undefined ? Math.round(baseM * M_TO_FT / 100) * 100 : null;
+      if ((rank[amt] ?? -1) > bestRank) {
+        bestRank = rank[amt];
+        cover = amt;
+      }
+      if ((amt === "BKN" || amt === "OVC" || amt === "VV") && baseFt !== null) {
+        ceilFt = ceilFt === null ? baseFt : Math.min(ceilFt, baseFt);
+      }
+    }
+    // Fallback to rawMessage sky groups if NWS cloudLayers omitted them (e.g. SCT046, BKN019).
+    if (bestRank <= 0 && raw) {
+      const reSky = /\b(FEW|SCT|BKN|OVC|VV)(\d{3})\b/g;
+      let mSky;
+      while ((mSky = reSky.exec(raw)) !== null) {
+        const amt = mSky[1];
+        const baseFt = Number(mSky[2]) * 100;
+        if ((rank[amt] ?? -1) > bestRank) {
+          bestRank = rank[amt];
+          cover = amt;
+        }
+        if (amt === "BKN" || amt === "OVC" || amt === "VV") {
+          ceilFt = ceilFt === null ? baseFt : Math.min(ceilFt, baseFt);
+        }
+      }
+    }
+
+    const cCheck = ceilFt !== null ? ceilFt : 99999;
+    const vCheck = visSm !== null ? visSm : 99;
+    let fltCat = "VFR";
+    if (cCheck < 500 || vCheck < 1.0) fltCat = "LIFR";
+    else if (cCheck < 1000 || vCheck < 3.0) fltCat = "IFR";
+    else if (cCheck <= 3000 || vCheck <= 5.0) fltCat = "MVFR";
+
+    return {
+      icao,
+      obs_time_utc: props.timestamp ? new Date(props.timestamp).toISOString().replace(".000Z", "Z") : null,
+      report_type: raw.startsWith("SPECI") ? "SPECI" : "METAR",
+      raw,
+      temp_c: tC !== null && tC !== undefined ? Math.round(tC * 10) / 10 : null,
+      temp_f: tC !== null && tC !== undefined ? Math.round((tC * 9 / 5 + 32) * 10) / 10 : null,
+      dewp_c: dC !== null && dC !== undefined ? Math.round(dC * 10) / 10 : null,
+      dewp_f: dC !== null && dC !== undefined ? Math.round((dC * 9 / 5 + 32) * 10) / 10 : null,
+      wdir: props.windDirection?.value !== null && props.windDirection?.value !== undefined ? Math.round(props.windDirection.value) : null,
+      wspd_kt: convertWindToKt(props.windSpeed),
+      wgst_kt: wgstKt,
+      visib_sm: visSm,
+      cover,
+      ceiling_ft: ceilFt,
+      flt_cat: fltCat,
+      altim_hpa: altimHpa,
+      wx_string: null,
+      _source: "live_nws",
+    };
+  }
+
+  function getLatestMetar(icao, fallbackData) {
+    const live = state.liveMetars[icao];
+    const snap = fallbackData?.metar_latest || null;
+    if (!live) return snap;
+    if (!snap || !snap.obs_time_utc) return live;
+    return new Date(live.obs_time_utc) > new Date(snap.obs_time_utc) ? live : snap;
+  }
+
+  async function refreshAllLiveMetars(manual = false) {
+    if (!state.manifest?.stations?.length) return;
+    const btn = el("refreshMetarBtn");
+    if (manual && btn) btn.textContent = "Loading…";
+
+    await Promise.allSettled(
+      state.manifest.stations.map(async (st) => {
+        try {
+          const url = `https://api.weather.gov/stations/${encodeURIComponent(st.icao)}/observations?limit=15`;
+          const resp = await fetch(url, { cache: "no-store", headers: { Accept: "application/geo+json" } });
+          if (!resp.ok) return;
+          const payload = await resp.json();
+          const features = payload.features || [];
+          // Pick the newest actual routine METAR/SPECI (non-empty rawMessage).
+          const metarFeat = features.find((f) => (f?.properties?.rawMessage || "").trim().length > 0);
+          if (metarFeat) {
+            const parsed = parseNwsObservation(st.icao, metarFeat.properties);
+            if (parsed) state.liveMetars[st.icao] = parsed;
+          }
+        } catch (err) {
+          // Non-fatal: dashboard keeps showing last valid snapshot.
+        }
+      })
+    );
+
+    state.lastMetarRefreshMs = Date.now();
+    if (manual && btn) btn.textContent = "↻ METAR";
+    if (state.activeIcao && state.stationCache[state.activeIcao]) {
+      renderTabs();
+      renderSummary(state.stationCache[state.activeIcao]);
+    }
+  }
+
+  function scheduleHourlyMetarUpdates() {
+    // Poll every 10 minutes + schedule one hit right at :56 past each hour (after :53 ASOS release).
+    setInterval(() => refreshAllLiveMetars(false), 10 * 60 * 1000);
+    const scheduleNext56 = () => {
+      const now = new Date();
+      const next = new Date(now);
+      next.setUTCMinutes(56, 30, 0);
+      if (next <= now) next.setUTCHours(next.getUTCHours() + 1);
+      setTimeout(() => {
+        refreshAllLiveMetars(false);
+        scheduleNext56();
+      }, next - now);
+    };
+    scheduleNext56();
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && Date.now() - state.lastMetarRefreshMs > 5 * 60 * 1000) {
+        refreshAllLiveMetars(false);
+      }
+    });
+  }
 
   const el = (id) => document.getElementById(id);
 
@@ -151,8 +314,10 @@
       const btn = document.createElement("button");
       btn.className = `station-tab ${st.icao === state.activeIcao ? "active" : ""}`;
       btn.type = "button";
-      const flt = st.latest_flt_cat || "";
-      const tempTxt = st.latest_temp_f !== null && st.latest_temp_f !== undefined ? `${Math.round(st.latest_temp_f)}°F` : "—";
+      const liveObs = state.liveMetars[st.icao];
+      const flt = liveObs?.flt_cat || st.latest_flt_cat || "";
+      const tempVal = liveObs?.temp_f ?? st.latest_temp_f;
+      const tempTxt = tempVal !== null && tempVal !== undefined ? `${Math.round(tempVal)}°F` : "—";
       btn.innerHTML = `
         <span class="dot ${flt ? "dot-" + flt : ""}" title="${flt || "No METAR"}"></span>
         <strong>${st.icao}</strong>
@@ -168,8 +333,20 @@
     el("stationTitle").textContent = `${data.icao} — ${data.name}, ${data.state}`;
     el("stationMeta").textContent = `${data.lat.toFixed(4)}°N, ${Math.abs(data.lon).toFixed(4)}°W · Elev ${data.elev_ft} ft (${data.elev_m} m) · TZ ${data.tz}`;
 
-    const obs = data.metar_latest;
+    const obs = getLatestMetar(data.icao, data);
     const pill = el("metarFltCat");
+    const srcChip = el("metarSourceChip");
+    if (srcChip) {
+      if (obs?._source === "live_nws") {
+        srcChip.textContent = "Live NWS";
+        srcChip.className = "chip chip-live";
+        srcChip.title = "Updated directly from api.weather.gov (auto-refreshes every hour at :56 & every 10 min)";
+      } else {
+        srcChip.textContent = "Snapshot";
+        srcChip.className = "chip";
+        srcChip.title = "From latest pipeline run snapshot";
+      }
+    }
     const stats = el("metarStats");
     stats.innerHTML = "";
 
@@ -778,6 +955,7 @@
       state.localTime = e.target.checked;
       if (state.activeIcao && state.stationCache[state.activeIcao]) renderAll(state.stationCache[state.activeIcao]);
     });
+    el("refreshMetarBtn")?.addEventListener("click", () => refreshAllLiveMetars(true));
     el("copyMavBtn").addEventListener("click", async () => {
       const d = state.stationCache[state.activeIcao];
       if (!d) return;
@@ -932,6 +1110,8 @@
       if (!manifest.stations.length) throw new Error("No stations found in manifest.");
       await selectStation(manifest.stations[0].icao);
       await loadAndRenderVerification(manifest);
+      refreshAllLiveMetars(false);
+      scheduleHourlyMetarUpdates();
     } catch (err) {
       el("loadingCard").classList.add("hidden");
       el("errorCard").textContent = err.message;

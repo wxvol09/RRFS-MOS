@@ -74,7 +74,7 @@ REFS_EXTRA_FEATURE_NAMES: list[str] = [
     "refs_prob_refc30",
 ]
 
-STATION_ORDER = ["KOQT", "KTYS", "KCSV"]
+STATION_ORDER = ["KOQT", "KTYS", "KCSV", "KPAH"]
 
 
 def _c_to_f(c: float) -> float:

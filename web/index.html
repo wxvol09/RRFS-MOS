@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RRFS MOS / DMO Guidance — East Tennessee</title>
+  <title>RRFS/REFS MOS Guidance — East TN &amp; Western KY</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -46,7 +46,11 @@
                 <h2 id="stationTitle">—</h2>
                 <div class="card-sub" id="stationMeta">—</div>
               </div>
-              <span class="flt-pill" id="metarFltCat">—</span>
+              <div class="metar-header-actions">
+                <span class="chip" id="metarSourceChip">Snapshot</span>
+                <button class="btn btn-sm" id="refreshMetarBtn" type="button" title="Fetch latest hourly METAR from api.weather.gov">↻ METAR</button>
+                <span class="flt-pill" id="metarFltCat">—</span>
+              </div>
             </div>
             <div class="metar-stats" id="metarStats"></div>
             <pre class="raw-metar" id="rawMetar">No recent METAR available.</pre>

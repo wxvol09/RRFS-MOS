@@ -18,7 +18,7 @@ const CONFIG = {
   // Comma-separated email recipient(s).
   RECIPIENT: "you@example.com",
   // Stations to highlight in the email summary + MAV block.
-  STATIONS: ["KOQT", "KTYS", "KCSV"],
+  STATIONS: ["KOQT", "KTYS", "KCSV", "KPAH"],
   // Set true to send even if cycle_utc matches the last emailed cycle (for testing).
   FORCE_SEND: false,
 };

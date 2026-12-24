@@ -178,17 +178,22 @@ def backfill_iem_metars(conn: sqlite3.Connection, stations: list[Station], start
     try:
         total_written = 0
         for w_start, w_end in target_windows:
-            cnt = conn.execute(
-                "SELECT COUNT(*) FROM iem_metar WHERE valid_utc >= ? AND valid_utc <= ?",
-                (f"{w_start}T00:00:00Z", f"{w_end}T23:59:59Z"),
-            ).fetchone()[0]
-            expected_min = 9000 if w_start == "2023-07-01" else 8500
-            if cnt >= expected_min:
-                logger.info("IEM window %s -> %s already complete (%d rows).", w_start, w_end, cnt)
+            missing_ids = []
+            for st in stations:
+                sid = st.icao[1:] if len(st.icao) == 4 and st.icao.startswith("K") else st.icao
+                cnt = conn.execute(
+                    "SELECT COUNT(*) FROM iem_metar WHERE icao = ? AND valid_utc >= ? AND valid_utc <= ?",
+                    (st.icao, f"{w_start}T00:00:00Z", f"{w_end}T23:59:59Z"),
+                ).fetchone()[0]
+                expected_min = 3000 if w_start == "2023-07-01" else 2800
+                if cnt < expected_min:
+                    missing_ids.append(sid)
+            if not missing_ids:
+                logger.info("IEM window %s -> %s already complete for all requested stations.", w_start, w_end)
                 continue
             cur = datetime.strptime(w_start, "%Y-%m-%d")
             e_dt = datetime.strptime(w_end, "%Y-%m-%d") + timedelta(days=1)
-            params: list[tuple[str, str]] = [("station", sid) for sid in iem_ids]
+            params: list[tuple[str, str]] = [("station", sid) for sid in missing_ids]
             params.extend(
                 [
                     ("data", "tmpf,dwpf,relh,drct,sknt,gust,p01i,vsby,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes"),
@@ -208,7 +213,7 @@ def backfill_iem_metars(conn: sqlite3.Connection, stations: list[Station], start
                     ("report_type", "3"),  # Routine hourly ASOS/METAR (:53)
                 ]
             )
-            logger.info("Fetching IEM ASOS %s -> %s for %s", w_start, w_end, iem_ids)
+            logger.info("Fetching IEM ASOS %s -> %s for %s", w_start, w_end, missing_ids)
             r = None
             for attempt in range(1, 5):
                 try:
@@ -537,12 +542,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-retro", action="store_true")
     parser.add_argument("--skip-refs", action="store_true")
     parser.add_argument("--skip-metar", action="store_true")
+    parser.add_argument("--stations", help="Comma-separated ICAO subset (default: all configured stations).")
     parser.add_argument("--workers", type=int, default=10, help="Parallel range requests per cycle.")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")
     settings = load_settings()
-    stations = load_stations()
+    only = [s.strip() for s in args.stations.split(",")] if args.stations else None
+    stations = load_stations(only=only)
     archive_dir = Path(settings["paths"]["archive_dir"])
     conn = _open_db(archive_dir)
 
@@ -550,10 +557,23 @@ def main(argv: list[str] | None = None) -> int:
     if not args.skip_metar:
         backfill_iem_metars(conn, stations, start_date="2023-07-01", end_date=today_str)
 
-    done_cycles = {
-        (r[0], r[1])
-        for r in conn.execute("SELECT dataset, cycle_utc FROM training_cycles").fetchall()
-    }
+    # Track cycles already completed FOR ALL requested stations (so adding a new station backfills cleanly!).
+    if only and len(stations) == 1:
+        st_icao = stations[0].icao
+        done_cycles = {
+            (r[0], r[1])
+            for r in conn.execute("SELECT DISTINCT dataset, cycle_utc FROM training_samples WHERE icao = ?", (st_icao,)).fetchall()
+        }
+        # Also skip cycles already confirmed unavailable (has_rrfs=0).
+        done_cycles.update(
+            (r[0], r[1])
+            for r in conn.execute("SELECT dataset, cycle_utc FROM training_cycles WHERE has_rrfs = 0").fetchall()
+        )
+    else:
+        done_cycles = {
+            (r[0], r[1])
+            for r in conn.execute("SELECT dataset, cycle_utc FROM training_cycles").fetchall()
+        }
 
     if not args.skip_ops:
         ops_base = settings["rrfs"]["s3_base_url"].rstrip("/")

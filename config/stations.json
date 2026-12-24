@@ -31,5 +31,16 @@
     "tz": "America/Chicago",
     "wmo_id": "72325",
     "has_taf": true
+  },
+  {
+    "icao": "KPAH",
+    "name": "Paducah / Barkley Regional Airport",
+    "state": "KY",
+    "lat": 37.06523,
+    "lon": -88.77932,
+    "elev_m": 125.0,
+    "tz": "America/Chicago",
+    "wmo_id": "72435",
+    "has_taf": true
   }
 ]
