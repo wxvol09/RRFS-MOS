@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+data/cache/
+data/archive/*.sqlite-wal
+data/archive/*.sqlite-shm
+_site/

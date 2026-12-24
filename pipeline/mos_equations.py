@@ -1,0 +1,322 @@
+"""Inference engine applying trained Ridge + Logistic MOS equations to live RRFS+REFS output."""
+
+from __future__ import annotations
+
+import json
+import logging
+import math
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from .config import Station
+from .features import extract_feature_dict, has_refs_features
+
+logger = logging.getLogger(__name__)
+
+
+def load_mos_equations(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("tiers"):
+            return data
+    except Exception as exc:
+        logger.warning("Could not load MOS equations from %s: %s", path, exc)
+    return None
+
+
+def _eval_ridge(model: dict[str, Any], feat_dict: dict[str, float], feat_names: list[str]) -> float:
+    x = np.array([feat_dict.get(k, 0.0) for k in feat_names], dtype=np.float64)
+    m = np.array(model["mean"], dtype=np.float64)
+    s = np.array(model["std"], dtype=np.float64)
+    w = np.array(model["coef"], dtype=np.float64)
+    pred = float(model["intercept"] + np.dot((x - m) / s, w))
+    base_k = model.get("residual_base")
+    if base_k:
+        pred += feat_dict.get(base_k, 0.0)
+    return pred
+
+
+def _eval_logistic(model: dict[str, Any], feat_dict: dict[str, float]) -> float | None:
+    if model.get("status") != "trained":
+        return None
+    fnames = model["features"]
+    x = np.array([feat_dict.get(k, 0.0) for k in fnames], dtype=np.float64)
+    m = np.array(model["mean"], dtype=np.float64)
+    s = np.array(model["std"], dtype=np.float64)
+    w = np.array(model["coef"], dtype=np.float64)
+    z = float(np.clip(model["intercept"] + np.dot((x - m) / s, w), -35.0, 35.0))
+    return float(1.0 / (1.0 + math.exp(-z)))
+
+
+def _choose_cld_from_probs(p_fw: float, p_sc: float, p_bk: float, p_ov: float) -> str:
+    # Monotonicity clamp for independent cumulative binary classifiers.
+    p_sc = min(p_sc, p_fw)
+    p_bk = min(p_bk, p_sc)
+    p_ov = min(p_ov, p_bk)
+    if p_ov >= 0.5:
+        return "OV"
+    if p_bk >= 0.5:
+        return "BK"
+    if p_sc >= 0.5:
+        return "SC"
+    if p_fw >= 0.5:
+        return "FW"
+    return "CL"
+
+
+def _choose_cig_from_probs(p1000: float | None, p3000: float | None, p6500: float | None, p12000: float | None, fallback_cig: int) -> int:
+    if p3000 is None or p6500 is None:
+        return fallback_cig
+    if p1000 is not None and p1000 >= 0.5:
+        return 3 if fallback_cig >= 3 else fallback_cig
+    if p3000 >= 0.5:
+        return fallback_cig if fallback_cig in (4, 5) else 5
+    if p6500 >= 0.5:
+        return 6
+    if p12000 is not None and p12000 >= 0.5:
+        return 7
+    return 8
+
+
+def _choose_vis_from_probs(p3: float | None, p5: float | None, p6: float | None, fallback_vis: int) -> int:
+    if p5 is None:
+        return fallback_vis
+    if p3 is not None and p3 >= 0.5:
+        return fallback_vis if fallback_vis <= 4 else 4
+    if p5 >= 0.5:
+        return 5
+    if p6 is not None and p6 >= 0.5:
+        return 6
+    return 7
+
+
+def apply_mos_equations(
+    station: Station,
+    station_fc: dict[str, Any],
+    raw_by_fxx: dict[int, dict[str, Any]],
+    refs_by_fxx: dict[int, dict[str, Any]] | None,
+    grid_meta: dict[str, Any],
+    bundle: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Apply trained RRFS+REFS (or RRFS-only) MOS equations onto a station's MAV columns."""
+    if not bundle:
+        return station_fc
+
+    tiers = bundle.get("tiers", {})
+    best_map = bundle.get("best_source_map", {})
+    used_refs_count = 0
+    used_rrfs_only_count = 0
+
+    def _pick_tier(var_key: str, has_refs: bool) -> dict[str, Any] | None:
+        if not has_refs:
+            return tiers.get("rrfs_only") or tiers.get("rrfs_refs")
+        pref = best_map.get(var_key, "rrfs_refs")
+        if pref == "rrfs_only" and "rrfs_only" in tiers:
+            return tiers["rrfs_only"]
+        if pref == "rrfs_refs" and "rrfs_refs" in tiers:
+            return tiers["rrfs_refs"]
+        return tiers.get("rrfs_only") or tiers.get("rrfs_refs")
+
+    def _tier_label(var_key: str, has_refs: bool) -> str:
+        if not has_refs:
+            return "rrfs_only"
+        return best_map.get(var_key, "rrfs_refs")
+
+    for col in station_fc["columns"]:
+        fxx = col["lead_hr"]
+        rec = dict(raw_by_fxx.get(fxx, {}))
+        # Attach 6-hr apcp_mm from ext for exact match with training features.
+        ext = col.setdefault("ext", {})
+        if ext.get("qpf06_in") is not None:
+            rec["apcp6_mm"] = float(ext["qpf06_in"]) * 25.4
+            rec["apcp6_nbhd_mean_mm"] = rec["apcp6_mm"]
+            rec["apcp6_nbhd_max_mm"] = rec["apcp6_mm"]
+        if refs_by_fxx and refs_by_fxx.get(fxx):
+            rec.update(refs_by_fxx[fxx])
+
+        # Also normalize categorical neighborhood key names used in features.py.
+        for base_k in ("crain", "csnow", "cfrzr", "cicep"):
+            if f"{base_k}_nbhd_frac" in rec and f"{base_k}_nbhd" not in rec:
+                rec[f"{base_k}_nbhd"] = rec[f"{base_k}_nbhd_frac"]
+
+        use_refs = bool("rrfs_refs" in tiers and has_refs_features(rec))
+        if use_refs:
+            used_refs_count += 1
+        else:
+            used_rrfs_only_count += 1
+
+        feats = extract_feature_dict(
+            rec=rec,
+            icao=station.icao,
+            lead_hr=fxx,
+            valid_utc=col["valid_utc"],
+            station_elev_m=station.elev_m,
+            grid_elev_m=grid_meta.get("grid_elev_m"),
+        )
+
+        # Save raw DMO predictions in ext for transparent comparison in UI tooltips!
+        ext["dmo_tmp_f"] = col.get("tmp_f")
+        ext["dmo_dpt_f"] = col.get("dpt_f")
+        ext["dmo_wsp_kt"] = col.get("wsp_kt")
+        ext["dmo_p06"] = col.get("p06")
+        ext["mos_tier"] = "best_blend" if best_map and use_refs else ("rrfs_refs" if use_refs else "rrfs_only")
+        ext["mos_sources"] = {
+            "tmp_f": _tier_label("tmp_f", use_refs),
+            "dpt_f": _tier_label("dpt_f", use_refs),
+            "wsp_kt": _tier_label("wsp_kt", use_refs),
+            "pop6": _tier_label("pop6", use_refs),
+            "cld": _tier_label("cld_ge_bk", use_refs),
+            "cig": _tier_label("cig_lt_3000", use_refs),
+            "vis": _tier_label("vis_le_5", use_refs),
+        }
+
+        # 1. Per-variable best-tier continuous Ridge residual predictions
+        tmp_pred = dpt_pred = wsp_pred = u_pred = v_pred = None
+
+        t_tmp = _pick_tier("tmp_f", use_refs)
+        m_tmp = t_tmp.get("continuous", {}).get("tmp_f", {}).get("stations", {}).get(station.icao) if t_tmp else None
+        if m_tmp and t_tmp:
+            tmp_pred = _eval_ridge(m_tmp, feats, t_tmp["continuous"]["tmp_f"]["features"])
+
+        t_dpt = _pick_tier("dpt_f", use_refs)
+        m_dpt = t_dpt.get("continuous", {}).get("dpt_f", {}).get("stations", {}).get(station.icao) if t_dpt else None
+        if m_dpt and t_dpt:
+            dpt_pred = _eval_ridge(m_dpt, feats, t_dpt["continuous"]["dpt_f"]["features"])
+
+        if tmp_pred is not None and dpt_pred is not None and dpt_pred > tmp_pred:
+            dpt_pred = tmp_pred
+
+        t_wsp = _pick_tier("wsp_kt", use_refs)
+        if t_wsp:
+            cont_w = t_wsp.get("continuous", {})
+            m_wsp = cont_w.get("wsp_kt", {}).get("stations", {}).get(station.icao)
+            if m_wsp:
+                wsp_pred = max(0.0, _eval_ridge(m_wsp, feats, cont_w["wsp_kt"]["features"]))
+            m_u = cont_w.get("u_kt", {}).get("stations", {}).get(station.icao)
+            m_v = cont_w.get("v_kt", {}).get("stations", {}).get(station.icao)
+            if m_u and m_v:
+                u_pred = _eval_ridge(m_u, feats, cont_w["u_kt"]["features"])
+                v_pred = _eval_ridge(m_v, feats, cont_w["v_kt"]["features"])
+
+        if tmp_pred is not None:
+            col["tmp_f"] = int(round(tmp_pred))
+        if dpt_pred is not None:
+            col["dpt_f"] = int(round(dpt_pred))
+        if wsp_pred is not None:
+            wsp_i = int(round(wsp_pred))
+            col["wsp_kt"] = wsp_i
+            ext["wsp_exact_kt"] = round(wsp_pred, 1)
+            if wsp_i == 0:
+                col["wdr"] = 0
+                ext["wdir_deg"] = 0.0
+            elif u_pred is not None and v_pred is not None and math.hypot(u_pred, v_pred) >= 0.5:
+                deg = (270.0 - math.degrees(math.atan2(v_pred, u_pred))) % 360.0
+                tens = int((deg + 5.0) // 10.0) % 36
+                col["wdr"] = 36 if tens == 0 else tens
+                ext["wdir_deg"] = round(deg, 1)
+
+        # 2. Per-variable best-tier logistic probability & categorical equations
+        t_cld = _pick_tier("cld_ge_bk", use_refs)
+        probs_cld = t_cld.get("probabilities", {}) if t_cld else {}
+        p_fw = _eval_logistic(probs_cld["cld_ge_fw"], feats) if "cld_ge_fw" in probs_cld else None
+        p_sc = _eval_logistic(probs_cld["cld_ge_sc"], feats) if "cld_ge_sc" in probs_cld else None
+        p_bk = _eval_logistic(probs_cld["cld_ge_bk"], feats) if "cld_ge_bk" in probs_cld else None
+        p_ov = _eval_logistic(probs_cld["cld_ge_ov"], feats) if "cld_ge_ov" in probs_cld else None
+        if None not in (p_fw, p_sc, p_bk, p_ov):
+            col["cld"] = _choose_cld_from_probs(p_fw, p_sc, p_bk, p_ov)
+            ext["mos_p_bkn"] = round(p_bk * 100.0, 1)
+
+        t_cig = _pick_tier("cig_lt_3000", use_refs)
+        probs_cig = t_cig.get("probabilities", {}) if t_cig else {}
+        p1000 = _eval_logistic(probs_cig["cig_lt_1000"], feats) if "cig_lt_1000" in probs_cig else None
+        p3000 = _eval_logistic(probs_cig["cig_lt_3000"], feats) if "cig_lt_3000" in probs_cig else None
+        p6500 = _eval_logistic(probs_cig["cig_lt_6500"], feats) if "cig_lt_6500" in probs_cig else None
+        p12000 = _eval_logistic(probs_cig["cig_le_12000"], feats) if "cig_le_12000" in probs_cig else None
+        col["cig"] = _choose_cig_from_probs(p1000, p3000, p6500, p12000, col.get("cig") or 8)
+        if p3000 is not None:
+            ext["mos_p_mvfr_cig"] = round(p3000 * 100.0, 1)
+
+        t_vis = _pick_tier("vis_le_5", use_refs)
+        probs_vis = t_vis.get("probabilities", {}) if t_vis else {}
+        pv3 = _eval_logistic(probs_vis["vis_lt_3"], feats) if "vis_lt_3" in probs_vis else None
+        pv5 = _eval_logistic(probs_vis["vis_le_5"], feats) if "vis_le_5" in probs_vis else None
+        pv6 = _eval_logistic(probs_vis["vis_le_6"], feats) if "vis_le_6" in probs_vis else None
+        col["vis"] = _choose_vis_from_probs(pv3, pv5, pv6, col.get("vis") or 7)
+        if pv5 is not None:
+            ext["mos_p_mvfr_vis"] = round(pv5 * 100.0, 1)
+
+        if col.get("p06") is not None:
+            ext["refs_eas_pop6_01"] = round(feats.get("refs_eas_pop6_01", 0.0) * 100.0, 1) if use_refs else None
+            if use_refs and best_map.get("pop6") == "refs_eas_direct" and rec.get("refs_eas_pop6_01") is not None:
+                col["p06"] = int(round(max(0.0, min(99.0, feats["refs_eas_pop6_01"] * 100.0))))
+            else:
+                t_pop = _pick_tier("pop6", use_refs)
+                probs_pop = t_pop.get("probabilities", {}) if t_pop else {}
+                pp = _eval_logistic(probs_pop["pop6"], feats) if "pop6" in probs_pop else None
+                if pp is not None:
+                    col["p06"] = int(round(max(0.0, min(99.0, pp * 100.0))))
+
+        # Conditional POS / POZ: prefer 4-season rrfs_only MOS (trained across Winter 2024), else REFS raw prob.
+        probs = tiers.get("rrfs_only", {}).get("probabilities", {})
+        fallback_probs = tiers.get("rrfs_refs", {}).get("probabilities", {})
+        p_pos_mos = _eval_logistic(probs["pos_cond"], feats) if "pos_cond" in probs else None
+        if p_pos_mos is None and "pos_cond" in fallback_probs:
+            p_pos_mos = _eval_logistic(fallback_probs["pos_cond"], feats)
+        p_poz_mos = _eval_logistic(probs["poz_cond"], feats) if "poz_cond" in probs else None
+        if p_poz_mos is None and "poz_cond" in fallback_probs:
+            p_poz_mos = _eval_logistic(fallback_probs["poz_cond"], feats)
+        if p_pos_mos is not None:
+            col["pos"] = int(round(max(0.0, min(100.0, p_pos_mos * 100.0))))
+        elif use_refs and rec.get("refs_prob_csnow") is not None and (rec.get("refs_mean_apcp6") or 0.0) >= 0.1:
+            col["pos"] = int(round(max(0.0, min(100.0, feats["refs_prob_csnow"] * 100.0))))
+        if p_poz_mos is not None:
+            col["poz"] = int(round(max(0.0, min(100.0, p_poz_mos * 100.0))))
+        elif use_refs and rec.get("refs_prob_cfrzr") is not None and (rec.get("refs_mean_apcp6") or 0.0) >= 0.1:
+            col["poz"] = int(round(max(0.0, min(100.0, feats["refs_prob_cfrzr"] * 100.0))))
+
+        # Re-derive flight category from MOS CIG/VIS.
+        cig_c = col.get("cig") or 8
+        vis_c = col.get("vis") or 7
+        if cig_c <= 2 or vis_c <= 2:
+            ext["flt_cat"] = "LIFR"
+        elif cig_c == 3 or vis_c in (3, 4):
+            ext["flt_cat"] = "IFR"
+        elif cig_c in (4, 5) or vis_c == 5:
+            ext["flt_cat"] = "MVFR"
+        else:
+            ext["flt_cat"] = "VFR"
+
+    # Update P12 from combined pair of calibrated P06 values (independent-complement blend).
+    cols = station_fc["columns"]
+    by_lead = {c["lead_hr"]: c for c in cols}
+    for col in cols:
+        if col.get("p12") is not None:
+            p_cur = col.get("p06")
+            prev_col = by_lead.get(col["lead_hr"] - 6)
+            p_prev = prev_col.get("p06") if prev_col else None
+            if p_cur is not None and p_prev is not None:
+                p_union = 1.0 - (1.0 - p_cur / 100.0) * (1.0 - p_prev / 100.0)
+                col["p12"] = int(round(max(p_cur, p_prev, min(99.0, 100.0 * p_union * 0.92))))
+
+    # Update N/X extremes coherently from calibrated 3-hr TMPs (conservative shift = mean delta inside window).
+    for i, col in enumerate(cols):
+        if col.get("nx") is not None:
+            win = [c for c in cols if col["lead_hr"] - 12 <= c["lead_hr"] <= col["lead_hr"] and c.get("tmp_f") is not None]
+            if win:
+                deltas = [c["tmp_f"] - c["ext"]["dmo_tmp_f"] for c in win if c["ext"].get("dmo_tmp_f") is not None]
+                shift = sum(deltas) / len(deltas) if deltas else 0.0
+                col["nx"] = int(round(col["nx"] + shift))
+
+    station_fc["model"] = "RRFS/REFS MOS" if used_refs_count > 0 else "RRFS MOS"
+    station_fc["source_mode"] = "rrfs_refs_mos" if used_refs_count > 0 else "rrfs_mos"
+    station_fc["refs_available"] = used_refs_count > 0
+    station_fc["probability_source"] = "trained_mos_refs_rrfs" if used_refs_count > 0 else "trained_mos_rrfs"
+    station_fc["phase_label"] = (
+        f"True Statistical MOS (Ridge + L2 Logistic) · {used_refs_count} RRFS+REFS hrs, {used_rrfs_only_count} RRFS-only hrs"
+    )
+    station_fc["mos_trained_utc"] = bundle.get("trained_utc")
+    return station_fc

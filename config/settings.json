@@ -1,0 +1,38 @@
+{
+  "rrfs": {
+    "s3_base_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com",
+    "nomads_base_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod",
+    "domain": "conus",
+    "resolution": "3km",
+    "product": "2dfld",
+    "main_cycles_utc": [0, 6, 12, 18],
+    "max_workers": 6,
+    "request_timeout_s": 30,
+    "keep_temp_grib": false,
+    "lapse_rate_c_per_m": 0.0065
+  },
+  "refs": {
+    "enabled": false,
+    "note": "Step 2 hook: REFS ensemble probabilities share s3://noaa-rrfs-ops-pds/"
+  },
+  "gfs_mav": {
+    "enabled": true,
+    "nomads_base_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs_mos/prod",
+    "request_timeout_s": 25
+  },
+  "metar": {
+    "enabled": true,
+    "awc_api_url": "https://aviationweather.gov/api/data/metar",
+    "hours_back": 6,
+    "request_timeout_s": 15
+  },
+  "bulletin": {
+    "model_header_label": "RRFS DMO",
+    "phase_label": "Phase 1: Direct Model Output (pre-MOS calibration)"
+  },
+  "paths": {
+    "output_dir": "data/latest",
+    "archive_dir": "data/archive",
+    "cache_dir": "data/cache"
+  }
+}

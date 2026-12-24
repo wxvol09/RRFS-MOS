@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRFS MOS / DMO Guidance — East Tennessee</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">WX</div>
+        <div>
+          <h1>RRFS MOS <span class="muted">/ MAV-Format Guidance</span></h1>
+          <div class="subtitle" id="cycleSubtitle">Loading latest model cycle…</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="badge badge-phase" id="phaseBadge" title="Phase 1 uses deterministic RRFS 3km 2dfld output with transparent proxy probabilities. Step 2 will integrate REFS ensemble probabilities.">Phase 1 · DMO</span>
+        <span class="badge badge-refs" id="refsBadge">REFS: Step 2</span>
+        <button class="btn btn-icon" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <section class="station-bar" aria-label="Station selector">
+      <div class="station-tabs" id="stationTabs"></div>
+      <div class="toolbar">
+        <label class="toggle-chip"><input type="checkbox" id="colorizeToggle" checked /> Colorize</label>
+        <label class="toggle-chip"><input type="checkbox" id="gfsCompareToggle" checked /> Compare GFS MAV</label>
+        <label class="toggle-chip"><input type="checkbox" id="localTimeToggle" /> Local Time</label>
+      </div>
+    </section>
+
+    <main id="mainContent" class="main-content">
+      <div class="loading-card" id="loadingCard">Loading RRFS guidance data…</div>
+      <div id="errorCard" class="error-card hidden"></div>
+
+      <div id="dashboard" class="hidden">
+        <!-- Station Info + Latest METAR -->
+        <section class="summary-grid">
+          <article class="card metar-card">
+            <div class="card-header">
+              <div>
+                <h2 id="stationTitle">—</h2>
+                <div class="card-sub" id="stationMeta">—</div>
+              </div>
+              <span class="flt-pill" id="metarFltCat">—</span>
+            </div>
+            <div class="metar-stats" id="metarStats"></div>
+            <pre class="raw-metar" id="rawMetar">No recent METAR available.</pre>
+          </article>
+
+          <article class="card grid-card">
+            <div class="card-header">
+              <h3>RRFS Grid &amp; Calibration Status</h3>
+              <span class="chip" id="gridDistChip">—</span>
+            </div>
+            <div class="kv-grid" id="gridInfo"></div>
+          </article>
+        </section>
+
+        <!-- Interactive MAV Bulletin -->
+        <section class="card bulletin-card">
+          <div class="card-header bulletin-header">
+            <div>
+              <h3 id="bulletinTitle">RRFS DMO Bulletin <span class="muted">(Exact 69-Col MAV Layout)</span></h3>
+              <div class="card-sub" id="bulletinHint">Hover or click any cell to decode MAV codes and inspect underlying RRFS values.</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn" id="copyMavBtn">Copy MAV</button>
+              <a class="btn" id="downloadTxtBtn" download>Download .txt</a>
+              <a class="btn" id="downloadJsonBtn" download>JSON</a>
+            </div>
+          </div>
+
+          <div class="mav-scroll">
+            <div id="rrfsMavGrid" class="mav-grid"></div>
+          </div>
+
+          <div id="cellInspector" class="inspector-bar">
+            <span class="muted">Select or hover a cell above to inspect raw RRFS diagnostics and code definitions.</span>
+          </div>
+        </section>
+
+        <!-- Optional Side-by-Side Official GFS MOS MAV + Diffs -->
+        <section class="card bulletin-card hidden" id="gfsSection">
+          <div class="card-header bulletin-header">
+            <div>
+              <h3>Official GFS MOS (MAV) <span class="muted" id="gfsCycleLabel"></span></h3>
+              <div class="card-sub">Live NWS MDL comparison &amp; aligned forecast deltas (RRFS − GFS)</div>
+            </div>
+            <button class="btn" id="copyGfsBtn">Copy GFS MAV</button>
+          </div>
+          <div class="mav-scroll">
+            <pre class="raw-mav-pre" id="gfsRawPre"></pre>
+          </div>
+          <div id="diffStripWrap" class="diff-wrap"></div>
+        </section>
+
+        <!-- Synchronized Meteograms -->
+        <section class="charts-grid">
+          <article class="card chart-card">
+            <div class="card-header">
+              <h3>Temperature &amp; Dewpoint (°F)</h3>
+              <div class="legend">
+                <span class="leg-item"><i class="sw sw-tmp"></i>RRFS TMP</span>
+                <span class="leg-item"><i class="sw sw-dpt"></i>RRFS DPT</span>
+                <span class="leg-item gfs-leg"><i class="sw sw-gfs-tmp"></i>GFS TMP</span>
+                <span class="leg-item gfs-leg"><i class="sw sw-gfs-dpt"></i>GFS DPT</span>
+              </div>
+            </div>
+            <div id="chartTemp" class="chart-host"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <h3>10m Wind Speed, Gust &amp; Direction (kt)</h3>
+              <div class="legend">
+                <span class="leg-item"><i class="sw sw-wsp"></i>RRFS WSP</span>
+                <span class="leg-item"><i class="sw sw-gust"></i>Gust</span>
+                <span class="leg-item gfs-leg"><i class="sw sw-gfs-wsp"></i>GFS WSP</span>
+              </div>
+            </div>
+            <div id="chartWind" class="chart-host"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <h3>6-Hr Precip Probability Proxy (%) &amp; QPF (in)</h3>
+              <div class="legend">
+                <span class="leg-item"><i class="sw sw-pop"></i>RRFS P06*</span>
+                <span class="leg-item gfs-leg"><i class="sw sw-gfs-pop"></i>GFS P06</span>
+                <span class="leg-item"><i class="sw sw-qpf"></i>QPF (in)</span>
+              </div>
+            </div>
+            <div id="chartPrecip" class="chart-host"></div>
+            <div class="chart-note">*P06/P12 and T06/T12 are deterministic DMO proxies until Step 2 (REFS ensemble probabilities).</div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <h3>Flight Category, Ceiling (ft) &amp; Visibility (SM)</h3>
+              <div class="legend">
+                <span class="leg-item"><i class="sw sw-vfr"></i>VFR</span>
+                <span class="leg-item"><i class="sw sw-mvfr"></i>MVFR</span>
+                <span class="leg-item"><i class="sw sw-ifr"></i>IFR</span>
+                <span class="leg-item"><i class="sw sw-lifr"></i>LIFR</span>
+              </div>
+            </div>
+            <div id="chartAviation" class="chart-host"></div>
+          </article>
+        </section>
+
+        <!-- Statistical MOS Verification Scoreboard (loaded when mos_verification.json exists) -->
+        <section class="card bulletin-card hidden" id="verificationSection">
+          <div class="card-header bulletin-header">
+            <div>
+              <h3>Statistical MOS Verification <span class="muted" id="verifSub">Chronological Out-of-Sample Hold-Out</span></h3>
+              <div class="card-sub" id="verifDatasets">—</div>
+            </div>
+            <span class="badge badge-mos" id="verifBadge">Trained MOS</span>
+          </div>
+          <div id="verifContent" class="verif-content"></div>
+        </section>
+
+        <!-- MAV Code Reference -->
+        <section class="card ref-card">
+          <details>
+            <summary><strong>MAV Code Reference &amp; Phase 1 Rules</strong> (click to expand)</summary>
+            <div class="ref-grid">
+              <div>
+                <h4>Ceiling (<code>CIG</code>)</h4>
+                <p>1: &lt;200 ft · 2: 200–400 ft · 3: 500–900 ft · 4: 1000–1900 ft · 5: 2000–3000 ft · 6: 3100–6500 ft · 7: 6600–12000 ft · 8: &gt;12000 ft / UNL</p>
+              </div>
+              <div>
+                <h4>Visibility (<code>VIS</code>)</h4>
+                <p>1: &lt;0.5 SM · 2: 0.5–&lt;1 · 3: 1–&lt;2 · 4: 2–&lt;3 · 5: 3–5 · 6: 6 · 7: &gt;6 SM</p>
+              </div>
+              <div>
+                <h4>QPF (<code>Q06</code> / <code>Q12</code>)</h4>
+                <p>0: &lt;0.01" · 1: 0.01–0.09" · 2: 0.10–0.24" · 3: 0.25–0.49" · 4: 0.50–0.99" · 5: 1.00–1.99" · 6: ≥2.00"</p>
+              </div>
+              <div>
+                <h4>Snow (<code>SNW</code> 24-hr)</h4>
+                <p>0: &lt;0.1" · 1: 0.1–&lt;2" · 2: 2–&lt;4" · 4: 4–&lt;6" · 6: 6–&lt;8" · 8: ≥8"</p>
+              </div>
+              <div>
+                <h4>Sky (<code>CLD</code>) &amp; Obscuration (<code>OBV</code>)</h4>
+                <p>CL (&lt;10%), FW (10–29%), SC (30–59%), BK (60–89%), OV (≥90%) · N (None), HZ (Haze), BR (Mist), FG (Fog), BL (Blowing)</p>
+              </div>
+              <div>
+                <h4>Precip Type (<code>TYP</code>) &amp; T-Storm (<code>T06</code>/<code>T12</code>)</h4>
+                <p>R (Rain), S (Snow), Z (Freezing Rain/Sleet). T06/T12 shows <code>pp/--</code>: conditional severe % left uncalibrated in Phase 1.</p>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="archiveStats">Archive: —</span>
+      <span>Data: NOAA Operational RRFS (<code>noaa-rrfs-ops-pds</code>) · GFS MOS (<code>nomads.ncep.noaa.gov</code>) · METAR (<code>aviationweather.gov</code>)</span>
+    </footer>
+  </div>
+
+  <div id="chartTooltip" class="floating-tooltip hidden"></div>
+
+  <script>
+    // Override this path when deploying web/ and data/latest/ separately (e.g., GCP Cloud Storage).
+    window.MOS_DATA_BASE = window.MOS_DATA_BASE || "./data";
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>

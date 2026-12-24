@@ -1,0 +1,35 @@
+[
+  {
+    "icao": "KOQT",
+    "name": "Oak Ridge",
+    "state": "TN",
+    "lat": 36.023,
+    "lon": -84.2336,
+    "elev_m": 276.0,
+    "tz": "America/New_York",
+    "wmo_id": "72427",
+    "has_taf": false
+  },
+  {
+    "icao": "KTYS",
+    "name": "Knoxville / McGhee Tyson Airport",
+    "state": "TN",
+    "lat": 35.81799,
+    "lon": -83.98572,
+    "elev_m": 300.0,
+    "tz": "America/New_York",
+    "wmo_id": "72326",
+    "has_taf": true
+  },
+  {
+    "icao": "KCSV",
+    "name": "Crossville Memorial-Whitson Field",
+    "state": "TN",
+    "lat": 35.95099,
+    "lon": -85.08142,
+    "elev_m": 569.0,
+    "tz": "America/Chicago",
+    "wmo_id": "72325",
+    "has_taf": true
+  }
+]

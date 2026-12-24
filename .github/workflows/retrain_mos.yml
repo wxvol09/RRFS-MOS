@@ -1,0 +1,49 @@
+name: Monthly MOS Retrain
+
+on:
+  schedule:
+    # 1st of every month at 07:30 UTC
+    - cron: "30 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install eccodes and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libeccodes0 libeccodes-tools
+          pip install --no-cache-dir -r requirements.txt
+
+      - name: Incrementally backfill latest ops cycles and METARs
+        run: |
+          python -m pipeline.backfill_training --ops-cycles 0,6,12,18 --skip-retro --workers 12
+
+      - name: Retrain MOS equations & update verification scoreboard
+        run: |
+          python -m pipeline.train_mos
+
+      - name: Commit retrained equations and verification
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/models/mos_equations.json data/latest/mos_verification.json data/archive/mos_training.sqlite || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Retrain RRFS/REFS MOS equations $(date -u +'%Y-%m-%d')"
+            git push
+          fi
