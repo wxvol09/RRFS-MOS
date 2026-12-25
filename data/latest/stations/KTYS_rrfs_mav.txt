@@ -1,7 +1,7 @@
  KTYS   RRFS/REFS MOS GUIDANCE   12/24/2026  1800 UTC                
  DT /DEC  25                  /DEC  26                /DEC  27       
  HR   00 03 06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 12 18 
- N/X              30          40          30          51       34    
+ N/X              29          41          30          51       34    
  TMP  37 33 31 29 29 33 38 41 34 32 32 31 30 39 48 50 42 38 37 35 40 
  DPT  22 19 19 16 17 17 15 15 19 19 19 19 20 23 24 25 26 28 29 31 36 
  CLD  BK BK SC SC SC SC FW FW CL CL CL FW FW BK SC SC SC SC SC OV OV 
