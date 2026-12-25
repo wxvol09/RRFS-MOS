@@ -302,14 +302,20 @@ def apply_mos_equations(
                 p_union = 1.0 - (1.0 - p_cur / 100.0) * (1.0 - p_prev / 100.0)
                 col["p12"] = int(round(max(p_cur, p_prev, min(99.0, 100.0 * p_union * 0.92))))
 
-    # Update N/X extremes coherently from calibrated 3-hr TMPs (conservative shift = mean delta inside window).
-    for i, col in enumerate(cols):
+    # Update N/X extremes coherently from calibrated 3-hr TMPs and enforce physical consistency:
+    # Overnight min (N at 12Z) <= min(TMP in 12h window); Daytime max (X at 00Z) >= max(TMP in 12h window).
+    for col in cols:
         if col.get("nx") is not None:
             win = [c for c in cols if col["lead_hr"] - 12 <= c["lead_hr"] <= col["lead_hr"] and c.get("tmp_f") is not None]
             if win:
                 deltas = [c["tmp_f"] - c["ext"]["dmo_tmp_f"] for c in win if c["ext"].get("dmo_tmp_f") is not None]
                 shift = sum(deltas) / len(deltas) if deltas else 0.0
-                col["nx"] = int(round(col["nx"] + shift))
+                shifted_nx = int(round(col["nx"] + shift))
+                win_tmps = [int(c["tmp_f"]) for c in win]
+                if col.get("valid_hr") == 12:
+                    col["nx"] = min(shifted_nx, min(win_tmps))
+                else:
+                    col["nx"] = max(shifted_nx, max(win_tmps))
 
     station_fc["model"] = "RRFS/REFS MOS" if used_refs_count > 0 else "RRFS MOS"
     station_fc["source_mode"] = "rrfs_refs_mos" if used_refs_count > 0 else "rrfs_mos"
