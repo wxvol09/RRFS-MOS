@@ -76,5 +76,6 @@
     "forecast_rows": 63,
     "rrfs_cycles": 1,
     "metar_rows": 122
-  }
+  },
+  "metar_updated_utc": "2026-12-25T03:18:16Z"
 }
