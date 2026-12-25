@@ -2,13 +2,13 @@
   "model": "RRFS/REFS MOS",
   "source_mode": "rrfs_refs_mos",
   "refs_enabled": true,
-  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 14 RRFS+REFS hrs, 7 RRFS-only hrs",
+  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 19 RRFS+REFS hrs, 2 RRFS-only hrs",
   "mos_trained_utc": "2026-12-25T01:58:32Z",
   "verification_file": "mos_verification.json",
   "rrfs_source": "s3",
   "cycle_utc": "2026-12-25T00:00:00Z",
   "cycle_label": "12/25/2026  0000 UTC",
-  "generated_utc": "2026-12-25T03:14:44Z",
+  "generated_utc": "2026-12-25T03:38:39Z",
   "combined_txt_file": "combined_rrfs_mav.txt",
   "stations": [
     {
@@ -76,6 +76,5 @@
     "forecast_rows": 63,
     "rrfs_cycles": 1,
     "metar_rows": 122
-  },
-  "metar_updated_utc": "2026-12-25T03:18:16Z"
+  }
 }
