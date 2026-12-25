@@ -126,6 +126,30 @@ def apply_mos_equations(
             return "rrfs_only"
         return best_map.get(var_key, "rrfs_refs")
 
+    def _eval_prob_blended(var_key: str, target_key: str, feats_d: dict[str, float], has_refs: bool) -> float | None:
+        pref = _tier_label(var_key, has_refs)
+        m_ro = tiers.get("rrfs_only", {}).get("probabilities", {}).get(target_key)
+        m_rr = tiers.get("rrfs_refs", {}).get("probabilities", {}).get(target_key)
+        p_ro = _eval_logistic(m_ro, feats_d) if m_ro else None
+        p_rr = _eval_logistic(m_rr, feats_d) if (has_refs and m_rr) else None
+
+        if pref == "blend_50_50" and p_ro is not None and p_rr is not None:
+            return 0.5 * p_ro + 0.5 * p_rr
+        if pref == "blend_70_30" and p_ro is not None and p_rr is not None:
+            return 0.7 * p_ro + 0.3 * p_rr
+        if pref == "rrfs_refs" and p_rr is not None:
+            return p_rr
+        return p_ro if p_ro is not None else p_rr
+
+    # Precompute elevation-adjusted tmp_f per lead hour for exact 6-hr temperature tendency feature.
+    ge_val = grid_meta.get("grid_elev_m")
+    ge_float = float(ge_val) if ge_val is not None else station.elev_m
+    corr_c = (ge_float - station.elev_m) * 0.0065
+    adj_tmp_by_lead: dict[int, float] = {}
+    for lh, lh_rec in raw_by_fxx.items():
+        if lh_rec.get("tmp_2m") is not None:
+            adj_tmp_by_lead[lh] = (float(lh_rec["tmp_2m"]) - 273.15 + corr_c) * 9.0 / 5.0 + 32.0
+
     for col in station_fc["columns"]:
         fxx = col["lead_hr"]
         rec = dict(raw_by_fxx.get(fxx, {}))
@@ -156,6 +180,7 @@ def apply_mos_equations(
             valid_utc=col["valid_utc"],
             station_elev_m=station.elev_m,
             grid_elev_m=grid_meta.get("grid_elev_m"),
+            prev_tmp_f_adj=adj_tmp_by_lead.get(fxx - 6),
         )
 
         # Save raw DMO predictions in ext for transparent comparison in UI tooltips!
@@ -219,32 +244,26 @@ def apply_mos_equations(
                 col["wdr"] = 36 if tens == 0 else tens
                 ext["wdir_deg"] = round(deg, 1)
 
-        # 2. Per-variable best-tier logistic probability & categorical equations
-        t_cld = _pick_tier("cld_ge_bk", use_refs)
-        probs_cld = t_cld.get("probabilities", {}) if t_cld else {}
-        p_fw = _eval_logistic(probs_cld["cld_ge_fw"], feats) if "cld_ge_fw" in probs_cld else None
-        p_sc = _eval_logistic(probs_cld["cld_ge_sc"], feats) if "cld_ge_sc" in probs_cld else None
-        p_bk = _eval_logistic(probs_cld["cld_ge_bk"], feats) if "cld_ge_bk" in probs_cld else None
-        p_ov = _eval_logistic(probs_cld["cld_ge_ov"], feats) if "cld_ge_ov" in probs_cld else None
+        # 2. Per-variable best-tier / blended logistic probability & categorical equations
+        p_fw = _eval_prob_blended("cld_ge_bk", "cld_ge_fw", feats, use_refs)
+        p_sc = _eval_prob_blended("cld_ge_bk", "cld_ge_sc", feats, use_refs)
+        p_bk = _eval_prob_blended("cld_ge_bk", "cld_ge_bk", feats, use_refs)
+        p_ov = _eval_prob_blended("cld_ge_bk", "cld_ge_ov", feats, use_refs)
         if None not in (p_fw, p_sc, p_bk, p_ov):
             col["cld"] = _choose_cld_from_probs(p_fw, p_sc, p_bk, p_ov)
             ext["mos_p_bkn"] = round(p_bk * 100.0, 1)
 
-        t_cig = _pick_tier("cig_lt_3000", use_refs)
-        probs_cig = t_cig.get("probabilities", {}) if t_cig else {}
-        p1000 = _eval_logistic(probs_cig["cig_lt_1000"], feats) if "cig_lt_1000" in probs_cig else None
-        p3000 = _eval_logistic(probs_cig["cig_lt_3000"], feats) if "cig_lt_3000" in probs_cig else None
-        p6500 = _eval_logistic(probs_cig["cig_lt_6500"], feats) if "cig_lt_6500" in probs_cig else None
-        p12000 = _eval_logistic(probs_cig["cig_le_12000"], feats) if "cig_le_12000" in probs_cig else None
+        p1000 = _eval_prob_blended("cig_lt_3000", "cig_lt_1000", feats, use_refs)
+        p3000 = _eval_prob_blended("cig_lt_3000", "cig_lt_3000", feats, use_refs)
+        p6500 = _eval_prob_blended("cig_lt_3000", "cig_lt_6500", feats, use_refs)
+        p12000 = _eval_prob_blended("cig_lt_3000", "cig_le_12000", feats, use_refs)
         col["cig"] = _choose_cig_from_probs(p1000, p3000, p6500, p12000, col.get("cig") or 8)
         if p3000 is not None:
             ext["mos_p_mvfr_cig"] = round(p3000 * 100.0, 1)
 
-        t_vis = _pick_tier("vis_le_5", use_refs)
-        probs_vis = t_vis.get("probabilities", {}) if t_vis else {}
-        pv3 = _eval_logistic(probs_vis["vis_lt_3"], feats) if "vis_lt_3" in probs_vis else None
-        pv5 = _eval_logistic(probs_vis["vis_le_5"], feats) if "vis_le_5" in probs_vis else None
-        pv6 = _eval_logistic(probs_vis["vis_le_6"], feats) if "vis_le_6" in probs_vis else None
+        pv3 = _eval_prob_blended("vis_le_5", "vis_lt_3", feats, use_refs)
+        pv5 = _eval_prob_blended("vis_le_5", "vis_le_5", feats, use_refs)
+        pv6 = _eval_prob_blended("vis_le_5", "vis_le_6", feats, use_refs)
         col["vis"] = _choose_vis_from_probs(pv3, pv5, pv6, col.get("vis") or 7)
         if pv5 is not None:
             ext["mos_p_mvfr_vis"] = round(pv5 * 100.0, 1)
@@ -254,9 +273,7 @@ def apply_mos_equations(
             if use_refs and best_map.get("pop6") == "refs_eas_direct" and rec.get("refs_eas_pop6_01") is not None:
                 col["p06"] = int(round(max(0.0, min(99.0, feats["refs_eas_pop6_01"] * 100.0))))
             else:
-                t_pop = _pick_tier("pop6", use_refs)
-                probs_pop = t_pop.get("probabilities", {}) if t_pop else {}
-                pp = _eval_logistic(probs_pop["pop6"], feats) if "pop6" in probs_pop else None
+                pp = _eval_prob_blended("pop6", "pop6", feats, use_refs)
                 if pp is not None:
                     col["p06"] = int(round(max(0.0, min(99.0, pp * 100.0))))
 

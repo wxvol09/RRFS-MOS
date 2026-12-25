@@ -280,17 +280,33 @@ def _load_paired_rows(db_path: Path, stations_by_icao: dict[str, Any]) -> list[d
         obs_map[key] = dict(r)
 
     samples: list[dict[str, Any]] = []
-    cur = conn.execute("SELECT dataset, cycle_utc, icao, lead_hr, valid_utc, features_json FROM training_samples ORDER BY cycle_utc, icao, lead_hr")
-    for r in cur:
-        icao = r["icao"]
-        st = stations_by_icao.get(icao)
+    raw_rows = conn.execute(
+        "SELECT dataset, cycle_utc, icao, lead_hr, valid_utc, features_json FROM training_samples ORDER BY cycle_utc, icao, lead_hr"
+    ).fetchall()
+    # Precompute elevation-adjusted tmp_f per (dataset, cycle_utc, icao, lead_hr) for exact 6-hr tendency.
+    adj_tmp_lookup: dict[tuple[str, str, str, int], float] = {}
+    decoded_recs: list[tuple[sqlite3.Row, dict[str, Any]]] = []
+    for r in raw_rows:
+        st = stations_by_icao.get(r["icao"])
         if not st:
             continue
+        rec = json.loads(r["features_json"])
+        decoded_recs.append((r, rec))
+        tmp_k = rec.get("tmp_2m")
+        if tmp_k is not None:
+            ge = rec.get("grid_elev_m")
+            ge_val = float(ge) if ge is not None else st.elev_m
+            corr_c = (ge_val - st.elev_m) * 0.0065
+            adj_tmp_lookup[(r["dataset"], r["cycle_utc"], r["icao"], int(r["lead_hr"]))] = (float(tmp_k) - 273.15 + corr_c) * 9.0 / 5.0 + 32.0
+
+    for r, rec in decoded_recs:
+        icao = r["icao"]
+        st = stations_by_icao[icao]
         valid_utc = r["valid_utc"]
         obs = obs_map.get((icao, valid_utc))
         if not obs:
             continue
-        rec = json.loads(r["features_json"])
+        prev_tmp = adj_tmp_lookup.get((r["dataset"], r["cycle_utc"], icao, int(r["lead_hr"]) - 6))
         feats = extract_feature_dict(
             rec=rec,
             icao=icao,
@@ -298,6 +314,7 @@ def _load_paired_rows(db_path: Path, stations_by_icao: dict[str, Any]) -> list[d
             valid_utc=valid_utc,
             station_elev_m=st.elev_m,
             grid_elev_m=rec.get("grid_elev_m"),
+            prev_tmp_f_adj=prev_tmp,
         )
 
         # Compute 6-hr observed precip sum ending at valid_utc (trace 0.0001 treated as 0 for >=0.01").
@@ -664,6 +681,8 @@ def main() -> int:
         prob_a2a: dict[str, Any] = {}
         for tgt in ("pop6", "cld_ge_bk", "cig_lt_3000", "vis_le_5", "obv_any"):
             scores_p: dict[str, Any] = {}
+            preds_p: dict[str, np.ndarray] = {}
+            yte_ref = None
             for mode, trn_src, tier_k in (("rrfs_only", all_trn_a2a, "rrfs_only"), ("rrfs_refs", refs_trn_a2a, "rrfs_refs")):
                 fn = feature_names_for_tier(tier_k, pooled=True)
                 Xtr, ytr, _ = _to_matrix(trn_src, fn, tgt)
@@ -671,13 +690,22 @@ def main() -> int:
                 mdl = _tune_and_fit_logistic(Xtr, ytr, min_pos=15)
                 if mdl.get("status") == "trained" and len(yte) >= 15:
                     pm = _predict_logistic(mdl, Xte)
+                    preds_p[mode] = pm
+                    yte_ref = yte
                     scores_p[mode] = _clf_metrics(pm, yte)
                     if tgt == "pop6" and mode == "rrfs_refs":
                         ep = np.array([r["raw_dmo"]["refs_eas_pop6_01"] or 0.0 for r in kte], dtype=np.float64)
                         scores_p["refs_eas_direct"] = _clf_metrics(ep, yte)
                         rp = np.array([r["raw_dmo"]["pop6_proxy"] for r in kte], dtype=np.float64)
                         scores_p["raw_rrfs_proxy"] = _clf_metrics(rp, yte)
-            candidates = {k: v["brier"] for k, v in scores_p.items() if k in ("rrfs_only", "rrfs_refs", "refs_eas_direct")}
+            # #2 Probability blending: combine 4-season rrfs_only base rate with REFS ranking!
+            if "rrfs_only" in preds_p and "rrfs_refs" in preds_p and yte_ref is not None:
+                p50 = 0.5 * preds_p["rrfs_only"] + 0.5 * preds_p["rrfs_refs"]
+                p70 = 0.7 * preds_p["rrfs_only"] + 0.3 * preds_p["rrfs_refs"]
+                scores_p["blend_50_50"] = _clf_metrics(p50, yte_ref)
+                scores_p["blend_70_30"] = _clf_metrics(p70, yte_ref)
+            allowed = ("rrfs_only", "rrfs_refs", "blend_50_50", "blend_70_30", "refs_eas_direct")
+            candidates = {k: v["brier"] for k, v in scores_p.items() if k in allowed}
             winner = min(candidates, key=candidates.get) if candidates else "rrfs_only"
             best_source_map[tgt] = winner
             prob_a2a[tgt] = {"winner": winner, "scores": scores_p}

@@ -44,6 +44,13 @@ RRFS_FEATURE_NAMES: list[str] = [
     "cos_doy",
     "tcdc_x_cos_hr",
     "elev_diff_m",
+    # #5 Physics interaction features (A/B verified across normal + cold-front hours)
+    "rad_cool",
+    "rad_cool_x_dep",
+    "moist_calm",
+    "apcp_x_tcdc",
+    "wsp_x_tcdc",
+    "tmp_tend_6h",
 ]
 
 REFS_EXTRA_FEATURE_NAMES: list[str] = [
@@ -102,6 +109,7 @@ def extract_feature_dict(
     valid_utc: str,
     station_elev_m: float,
     grid_elev_m: float | None = None,
+    prev_tmp_f_adj: float | None = None,
 ) -> dict[str, float]:
     """Build numeric feature dict from one extracted RRFS (+ optional REFS) station record."""
     ge = grid_elev_m if grid_elev_m is not None else _num(rec.get("grid_elev_m"), station_elev_m)
@@ -175,6 +183,12 @@ def extract_feature_dict(
         "cos_doy": math.cos(doy_rad),
         "tcdc_x_cos_hr": (tcdc_pct / 100.0) * math.cos(hr_rad),
         "elev_diff_m": elev_diff_m,
+        "rad_cool": (1.0 - tcdc_pct / 100.0) * math.exp(-wsp_kt / 5.0),
+        "rad_cool_x_dep": (1.0 - tcdc_pct / 100.0) * math.exp(-wsp_kt / 5.0) * dewpt_dep_f,
+        "moist_calm": ((rh_pct / 100.0) ** 2) * math.exp(-wsp_kt / 6.0),
+        "apcp_x_tcdc": math.log1p(apcp6_mm) * (tcdc_pct / 100.0),
+        "wsp_x_tcdc": wsp_kt * (tcdc_pct / 100.0),
+        "tmp_tend_6h": (tmp_f - prev_tmp_f_adj) if prev_tmp_f_adj is not None else 0.0,
     }
 
     # Station one-hot indicators for pooled/regionalized equations.

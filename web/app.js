@@ -456,6 +456,15 @@
     return "";
   }
 
+  function fmtMosSrc(src) {
+    if (src === "blend_50_50") return "50/50 blend";
+    if (src === "blend_70_30") return "70/30 blend";
+    if (src === "refs_eas_direct") return "REFS EAS direct";
+    if (src === "rrfs_refs") return "RRFS+REFS MOS";
+    if (src === "rrfs_only") return "RRFS-only MOS";
+    return src || "DMO";
+  }
+
   function describeCell(rowKey, col, data) {
     const ext = col.ext || {};
     const validStr = fmtTime(col.valid_utc, data.tz, state.localTime);
@@ -467,24 +476,24 @@
         if (col.nx === null || col.nx === undefined) return `${base} · No 12-hr extreme at this hour`;
         return `${base} · ${col.valid_hr === 12 ? "Overnight Min (N)" : "Daytime Max (X)"}: ${col.nx}°F`;
       case "TMP": {
-        const src = ext.mos_sources?.tmp_f || ext.mos_tier;
+        const src = fmtMosSrc(ext.mos_sources?.tmp_f || ext.mos_tier);
         const dmo = ext.dmo_tmp_f !== undefined ? ` · raw DMO ${ext.dmo_tmp_f}°F (${src})` : "";
         return `${base} · ${col.tmp_f}°F (grid ${ext.tmp_grid_f}°F, elev adj ${ext.elev_adj_f >= 0 ? "+" : ""}${ext.elev_adj_f}°F${dmo})`;
       }
       case "DPT": {
-        const src = ext.mos_sources?.dpt_f || ext.mos_tier;
+        const src = fmtMosSrc(ext.mos_sources?.dpt_f || ext.mos_tier);
         const dmo = ext.dmo_dpt_f !== undefined ? ` · raw DMO ${ext.dmo_dpt_f}°F (${src})` : "";
         return `${base} · ${col.dpt_f}°F (grid ${ext.dpt_grid_f}°F, RH ${ext.rh_pct ?? "—"}%${dmo})`;
       }
       case "CLD": {
-        const src = ext.mos_sources?.cld ? ` · ${ext.mos_sources.cld}` : "";
+        const src = ext.mos_sources?.cld ? ` · ${fmtMosSrc(ext.mos_sources.cld)}` : "";
         const pbk = ext.mos_p_bkn !== undefined ? ` · MOS P(BKN+)=${ext.mos_p_bkn}%${src}` : "";
         return `${base} · ${col.cld} = ${DECODERS.CLD[col.cld] || ""} (Total ${ext.tcdc_pct ?? "—"}%${pbk})`;
       }
       case "WDR":
         return `${base} · ${String(col.wdr).padStart(2, "0")} (${col.wdr === 0 ? "Calm" : ext.wdir_deg + "° true"})`;
       case "WSP": {
-        const src = ext.mos_sources?.wsp_kt || ext.mos_tier;
+        const src = fmtMosSrc(ext.mos_sources?.wsp_kt || ext.mos_tier);
         const dmo = ext.dmo_wsp_kt !== undefined ? ` · raw DMO ${ext.dmo_wsp_kt} kt (${src})` : "";
         return `${base} · ${col.wsp_kt} kt (exact ${ext.wsp_exact_kt ?? "—"} kt, gust ${ext.gust_kt ?? "—"} kt${dmo})`;
       }
@@ -492,6 +501,8 @@
         const pSrc = ext.mos_sources?.pop6 || ext.mos_tier;
         const srcTag = pSrc === "refs_eas_direct"
           ? `REFS EAS direct (DMO proxy ${ext.dmo_p06 ?? "—"}%)`
+          : pSrc === "blend_50_50" || pSrc === "blend_70_30"
+          ? `MOS ${fmtMosSrc(pSrc)} (REFS EAS ${ext.refs_eas_pop6_01 ?? "—"}%, DMO ${ext.dmo_p06 ?? "—"}%)`
           : pSrc === "rrfs_refs"
           ? `MOS RRFS+REFS (REFS EAS ${ext.refs_eas_pop6_01 ?? "—"}%, DMO ${ext.dmo_p06 ?? "—"}%)`
           : pSrc === "rrfs_only"
@@ -500,7 +511,7 @@
         return `${base} · ${col.p06 !== null ? col.p06 + "% (" + srcTag + ")" : "—"} · 6h QPF: ${ext.qpf06_in ?? "—"}"`;
       }
       case "P12":
-        return `${base} · ${col.p12 !== null ? col.p12 + "% (DMO proxy — Step 2 REFS)" : "—"} · 12h QPF: ${ext.qpf12_in ?? "—"}"`;
+        return `${base} · ${col.p12 !== null ? col.p12 + "% (derived from calibrated P06)" : "—"} · 12h QPF: ${ext.qpf12_in ?? "—"}"`;
       case "Q06":
         return `${base} · Cat ${col.q06 ?? "—"}: ${DECODERS.Q06[col.q06] || "—"} (RRFS: ${ext.qpf06_in ?? "—"}")`;
       case "Q12":
@@ -517,10 +528,16 @@
         return `${base} · ${col.typ} = ${DECODERS.TYP[col.typ] || ""}`;
       case "SNW":
         return `${base} · Cat ${col.snw ?? "—"}: ${DECODERS.SNW[col.snw] || "—"} (24h ASNOW: ${ext.snw24_in ?? "—"}")`;
-      case "CIG":
-        return `${base} · Cat ${col.cig}: ${DECODERS.CIG[col.cig] || ""} (RRFS: ${ext.ceil_ft !== null && ext.ceil_ft !== undefined ? ext.ceil_ft.toLocaleString() + " ft" : "Unlimited/No BKN-OVC"} · ${ext.flt_cat})`;
-      case "VIS":
-        return `${base} · Cat ${col.vis}: ${DECODERS.VIS[col.vis] || ""} (RRFS: ${ext.vis_sm ?? "—"} SM · ${ext.flt_cat})`;
+      case "CIG": {
+        const src = ext.mos_sources?.cig ? ` · ${fmtMosSrc(ext.mos_sources.cig)}` : "";
+        const pm = ext.mos_p_mvfr_cig !== undefined ? ` · MOS P(≤3000)=${ext.mos_p_mvfr_cig}%${src}` : "";
+        return `${base} · Cat ${col.cig}: ${DECODERS.CIG[col.cig] || ""} (RRFS: ${ext.ceil_ft !== null && ext.ceil_ft !== undefined ? ext.ceil_ft.toLocaleString() + " ft" : "Unlimited/No BKN-OVC"} · ${ext.flt_cat}${pm})`;
+      }
+      case "VIS": {
+        const src = ext.mos_sources?.vis ? ` · ${fmtMosSrc(ext.mos_sources.vis)}` : "";
+        const pm = ext.mos_p_mvfr_vis !== undefined ? ` · MOS P(≤5SM)=${ext.mos_p_mvfr_vis}%${src}` : "";
+        return `${base} · Cat ${col.vis}: ${DECODERS.VIS[col.vis] || ""} (RRFS: ${ext.vis_sm ?? "—"} SM · ${ext.flt_cat}${pm})`;
+      }
       case "OBV":
         return `${base} · ${col.obv} = ${DECODERS.OBV[col.obv] || ""}`;
       default:
@@ -1034,12 +1051,12 @@
         aTitle.textContent = `Active Per-Variable Best-Source Blend (Apples-to-Apples ops hold-out: n=${a.n_test}, ${a.test_cycles} cycles)`;
         aBlock.appendChild(aTitle);
         let aHtml = `<div class="verif-scroll"><table class="verif-table">
-          <thead><tr><th>Variable</th><th>Selected Winner</th><th>rrfs_only</th><th>rrfs_refs</th><th>Direct / Raw</th></tr></thead><tbody>`;
+          <thead><tr><th>Variable</th><th>Selected Winner</th><th>rrfs_only</th><th>rrfs_refs</th><th>50/50 Blend</th><th>70/30 Blend</th><th>Direct / Raw</th></tr></thead><tbody>`;
         for (const [k, label] of [["tmp_f", "TMP (°F) RMSE"], ["dpt_f", "DPT (°F) RMSE"], ["wsp_kt", "WSP (kt) RMSE"]]) {
           const info = a.continuous?.[k];
           if (!info) continue;
           const sc = info.scores || {};
-          aHtml += `<tr><td>${label}</td><td class="verif-improve">${info.winner}</td><td>${sc.rrfs_only ? sc.rrfs_only.rmse.toFixed(2) : "—"}</td><td>${sc.rrfs_refs ? sc.rrfs_refs.rmse.toFixed(2) : "—"}</td><td class="muted">${sc.raw_rrfs ? "Raw " + sc.raw_rrfs.rmse.toFixed(2) : "—"}</td></tr>`;
+          aHtml += `<tr><td>${label}</td><td class="verif-improve">${info.winner}</td><td>${sc.rrfs_only ? sc.rrfs_only.rmse.toFixed(2) : "—"}</td><td>${sc.rrfs_refs ? sc.rrfs_refs.rmse.toFixed(2) : "—"}</td><td>—</td><td>—</td><td class="muted">${sc.raw_rrfs ? "Raw " + sc.raw_rrfs.rmse.toFixed(2) : "—"}</td></tr>`;
         }
         for (const [k, label] of [["pop6", "P06 Brier"], ["cld_ge_bk", "CLD≥BKN Brier"], ["cig_lt_3000", "CIG≤3000 Brier"], ["vis_le_5", "VIS≤5 Brier"], ["obv_any", "OBV Brier"]]) {
           const info = a.probabilities?.[k];
@@ -1048,7 +1065,7 @@
           const rawTxt = sc.refs_eas_direct
             ? `REFS EAS ${sc.refs_eas_direct.brier.toFixed(4)} / DMO ${sc.raw_rrfs_proxy.brier.toFixed(4)}`
             : "—";
-          aHtml += `<tr><td>${label}</td><td class="verif-improve">${info.winner}</td><td>${sc.rrfs_only ? sc.rrfs_only.brier.toFixed(4) : "—"}</td><td>${sc.rrfs_refs ? sc.rrfs_refs.brier.toFixed(4) : "—"}</td><td class="muted">${rawTxt}</td></tr>`;
+          aHtml += `<tr><td>${label}</td><td class="verif-improve">${info.winner}</td><td>${sc.rrfs_only ? sc.rrfs_only.brier.toFixed(4) : "—"}</td><td>${sc.rrfs_refs ? sc.rrfs_refs.brier.toFixed(4) : "—"}</td><td>${sc.blend_50_50 ? sc.blend_50_50.brier.toFixed(4) : "—"}</td><td>${sc.blend_70_30 ? sc.blend_70_30.brier.toFixed(4) : "—"}</td><td class="muted">${rawTxt}</td></tr>`;
         }
         aHtml += `</tbody></table></div>`;
         aBlock.innerHTML += aHtml;
