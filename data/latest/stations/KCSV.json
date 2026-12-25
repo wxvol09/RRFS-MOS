@@ -32,7 +32,7 @@
       "nx": null,
       "tmp_f": 31,
       "dpt_f": 17,
-      "cld": "SC",
+      "cld": "BK",
       "wdr": 27,
       "wsp_kt": 7,
       "p06": null,
@@ -45,7 +45,7 @@
       "pos": 74,
       "typ": "S",
       "snw": null,
-      "cig": 7,
+      "cig": 6,
       "vis": 7,
       "obv": "N",
       "ext": {
@@ -84,9 +84,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 40.8,
-        "mos_p_mvfr_cig": 17.3,
-        "mos_p_mvfr_vis": 1.3
+        "mos_p_bkn": 50.6,
+        "mos_p_mvfr_cig": 17.1,
+        "mos_p_mvfr_vis": 1.2
       }
     },
     {
@@ -148,9 +148,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 91.6,
-        "mos_p_mvfr_cig": 41.9,
-        "mos_p_mvfr_vis": 4.5
+        "mos_p_bkn": 95.3,
+        "mos_p_mvfr_cig": 42.4,
+        "mos_p_mvfr_vis": 4.8
       }
     },
     {
@@ -170,7 +170,7 @@
       "t06": " 0/--",
       "t12": null,
       "poz": 0,
-      "pos": 76,
+      "pos": 75,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -212,8 +212,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 4.2,
-        "mos_p_mvfr_cig": 3.6,
+        "mos_p_bkn": 6.3,
+        "mos_p_mvfr_cig": 3.2,
         "mos_p_mvfr_vis": 0.5,
         "refs_eas_pop6_01": 10.7
       }
@@ -235,7 +235,7 @@
       "t06": null,
       "t12": null,
       "poz": 5,
-      "pos": 83,
+      "pos": 81,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -277,8 +277,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 8.1,
-        "mos_p_mvfr_cig": 6.0,
+        "mos_p_bkn": 11.4,
+        "mos_p_mvfr_cig": 5.5,
         "mos_p_mvfr_vis": 0.9
       }
     },
@@ -341,9 +341,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 3.6,
-        "mos_p_mvfr_cig": 9.0,
-        "mos_p_mvfr_vis": 1.8,
+        "mos_p_bkn": 4.9,
+        "mos_p_mvfr_cig": 8.2,
+        "mos_p_mvfr_vis": 1.7,
         "refs_eas_pop6_01": 0.1
       }
     },
@@ -364,7 +364,7 @@
       "t06": null,
       "t12": null,
       "poz": 5,
-      "pos": 90,
+      "pos": 89,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -406,9 +406,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 2.5,
-        "mos_p_mvfr_cig": 11.1,
-        "mos_p_mvfr_vis": 1.8
+        "mos_p_bkn": 3.4,
+        "mos_p_mvfr_cig": 10.4,
+        "mos_p_mvfr_vis": 1.6
       }
     },
     {
@@ -428,7 +428,7 @@
       "t06": " 0/--",
       "t12": " 0/--",
       "poz": 3,
-      "pos": 84,
+      "pos": 76,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -470,9 +470,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 4.8,
-        "mos_p_mvfr_cig": 2.9,
-        "mos_p_mvfr_vis": 0.7,
+        "mos_p_bkn": 5.9,
+        "mos_p_mvfr_cig": 2.6,
+        "mos_p_mvfr_vis": 0.6,
         "refs_eas_pop6_01": 0.0
       }
     },
@@ -493,7 +493,7 @@
       "t06": null,
       "t12": null,
       "poz": 3,
-      "pos": 79,
+      "pos": 65,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -535,9 +535,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 2.6,
-        "mos_p_mvfr_cig": 0.8,
-        "mos_p_mvfr_vis": 0.3
+        "mos_p_bkn": 3.1,
+        "mos_p_mvfr_cig": 0.7,
+        "mos_p_mvfr_vis": 0.2
       }
     },
     {
@@ -557,7 +557,7 @@
       "t06": " 0/--",
       "t12": null,
       "poz": 10,
-      "pos": 80,
+      "pos": 68,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -600,7 +600,7 @@
           "vis": "rrfs_only"
         },
         "mos_p_bkn": 0.8,
-        "mos_p_mvfr_cig": 0.9,
+        "mos_p_mvfr_cig": 0.8,
         "mos_p_mvfr_vis": 0.4,
         "refs_eas_pop6_01": 0.0
       }
@@ -622,7 +622,7 @@
       "t06": null,
       "t12": null,
       "poz": 10,
-      "pos": 75,
+      "pos": 67,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -664,8 +664,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 1.0,
-        "mos_p_mvfr_cig": 1.2,
+        "mos_p_bkn": 1.1,
+        "mos_p_mvfr_cig": 1.0,
         "mos_p_mvfr_vis": 0.5
       }
     },
@@ -686,7 +686,7 @@
       "t06": " 0/--",
       "t12": " 0/--",
       "poz": 10,
-      "pos": 69,
+      "pos": 61,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -728,8 +728,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 4.1,
-        "mos_p_mvfr_cig": 1.8,
+        "mos_p_bkn": 4.0,
+        "mos_p_mvfr_cig": 1.5,
         "mos_p_mvfr_vis": 1.0,
         "refs_eas_pop6_01": 0.0
       }
@@ -751,7 +751,7 @@
       "t06": null,
       "t12": null,
       "poz": 10,
-      "pos": 91,
+      "pos": 89,
       "typ": "S",
       "snw": null,
       "cig": 8,
@@ -793,8 +793,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 9.0,
-        "mos_p_mvfr_cig": 3.6,
+        "mos_p_bkn": 8.7,
+        "mos_p_mvfr_cig": 3.1,
         "mos_p_mvfr_vis": 1.8
       }
     },
@@ -815,7 +815,7 @@
       "t06": " 0/--",
       "t12": null,
       "poz": 10,
-      "pos": 93,
+      "pos": 91,
       "typ": "S",
       "snw": 0,
       "cig": 8,
@@ -857,9 +857,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 10.2,
-        "mos_p_mvfr_cig": 6.4,
-        "mos_p_mvfr_vis": 2.8,
+        "mos_p_bkn": 9.7,
+        "mos_p_mvfr_cig": 5.7,
+        "mos_p_mvfr_vis": 2.6,
         "refs_eas_pop6_01": 0.0
       }
     },
@@ -880,7 +880,7 @@
       "t06": null,
       "t12": null,
       "poz": 0,
-      "pos": 85,
+      "pos": 79,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -922,9 +922,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 25.7,
-        "mos_p_mvfr_cig": 3.8,
-        "mos_p_mvfr_vis": 1.8
+        "mos_p_bkn": 24.9,
+        "mos_p_mvfr_cig": 3.4,
+        "mos_p_mvfr_vis": 1.5
       }
     },
     {
@@ -944,7 +944,7 @@
       "t06": " 0/--",
       "t12": " 0/--",
       "poz": 0,
-      "pos": 57,
+      "pos": 44,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -986,9 +986,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 24.4,
-        "mos_p_mvfr_cig": 2.1,
-        "mos_p_mvfr_vis": 1.1,
+        "mos_p_bkn": 23.4,
+        "mos_p_mvfr_cig": 1.9,
+        "mos_p_mvfr_vis": 0.9,
         "refs_eas_pop6_01": 0.0
       }
     },
@@ -1009,7 +1009,7 @@
       "t06": null,
       "t12": null,
       "poz": 0,
-      "pos": 59,
+      "pos": 51,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -1051,9 +1051,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 19.4,
-        "mos_p_mvfr_cig": 1.7,
-        "mos_p_mvfr_vis": 0.7
+        "mos_p_bkn": 19.7,
+        "mos_p_mvfr_cig": 1.5,
+        "mos_p_mvfr_vis": 0.6
       }
     },
     {
@@ -1073,7 +1073,7 @@
       "t06": " 0/--",
       "t12": null,
       "poz": 0,
-      "pos": 73,
+      "pos": 72,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -1115,9 +1115,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 17.7,
-        "mos_p_mvfr_cig": 3.9,
-        "mos_p_mvfr_vis": 1.3,
+        "mos_p_bkn": 17.5,
+        "mos_p_mvfr_cig": 3.6,
+        "mos_p_mvfr_vis": 1.2,
         "refs_eas_pop6_01": 0.0
       }
     },
@@ -1138,7 +1138,7 @@
       "t06": null,
       "t12": null,
       "poz": 3,
-      "pos": 51,
+      "pos": 40,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -1180,8 +1180,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 17.2,
-        "mos_p_mvfr_cig": 1.9,
+        "mos_p_bkn": 17.1,
+        "mos_p_mvfr_cig": 1.6,
         "mos_p_mvfr_vis": 0.9
       }
     },
@@ -1202,7 +1202,7 @@
       "t06": " 0/--",
       "t12": " 0/--",
       "poz": 3,
-      "pos": 55,
+      "pos": 49,
       "typ": "R",
       "snw": null,
       "cig": 8,
@@ -1244,8 +1244,8 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 32.3,
-        "mos_p_mvfr_cig": 3.9,
+        "mos_p_bkn": 33.7,
+        "mos_p_mvfr_cig": 3.2,
         "mos_p_mvfr_vis": 1.7,
         "refs_eas_pop6_01": 0.5
       }
@@ -1260,14 +1260,14 @@
       "cld": "OV",
       "wdr": 20,
       "wsp_kt": 7,
-      "p06": 92,
-      "p12": 92,
+      "p06": 93,
+      "p12": 93,
       "q06": 3,
       "q12": 3,
       "t06": null,
       "t12": null,
       "poz": 0,
-      "pos": 66,
+      "pos": 55,
       "typ": "R",
       "snw": 0,
       "cig": 5,
@@ -1309,9 +1309,9 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 94.8,
-        "mos_p_mvfr_cig": 61.9,
-        "mos_p_mvfr_vis": 27.8,
+        "mos_p_bkn": 95.3,
+        "mos_p_mvfr_cig": 61.4,
+        "mos_p_mvfr_vis": 26.8,
         "refs_eas_pop6_01": null
       }
     },
@@ -1332,7 +1332,7 @@
       "t06": " 0/--",
       "t12": " 0/--",
       "poz": 0,
-      "pos": 38,
+      "pos": 42,
       "typ": "R",
       "snw": null,
       "cig": 5,
@@ -1374,16 +1374,16 @@
           "cig": "rrfs_only",
           "vis": "rrfs_only"
         },
-        "mos_p_bkn": 94.3,
-        "mos_p_mvfr_cig": 86.4,
-        "mos_p_mvfr_vis": 12.7,
+        "mos_p_bkn": 95.6,
+        "mos_p_mvfr_cig": 88.2,
+        "mos_p_mvfr_vis": 11.4,
         "refs_eas_pop6_01": null
       }
     }
   ],
-  "mos_trained_utc": "2026-12-24T21:55:30Z",
-  "raw_text": " KCSV   RRFS/REFS MOS GUIDANCE   12/24/2026  1800 UTC                \n DT /DEC  25                  /DEC  26                /DEC  27       \n HR   00 03 06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 12 18 \n N/X              27          37          32          48       35    \n TMP  31 28 27 27 28 29 35 38 34 33 32 32 33 40 48 48 40 37 34 36 40 \n DPT  17 18 13 13 15 14 13 12 15 17 20 22 22 23 26 24 25 24 24 34 33 \n CLD  SC OV CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL OV OV \n WDR  27 27 27 26 26 26 26 25 24 23 22 21 22 22 20 19 18 20 20 20 28 \n WSP  07 08 09 10 09 09 10 08 02 03 02 02 02 04 05 06 04 04 06 07 11 \n P06        11     0     0     0     0     0     0     0     0 92 79 \n P12              11           0           0           0       92    \n Q06         0     0     0     0     0     0     0     0     0  3  2 \n Q12               0           0           0           0        3    \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12                  0/--        0/--        0/--        0/--  0/-- \n POZ  10  0  0  5  5  5  3  3 10 10 10 10 10  0  0  0  0  3  3  0  0 \n POS  74 77 76 83 89 90 84 79 80 75 69 91 93 85 57 59 73 51 55 66 38 \n TYP   S  S  S  S  S  S  R  R  S  S  S  S  S  R  R  R  R  R  R  R  R \n SNW                                       0                    0    \n CIG   7  6  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  5  5 \n VIS   7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N ",
-  "generated_utc": "2026-12-24T23:24:10Z",
+  "mos_trained_utc": "2026-12-25T01:58:32Z",
+  "raw_text": " KCSV   RRFS/REFS MOS GUIDANCE   12/24/2026  1800 UTC                \n DT /DEC  25                  /DEC  26                /DEC  27       \n HR   00 03 06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 12 18 \n N/X              27          37          32          48       35    \n TMP  31 28 27 27 28 29 35 38 34 33 32 32 33 40 48 48 40 37 34 36 40 \n DPT  17 18 13 13 15 14 13 12 15 17 20 22 22 23 26 24 25 24 24 34 33 \n CLD  BK OV CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL CL OV OV \n WDR  27 27 27 26 26 26 26 25 24 23 22 21 22 22 20 19 18 20 20 20 28 \n WSP  07 08 09 10 09 09 10 08 02 03 02 02 02 04 05 06 04 04 06 07 11 \n P06        11     0     0     0     0     0     0     0     0 93 79 \n P12              11           0           0           0       93    \n Q06         0     0     0     0     0     0     0     0     0  3  2 \n Q12               0           0           0           0        3    \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12                  0/--        0/--        0/--        0/--  0/-- \n POZ  10  0  0  5  5  5  3  3 10 10 10 10 10  0  0  0  0  3  3  0  0 \n POS  74 77 75 81 89 89 76 65 68 67 61 89 91 79 44 51 72 40 49 55 42 \n TYP   S  S  S  S  S  S  R  R  S  S  S  S  S  R  R  R  R  R  R  R  R \n SNW                                       0                    0    \n CIG   6  6  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  5  5 \n VIS   7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N  N ",
+  "generated_utc": "2026-12-25T02:09:56Z",
   "gfs_mav": {
     "icao": "KCSV",
     "cycle_utc": "2026-12-24T18:00:00Z",
@@ -1898,24 +1898,81 @@
   },
   "metar_latest": {
     "icao": "KCSV",
-    "obs_time_utc": "2026-12-24T22:53:00Z",
+    "obs_time_utc": "2026-12-25T01:53:00Z",
     "report_type": "METAR",
-    "raw": "METAR KCSV 242253Z AUTO 26005KT 10SM CLR M01/M08 A2988 RMK AO2 SLP129 T10111083",
+    "raw": "METAR KCSV 250153Z AUTO 29008KT 10SM FEW034 SCT043 OVC055 M01/M08 A2997 RMK AO2 SNB29E46 SLP161 P0000 T10111078",
     "temp_c": -1.1,
     "temp_f": 30.0,
-    "dewp_c": -8.3,
-    "dewp_f": 17.1,
-    "wdir": 260,
-    "wspd_kt": 5,
+    "dewp_c": -7.8,
+    "dewp_f": 18.0,
+    "wdir": 290,
+    "wspd_kt": 8,
     "wgst_kt": null,
     "visib_sm": "10+",
-    "cover": "CLR",
-    "ceiling_ft": null,
+    "cover": "OVC",
+    "ceiling_ft": 5500,
     "flt_cat": "VFR",
-    "altim_hpa": 1011.9,
+    "altim_hpa": 1015,
     "wx_string": null
   },
   "metar_history": [
+    {
+      "icao": "KCSV",
+      "obs_time_utc": "2026-12-25T01:53:00Z",
+      "report_type": "METAR",
+      "raw": "METAR KCSV 250153Z AUTO 29008KT 10SM FEW034 SCT043 OVC055 M01/M08 A2997 RMK AO2 SNB29E46 SLP161 P0000 T10111078",
+      "temp_c": -1.1,
+      "temp_f": 30.0,
+      "dewp_c": -7.8,
+      "dewp_f": 18.0,
+      "wdir": 290,
+      "wspd_kt": 8,
+      "wgst_kt": null,
+      "visib_sm": "10+",
+      "cover": "OVC",
+      "ceiling_ft": 5500,
+      "flt_cat": "VFR",
+      "altim_hpa": 1015,
+      "wx_string": null
+    },
+    {
+      "icao": "KCSV",
+      "obs_time_utc": "2026-12-25T00:53:00Z",
+      "report_type": "METAR",
+      "raw": "METAR KCSV 250053Z AUTO 27008KT 10SM OVC048 M01/M08 A2995 RMK AO2 SLP154 T10111078",
+      "temp_c": -1.1,
+      "temp_f": 30.0,
+      "dewp_c": -7.8,
+      "dewp_f": 18.0,
+      "wdir": 270,
+      "wspd_kt": 8,
+      "wgst_kt": null,
+      "visib_sm": "10+",
+      "cover": "OVC",
+      "ceiling_ft": 4800,
+      "flt_cat": "VFR",
+      "altim_hpa": 1014.3,
+      "wx_string": null
+    },
+    {
+      "icao": "KCSV",
+      "obs_time_utc": "2026-12-24T23:53:00Z",
+      "report_type": "METAR",
+      "raw": "METAR KCSV 242353Z AUTO 26006KT 10SM OVC046 M01/M08 A2992 RMK AO2 SLP142 60000 T10111083 10017 21011 53019",
+      "temp_c": -1.1,
+      "temp_f": 30.0,
+      "dewp_c": -8.3,
+      "dewp_f": 17.1,
+      "wdir": 260,
+      "wspd_kt": 6,
+      "wgst_kt": null,
+      "visib_sm": "10+",
+      "cover": "OVC",
+      "ceiling_ft": 4600,
+      "flt_cat": "VFR",
+      "altim_hpa": 1013.3,
+      "wx_string": null
+    },
     {
       "icao": "KCSV",
       "obs_time_utc": "2026-12-24T22:53:00Z",
@@ -1971,63 +2028,6 @@
       "ceiling_ft": null,
       "flt_cat": "VFR",
       "altim_hpa": 1011.3,
-      "wx_string": null
-    },
-    {
-      "icao": "KCSV",
-      "obs_time_utc": "2026-12-24T19:53:00Z",
-      "report_type": "METAR",
-      "raw": "METAR KCSV 241953Z AUTO 29009KT 10SM CLR 01/M09 A2985 RMK AO2 SLP112 T00111094",
-      "temp_c": 1.1,
-      "temp_f": 34.0,
-      "dewp_c": -9.4,
-      "dewp_f": 15.1,
-      "wdir": 290,
-      "wspd_kt": 9,
-      "wgst_kt": null,
-      "visib_sm": "10+",
-      "cover": "CLR",
-      "ceiling_ft": null,
-      "flt_cat": "VFR",
-      "altim_hpa": 1010.9,
-      "wx_string": null
-    },
-    {
-      "icao": "KCSV",
-      "obs_time_utc": "2026-12-24T18:53:00Z",
-      "report_type": "METAR",
-      "raw": "METAR KCSV 241853Z AUTO 29011KT 10SM CLR 01/M08 A2988 RMK AO2 SNB00E04 PRESRR SLP122 P0000 T00061078",
-      "temp_c": 0.6,
-      "temp_f": 33.1,
-      "dewp_c": -7.8,
-      "dewp_f": 18.0,
-      "wdir": 290,
-      "wspd_kt": 11,
-      "wgst_kt": null,
-      "visib_sm": "10+",
-      "cover": "CLR",
-      "ceiling_ft": null,
-      "flt_cat": "VFR",
-      "altim_hpa": 1011.9,
-      "wx_string": null
-    },
-    {
-      "icao": "KCSV",
-      "obs_time_utc": "2026-12-24T17:53:00Z",
-      "report_type": "METAR",
-      "raw": "METAR KCSV 241753Z AUTO 27012KT 10SM SCT023 BKN120 00/M06 A2987 RMK AO2 SNE44 SLP119 P0000 60000 T00001056 10011 21011 58011",
-      "temp_c": 0,
-      "temp_f": 32.0,
-      "dewp_c": -5.6,
-      "dewp_f": 21.9,
-      "wdir": 270,
-      "wspd_kt": 12,
-      "wgst_kt": null,
-      "visib_sm": "10+",
-      "cover": "BKN",
-      "ceiling_ft": 12000,
-      "flt_cat": "VFR",
-      "altim_hpa": 1011.6,
       "wx_string": null
     }
   ]
