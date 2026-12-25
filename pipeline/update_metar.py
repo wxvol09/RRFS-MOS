@@ -43,19 +43,6 @@ def main() -> int:
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     logger.info("Wrote %s (%d stations)", out_path, len(latest_by_icao))
 
-    # Also update tab summary badges in index.json when present.
-    index_path = output_dir / "index.json"
-    if index_path.exists():
-        idx = json.loads(index_path.read_text(encoding="utf-8"))
-        for st_entry in idx.get("stations", []):
-            obs = latest_by_icao.get(st_entry.get("icao"))
-            if obs:
-                st_entry["latest_flt_cat"] = obs.get("flt_cat")
-                st_entry["latest_temp_f"] = obs.get("temp_f")
-        idx["metar_updated_utc"] = now_utc
-        index_path.write_text(json.dumps(idx, indent=2), encoding="utf-8")
-        logger.info("Updated METAR badges in %s", index_path)
-
     for icao, obs in latest_by_icao.items():
         logger.info("  %s | %s | %s", icao, obs.get("obs_time_utc"), obs.get("raw"))
     return 0
