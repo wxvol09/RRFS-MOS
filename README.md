@@ -5,10 +5,11 @@ A Python + static HTML/JS pipeline that produces **GFS MOS (MAV)-formatted guida
 - **KOQT** — Oak Ridge, TN (906 ft, Eastern Time)
 - **KTYS** — Knoxville / McGhee Tyson Airport, TN (984 ft, Eastern Time)
 - **KCSV** — Crossville Memorial-Whitson Field, TN (1,867 ft, Central Time)
+- **KPAH** — Paducah / Barkley Regional Airport, KY (410 ft, Central Time)
 
-Alongside RRFS output, it fetches live **METARs** (`aviationweather.gov`) and official **GFS MOS (MAV)** bulletins (`nomads.ncep.noaa.gov`) for side-by-side comparison, and archives every cycle + observation in SQLite (`data/archive/mos_archive.sqlite`) to support future **Phase 2 statistical MOS training**.
+Alongside RRFS output, it fetches live **METARs** (`aviationweather.gov` in pipeline + direct hourly `api.weather.gov` refresh in the browser) and official **GFS MOS (MAV)** bulletins (`nomads.ncep.noaa.gov`) for side-by-side comparison, and archives every cycle + observation in SQLite (`data/archive/mos_archive.sqlite`).
 
-> **Real Statistical MOS (Trained):** Backed by **classic NWS-style Ridge linear (residual error-targeting) + pooled L2 logistic regression equations** trained on **`20,275` matched `(model, METAR)` pairs** across all four seasons (`noaa-rrfs-ops-pds` RRFS+REFS `00/06/12/18Z` from `2026-08-13` → `2026-12-24 00Z`, plus `noaa-rrfs-pds/retro_output_final/` Summer 2023 / Winter 2024 / Spring 2024). Automatic apples-to-apples best-source selection picks the best-verified source per variable (`rrfs_only`, `rrfs_refs`, or `refs_eas_direct`), and rare events below minimum sample thresholds fall back honestly.
+> **Real Statistical MOS (Trained):** Backed by **classic NWS-style Ridge linear (residual error-targeting) + pooled L2 logistic regression equations** trained on **`26,828` matched `(model, METAR)` pairs** across all 4 stations, all 4 daily cycles (`00/06/12/18Z`, `2026-08-13` → `2026-12-24 00Z`), and all 4 seasons (`noaa-rrfs-pds/retro_output_final/` Summer 2023 / Winter 2024 / Spring 2024). Automatic apples-to-apples best-source selection picks the best-verified source per variable (`rrfs_only`, `rrfs_refs`, or `refs_eas_direct`), and rare events below minimum sample thresholds fall back honestly.
 
 ---
 
