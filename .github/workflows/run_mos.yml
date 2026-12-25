@@ -49,6 +49,7 @@ jobs:
           git add data/latest/ data/archive/mos_archive.sqlite || true
           if ! git diff --cached --quiet; then
             git commit -m "Update RRFS/REFS MOS bulletins $(date -u +'%Y-%m-%d %H:%MZ')"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."

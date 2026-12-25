@@ -1,0 +1,64 @@
+name: Update Hourly METARs & Redeploy Pages
+
+on:
+  schedule:
+    # Run at :58 past every hour (right after ASOS :53 release on aviationweather.gov).
+    - cron: "58 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "rrfs-mos-pages"
+  cancel-in-progress: false
+
+jobs:
+  update-metar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install --no-cache-dir requests
+
+      - name: Fetch latest hourly METARs from AWC
+        run: python -m pipeline.update_metar
+
+      - name: Commit updated metar_live.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest/metar_live.json data/latest/index.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update hourly METARs $(date -u +'%Y-%m-%d %H:%MZ')"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No METAR changes."
+          fi
+
+      - name: Stage static GitHub Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r web/* _site/
+          cp -r data/latest/* _site/data/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5

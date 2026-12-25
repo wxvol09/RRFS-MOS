@@ -194,22 +194,44 @@
     const btn = el("refreshMetarBtn");
     if (manual && btn) btn.textContent = "Loading…";
 
+    const updateIfNewer = (icao, obs) => {
+      if (!obs || !obs.obs_time_utc) return;
+      const cur = state.liveMetars[icao];
+      if (!cur || new Date(obs.obs_time_utc) > new Date(cur.obs_time_utc)) {
+        state.liveMetars[icao] = obs;
+      }
+    };
+
+    // 1. Primary: same-origin hourly AWC feed updated by GitHub Actions (zero CORS, fresh :53 METARs).
+    try {
+      const resp = await fetch(`${DATA_BASE}/metar_live.json?t=${Date.now()}`);
+      if (resp.ok) {
+        const liveData = await resp.json();
+        for (const [icao, obs] of Object.entries(liveData.stations || {})) {
+          updateIfNewer(icao, { ...obs, _source: "live_awc" });
+        }
+      }
+    } catch (err) {
+      // Optional file may not exist on older snapshots; fall through to NWS.
+    }
+
+    // 2. Secondary: direct CORS-safe simple GET to api.weather.gov (NO custom headers / NO cache-control
+    //    so browsers never fail CORS preflight against api.weather.gov's restricted Allow-Headers!).
     await Promise.allSettled(
       state.manifest.stations.map(async (st) => {
         try {
           const url = `https://api.weather.gov/stations/${encodeURIComponent(st.icao)}/observations?limit=15`;
-          const resp = await fetch(url, { cache: "no-store", headers: { Accept: "application/geo+json" } });
+          const resp = await fetch(url);
           if (!resp.ok) return;
           const payload = await resp.json();
           const features = payload.features || [];
-          // Pick the newest actual routine METAR/SPECI (non-empty rawMessage).
           const metarFeat = features.find((f) => (f?.properties?.rawMessage || "").trim().length > 0);
           if (metarFeat) {
             const parsed = parseNwsObservation(st.icao, metarFeat.properties);
-            if (parsed) state.liveMetars[st.icao] = parsed;
+            if (parsed) updateIfNewer(st.icao, parsed);
           }
         } catch (err) {
-          // Non-fatal: dashboard keeps showing last valid snapshot.
+          // Non-fatal: dashboard keeps newest valid observation.
         }
       })
     );
@@ -337,14 +359,18 @@
     const pill = el("metarFltCat");
     const srcChip = el("metarSourceChip");
     if (srcChip) {
-      if (obs?._source === "live_nws") {
+      if (obs?._source === "live_awc") {
+        srcChip.textContent = "Hourly AWC";
+        srcChip.className = "chip chip-live";
+        srcChip.title = "Fresh hourly METAR from aviationweather.gov (updated at :58 past each hour)";
+      } else if (obs?._source === "live_nws") {
         srcChip.textContent = "Live NWS";
         srcChip.className = "chip chip-live";
-        srcChip.title = "Updated directly from api.weather.gov (auto-refreshes every hour at :56 & every 10 min)";
+        srcChip.title = "Updated directly from api.weather.gov (CORS-safe GET)";
       } else {
         srcChip.textContent = "Snapshot";
         srcChip.className = "chip";
-        srcChip.title = "From latest pipeline run snapshot";
+        srcChip.title = "From latest 6-hr pipeline run snapshot";
       }
     }
     const stats = el("metarStats");
