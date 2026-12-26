@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Description Document (PDD) — RRFS/REFS MOS Guidance</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .pdd-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+    }
+    .pdd-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+    .toc-card {
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 4px 18px;
+      margin: 8px 0 0;
+      padding-left: 0;
+      list-style: none;
+      font-size: 0.86rem;
+    }
+    .toc-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .pdd-section {
+      margin-bottom: 16px;
+    }
+    .pdd-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .pdd-section h3 {
+      margin: 14px 0 6px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .pdd-section p, .pdd-section li {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.56;
+    }
+    .pdd-section p {
+      margin: 6px 0 8px;
+    }
+    .pdd-section ul, .pdd-section ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .pdd-section code {
+      font-family: var(--mono);
+      font-size: 0.81em;
+      background: var(--bg-elev-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .pdd-section a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .pdd-section a:hover {
+      text-decoration: underline;
+    }
+    .pdd-table-wrap {
+      overflow-x: auto;
+      margin: 8px 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .pdd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-family: var(--sans);
+    }
+    .pdd-table th, .pdd-table td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .pdd-table tr:last-child td {
+      border-bottom: none;
+    }
+    .pdd-table th {
+      background: var(--bg-elev-2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pdd-table td.num, .pdd-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .pdd-table td.mono {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      white-space: nowrap;
+    }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-elev-2);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.85rem;
+    }
+    .callout-warn {
+      border-left-color: var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .callout strong {
+      color: var(--text);
+    }
+    .formula-box {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+      margin: 8px 0;
+    }
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .feat-tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev-2);
+      color: var(--text);
+    }
+    .feat-tag-new {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .mav-sample {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 8px 0;
+    }
+    @media print {
+      :root, html[data-theme="dark"] {
+        --bg: #ffffff;
+        --bg-elev: #ffffff;
+        --bg-elev-2: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0369a1;
+        --accent-soft: #e0f2fe;
+        --shadow: none;
+      }
+      .pdd-actions, .toc-card {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .pdd-shell {
+        max-width: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pdd-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">WX</div>
+        <div>
+          <h1>Product Description Document (PDD) <span class="muted">/ RRFS/REFS MOS</span></h1>
+          <div class="subtitle">Document ID: RRFS-MOS-PDD-v1.0 · Experimental MAV-Format Statistical Guidance</div>
+        </div>
+      </div>
+      <div class="pdd-actions">
+        <a class="btn" href="./index.html">← Live Dashboard</a>
+        <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+        <button class="btn btn-icon" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <div class="doc-meta-grid">
+      <div class="stat-box">
+        <div class="stat-label">Product Status</div>
+        <div class="stat-value">Experimental (v1.0)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Effective Date</div>
+        <div class="stat-value">2026-12-25</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Active Stations</div>
+        <div class="stat-value">KOQT · KTYS · KCSV · KPAH</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Model Trained UTC</div>
+        <div class="stat-value">2026-12-25 16:59Z</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Bulletin Format</div>
+        <div class="stat-value">69-Column NWS MAV</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Update Cadence</div>
+        <div class="stat-value">4×/day (00/06/12/18Z)</div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>Operational Notice:</strong> This is an independent, non-official statistical guidance product built for experimental, research, and personal weather-analysis use. It is not produced or endorsed by NOAA, NWS, or MDL. Always consult official NWS forecasts, TAFs, and warnings for safety-critical or operational decisions.
+    </div>
+
+    <nav class="card toc-card" aria-label="Table of contents">
+      <strong>Contents</strong>
+      <ol class="toc-list">
+        <li><a href="#purpose">1. Purpose &amp; Scope</a></li>
+        <li><a href="#stations">2. Supported Stations &amp; Grid Mapping</a></li>
+        <li><a href="#sources">3. Data Sources &amp; Retrieval</a></li>
+        <li><a href="#training-data">4. Training Archive &amp; Pairing Rules</a></li>
+        <li><a href="#methodology">5. Statistical Methodology &amp; Features</a></li>
+        <li><a href="#verification">6. Verification &amp; Skill Scores</a></li>
+        <li><a href="#format">7. MAV Bulletin Format &amp; Code Reference</a></li>
+        <li><a href="#automation">8. Production Automation &amp; Hosting</a></li>
+        <li><a href="#limitations">9. Limitations, Disclaimers &amp; Change Log</a></li>
+        <li><a href="#references">10. References &amp; Links</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. Purpose & Scope -->
+    <section class="card pdd-section" id="purpose">
+      <h2>1. Purpose &amp; Scope</h2>
+      <p>
+        With NOAA’s Rapid Refresh Forecast System (RRFS) replacing the North American Mesoscale Forecast System (NAM), traditional NAM-based Model Output Statistics (MOS) guidance is no longer available. This product fills that gap for four East Tennessee and Western Kentucky observation sites by producing a <strong>true statistical MOS</strong> bulletin—trained on paired historical RRFS/REFS forecasts and routine ASOS/METAR observations—formatted identically to the classic <strong>69-column NWS GFS MOS (MAV)</strong> short-range text bulletin.
+      </p>
+      <p>
+        Unlike simple direct-model-output (DMO) text dumps, this pipeline learns station-specific forecast-error corrections (Ridge regression) and regionalized probability/category equations (pooled L2 logistic regression), validated strictly out-of-sample on held-out chronological forecast cycles. It runs completely free using open NOAA data, pure Python (<code>numpy</code> + <code>eccodes</code> + <code>requests</code>), GitHub Actions, and a static HTML/CSS/JavaScript dashboard.
+      </p>
+    </section>
+
+    <!-- 2. Stations -->
+    <section class="card pdd-section" id="stations">
+      <h2>2. Supported Stations &amp; RRFS 3-km Grid Mapping</h2>
+      <p>
+        Surface fields are interpolated from the operational RRFS 3-km Lambert Conformal CONUS grid (<code>1799 × 1059</code>) using cached inverse-distance-squared bilinear weights across the four surrounding grid corners (<code>data/cache/rrfs_station_grid.json</code>). Station elevations come from Aviation Weather Center metadata. A standard environmental lapse rate of <code>0.0065 °C/m</code> adjusts 2-m temperature and dewpoint from model terrain elevation to true station elevation before statistical calibration.
+      </p>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>ICAO</th>
+              <th>Station Name</th>
+              <th class="num">Lat (°N)</th>
+              <th class="num">Lon (°W)</th>
+              <th class="num">Stn Elev</th>
+              <th class="num">Grid Elev</th>
+              <th class="num">Elev Adj</th>
+              <th class="num">Nearest Dist</th>
+              <th class="num">Grid (j, i)</th>
+              <th>WMO / TZ / TAF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>KOQT</strong></td>
+              <td>Oak Ridge, TN</td>
+              <td class="num">36.0230</td>
+              <td class="num">-84.2336</td>
+              <td class="num">276.0 m (906 ft)</td>
+              <td class="num">289.8 m</td>
+              <td class="num">+0.16°F</td>
+              <td class="num">0.49 km</td>
+              <td class="num">(466, 1296)</td>
+              <td class="mono">72427 · ET · No TAF</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>KTYS</strong></td>
+              <td>Knoxville / McGhee Tyson, TN</td>
+              <td class="num">35.8180</td>
+              <td class="num">-83.9857</td>
+              <td class="num">300.0 m (984 ft)</td>
+              <td class="num">274.7 m</td>
+              <td class="num">-0.30°F</td>
+              <td class="num">1.70 km</td>
+              <td class="num">(459, 1304)</td>
+              <td class="mono">72326 · ET · TAF</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>KCSV</strong></td>
+              <td>Crossville Memorial-Whitson, TN</td>
+              <td class="num">35.9510</td>
+              <td class="num">-85.0814</td>
+              <td class="num">569.0 m (1,867 ft)</td>
+              <td class="num">558.4 m</td>
+              <td class="num">-0.12°F</td>
+              <td class="num">0.86 km</td>
+              <td class="num">(460, 1271)</td>
+              <td class="mono">72325 · CT · TAF</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>KPAH</strong></td>
+              <td>Paducah / Barkley Rgnl, KY</td>
+              <td class="num">37.0652</td>
+              <td class="num">-88.7793</td>
+              <td class="num">125.0 m (410 ft)</td>
+              <td class="num">121.6 m</td>
+              <td class="num">-0.04°F</td>
+              <td class="num">0.71 km</td>
+              <td class="num">(488, 1157)</td>
+              <td class="mono">72435 · CT · TAF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:0.8rem;">
+        Note: Because RRFS/REFS GRIB2 files cover the full CONUS domain, adding regional stations adds negligible download volume or runtime. Positive <code>Elev Adj</code> indicates the model terrain lies above true station elevation (adiabatic/lapse warming down to station altitude).
+      </p>
+    </section>
+
+    <!-- 3. Data Sources -->
+    <section class="card pdd-section" id="sources">
+      <h2>3. Data Sources &amp; Retrieval Architecture</h2>
+      <p>
+        Rather than downloading multi-hundred-megabyte full GRIB2 files, the Python fetchers read each file’s companion <code>.idx</code> inventory and perform targeted HTTP <code>Range</code> byte-range requests (merging adjacent messages), decoding solely the required fields in memory with ECMWF <code>eccodes</code>.
+      </p>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Dataset / Feed</th>
+              <th>Source Endpoint / Bucket</th>
+              <th>Resolution &amp; Leads</th>
+              <th>Role in Pipeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Operational RRFS 2dfld</strong></td>
+              <td class="mono">s3://noaa-rrfs-ops-pds/<br /><span class="muted">Fallback: NOMADS rrfs/prod</span></td>
+              <td>3 km CONUS · 00/06/12/18Z<br />21 MAV leads: <code>f006–f060</code> (3h), <code>f066</code>, <code>f072</code></td>
+              <td>Primary deterministic predictors (TMP, DPT, RH, U/V, GUST, TCDC/L/M/H, ceiling, VIS, APCP, ASNOW, REFC, CAPE, p-types, terrain HGT). Handles <code>0-1/0-2/0-3 day</code> cumulative labels.</td>
+            </tr>
+            <tr>
+              <td><strong>Operational REFS <code>ensprod</code></strong></td>
+              <td class="mono">s3://noaa-rrfs-ops-pds/</td>
+              <td>Ensemble products · 00/06/12/18Z<br /><code>mean</code>, <code>sprd</code>, <code>eas</code>, <code>prob</code> to <code>f60</code></td>
+              <td>Ensemble mean, spread, EAS 6-hr PoP (0.01/0.25/0.50 in), and exceedance probabilities (VIS, CIG, p-types, T&lt;0°C, LTNG, REFC). Always encoded 0–100%; unconditionally divided by <code>100.0</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Retrospective RRFS</strong></td>
+              <td class="mono">s3://noaa-rrfs-pds/retro_output_final/</td>
+              <td>Deterministic <code>prslev</code> (no REFS)<br />Summer 2023 · Winter &amp; Spring 2024</td>
+              <td>Extends seasonal coverage (especially winter cold/snow regimes) for the <code>rrfs_only</code> MOS tier and conditional snow (<code>POS</code>) calibration.</td>
+            </tr>
+            <tr>
+              <td><strong>Historical ASOS/METAR</strong></td>
+              <td class="mono">mesonet.agron.iastate.edu/<br />cgi-bin/request/asos.py</td>
+              <td>Routine <code>:53</code> hourly obs<br /><code>report_type=3</code> (IPv4 HTTP)</td>
+              <td>Ground-truth observations archived in <code>iem_metar</code> for pairing and verification (temperature, dewpoint, wind, visibility, sky cover, ceiling, 1-hr precip, weather codes).</td>
+            </tr>
+            <tr>
+              <td><strong>Live Hourly METARs</strong></td>
+              <td class="mono">aviationweather.gov/api/data/metar<br /><span class="muted">Browser fallback: api.weather.gov</span></td>
+              <td>Hourly at <code>:58</code> UTC<br />Written to <code>data/latest/metar_live.json</code></td>
+              <td>Server-side cron fetches full <code>:53</code> AWC METARs (AWC lacks CORS headers for direct browser reads). Dashboard reads <code>metar_live.json</code> first and falls back to CORS-safe NWS API GETs.</td>
+            </tr>
+            <tr>
+              <td><strong>Official GFS MOS (MAV)</strong></td>
+              <td class="mono">nomads.ncep.noaa.gov/pub/data/<br />nccf/com/gfs_mos/prod/</td>
+              <td><code>mdl_gfsmav.tCCz</code><br />Matched or latest cycle</td>
+              <td>Reference comparison only (not used as a predictor). Displayed side-by-side with <code>RRFS − GFS</code> deltas and meteogram overlays.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Training Archive -->
+    <section class="card pdd-section" id="training-data">
+      <h2>4. Training Archive &amp; Observation Pairing Rules</h2>
+      <p>
+        The training database (<code>data/archive/mos_training.sqlite</code>) stores extracted point forecasts alongside routine METAR observations. As of <strong>2026-12-25</strong>, it contains <strong>46,617</strong> routine hourly METAR records (<code>2023-07-01T00:53Z</code> through <code>2026-12-24T19:53Z</code>) and <strong>26,828</strong> paired RRFS+METAR forecast rows across four distinct datasets:
+      </p>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Source / REFS?</th>
+              <th class="num">Cycles</th>
+              <th>Cycle Range (UTC)</th>
+              <th class="num">Stored Rows</th>
+              <th class="num">Paired w/ METAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">retro_summer</td>
+              <td><code>noaa-rrfs-pds</code> · 18Z · No REFS</td>
+              <td class="num">31</td>
+              <td class="mono">2023-07-01T18Z → 2023-07-31T18Z</td>
+              <td class="num">1,364</td>
+              <td class="num">1,349</td>
+            </tr>
+            <tr>
+              <td class="mono">retro_winter</td>
+              <td><code>noaa-rrfs-pds</code> · 12Z · No REFS</td>
+              <td class="num">32</td>
+              <td class="mono">2024-01-08T12Z → 2024-02-08T12Z</td>
+              <td class="num">1,408</td>
+              <td class="num">1,407</td>
+            </tr>
+            <tr>
+              <td class="mono">retro_spring</td>
+              <td><code>noaa-rrfs-pds</code> · 12Z · No REFS</td>
+              <td class="num">30</td>
+              <td class="mono">2024-05-02T12Z → 2024-05-31T12Z</td>
+              <td class="num">1,320</td>
+              <td class="num">1,265</td>
+            </tr>
+            <tr>
+              <td class="mono">ops</td>
+              <td><code>noaa-rrfs-ops-pds</code> · 00/06/12/18Z · <strong>REFS</strong></td>
+              <td class="num">534</td>
+              <td class="mono">2026-08-13T00Z → 2026-12-24T12Z</td>
+              <td class="num">23,451</td>
+              <td class="num">22,807 <span class="muted">(20,756 w/ REFS)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>4 seasons · 4 stations</strong></td>
+              <td class="num"><strong>627</strong></td>
+              <td class="mono"><strong>2023-07-01 → 2026-12-24</strong></td>
+              <td class="num"><strong>27,543</strong></td>
+              <td class="num"><strong>26,828</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Synoptic Time Alignment:</strong> Routine ASOS observations issued at <code>:53</code> (minute ≥ 30) map to the next whole UTC hour (e.g., <code>11:53Z → 12:00Z</code>) to match forecast valid times exactly.</li>
+        <li><strong>6-Hr Precipitation Target (<code>pop6</code>):</strong> Computed by summing hourly <code>p01i</code> observations over the trailing 6 hours (requiring ≥ 4 valid hourly reports). Trace readings (<code>&lt; 0.005 in</code>) are treated as zero so <code>pop6 = 1</code> strictly reflects measurable <code>≥ 0.01 in</code> precipitation.</li>
+        <li><strong>Precipitation Type Targets (<code>pos_cond</code>, <code>poz_cond</code>):</strong> Conditional on measurable 6-hr precip (<code>≥ 0.01 in</code>), flagged from METAR weather codes (<code>SN/SW/SG</code> for snow; <code>FZ/PL/IC</code> for freezing/ice).</li>
+        <li><strong>Chronological Split (Zero Leakage):</strong> Within <em>each</em> dataset separately, the final 25% of forecast cycles are held out strictly for out-of-sample verification (<code>rrfs_only</code>: <code>20,228</code> train / <code>6,600</code> test; <code>rrfs_refs</code>: <code>15,688</code> train / <code>5,068</code> test). After verification scores are locked, final production coefficients are refit on 100% of available rows using the CV-selected penalty.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Methodology -->
+    <section class="card pdd-section" id="methodology">
+      <h2>5. Statistical Methodology &amp; Feature Engineering</h2>
+      <p>
+        Both training (<code>pipeline/train_mos.py</code>) and live inference (<code>pipeline/mos_equations.py</code>) call the exact same feature builder (<code>pipeline/features.py</code>), guaranteeing zero train/serve skew. Two model tiers are maintained:
+      </p>
+      <ul>
+        <li><strong>Tier A — <code>rrfs_refs</code>:</strong> Trained on operational cycles with REFS ensemble products (<code>f006–f060</code>). Annual harmonics (<code>sin_doy</code>, <code>cos_doy</code>) are excluded here to prevent out-of-season extrapolation on a &lt;1-year operational archive.</li>
+        <li><strong>Tier B — <code>rrfs_only</code>:</strong> Trained on all four seasons (retro 2023–2024 + ops 2026), providing multi-season stability and serving as the mandatory fallback for <code>f066</code> and <code>f072</code> (beyond REFS’s <code>f60</code> horizon).</li>
+      </ul>
+
+      <h3>5.1 Equation Forms</h3>
+      <div class="formula-box">Continuous Elements (TMP, DPT, WSP, U, V — per-station Residual Ridge Regression):
+  y_hat = x_raw + b0 + sum_j w_j * ((x_j - mu_j) / sigma_j)
+  Penalty alpha selected from {1, 5, 20, 80, 300, 1000} via 4-fold chronological block CV.
+  Residual targeting (training on y - x_raw) prevents seasonal-mean shrinkage across fronts/seasons.
+
+Probabilistic &amp; Categorical Elements (pooled L2 Logistic Regression across 4 stations):
+  P(Y = 1 | x) = 1 / (1 + exp(-(b0 + sum_j w_j * ((x_j - mu_j) / sigma_j))))
+  Solved via Newton-Raphson (IRLS) with backtracking line search; lambda in {1, 5, 20, 80, 300}.
+  Includes station one-hot terms (st_KOQT, st_KTYS, st_KCSV, st_KPAH).</div>
+
+      <h3>5.2 Predictors (33 RRFS + 25 REFS)</h3>
+      <p><strong>Core &amp; Physics Interaction RRFS Features (<code>RRFS_FEATURE_NAMES</code>):</strong> Highlighted tags mark the six physics interaction features (<code>#5</code>) added after out-of-sample A/B testing:</p>
+      <div class="tag-grid">
+        <span class="feat-tag">tmp_f_adj</span><span class="feat-tag">dpt_f_adj</span><span class="feat-tag">dewpt_dep_f</span>
+        <span class="feat-tag">rh_pct</span><span class="feat-tag">u_kt</span><span class="feat-tag">v_kt</span>
+        <span class="feat-tag">wsp_kt</span><span class="feat-tag">gust_kt</span><span class="feat-tag">tcdc_pct</span>
+        <span class="feat-tag">vis_log_sm</span><span class="feat-tag">has_ceil</span><span class="feat-tag">ceil_log_ft</span>
+        <span class="feat-tag">apcp6_log</span><span class="feat-tag">apcp6_nbhd_mean_log</span><span class="feat-tag">apcp6_nbhd_max_log</span>
+        <span class="feat-tag">refc_pos</span><span class="feat-tag">cape_log</span><span class="feat-tag">crain_nbhd</span>
+        <span class="feat-tag">csnow_nbhd</span><span class="feat-tag">cfrzr_nbhd</span><span class="feat-tag">lead_hr</span>
+        <span class="feat-tag">sin_hr</span><span class="feat-tag">cos_hr</span><span class="feat-tag">sin_doy*</span>
+        <span class="feat-tag">cos_doy*</span><span class="feat-tag">tcdc_x_cos_hr</span><span class="feat-tag">elev_diff_m</span>
+        <span class="feat-tag feat-tag-new">rad_cool</span><span class="feat-tag feat-tag-new">rad_cool_x_dep</span><span class="feat-tag feat-tag-new">moist_calm</span>
+        <span class="feat-tag feat-tag-new">apcp_x_tcdc</span><span class="feat-tag feat-tag-new">wsp_x_tcdc</span><span class="feat-tag feat-tag-new">tmp_tend_6h</span>
+      </div>
+      <div class="formula-box">rad_cool       = (1 - tcdc/100) * exp(-wsp_kt / 5)            # Clear, calm radiative cooling potential
+rad_cool_x_dep = rad_cool * (tmp_f_adj - dpt_f_adj)           # Dry air vs. moist radiative cooling
+moist_calm     = (rh_pct/100)^2 * exp(-wsp_kt / 6)            # Radiation fog / low-vis regime
+apcp_x_tcdc    = log1p(apcp6_mm) * (tcdc/100)                 # Stratiform precip + cloud interaction
+wsp_x_tcdc     = wsp_kt * (tcdc/100)                          # Turbulent mixing under cloud deck
+tmp_tend_6h    = tmp_f_adj(f) - tmp_f_adj(f - 6)              # Air-mass change / frontal passage</div>
+      <p style="font-size:0.78rem;" class="muted">*<code>sin_doy</code> and <code>cos_doy</code> are included in <code>rrfs_only</code> only (omitted from <code>rrfs_refs</code>).</p>
+
+      <p><strong>Additional REFS Ensemble Predictors (<code>REFS_EXTRA_FEATURE_NAMES</code>, Tier A only):</strong></p>
+      <div class="tag-grid">
+        <span class="feat-tag">refs_tmp_diff_f</span><span class="feat-tag">refs_dpt_diff_f</span><span class="feat-tag">refs_wind_diff_kt</span>
+        <span class="feat-tag">refs_tcdc_diff</span><span class="feat-tag">refs_apcp6_mean_log</span><span class="feat-tag">refs_sprd_tmp_f</span>
+        <span class="feat-tag">refs_sprd_dpt_f</span><span class="feat-tag">refs_sprd_wind_kt</span><span class="feat-tag">refs_sprd_tcdc</span>
+        <span class="feat-tag">refs_sprd_apcp6_log</span><span class="feat-tag">refs_eas_pop6_01</span><span class="feat-tag">refs_eas_pop6_01_logit</span>
+        <span class="feat-tag">refs_eas_pop6_25</span><span class="feat-tag">refs_eas_pop6_50</span><span class="feat-tag">refs_prob_vis_1sm</span>
+        <span class="feat-tag">refs_prob_vis_3sm</span><span class="feat-tag">refs_prob_vis_5sm</span><span class="feat-tag">refs_prob_cig_1000</span>
+        <span class="feat-tag">refs_prob_cig_3000</span><span class="feat-tag">refs_prob_crain</span><span class="feat-tag">refs_prob_csnow</span>
+        <span class="feat-tag">refs_prob_cfrzr</span><span class="feat-tag">refs_prob_tmp_lt0c</span><span class="feat-tag">refs_prob_ltng</span>
+        <span class="feat-tag">refs_prob_refc30</span>
+      </div>
+
+      <h3>5.3 Apples-to-Apples Selection, Probability Blending &amp; Physical Guards</h3>
+      <ul>
+        <li><strong>Best-Source Auto-Selection &amp; Blending (<code>#2</code>):</strong> Both tiers—plus fixed blends <code>blend_50_50</code> (50% <code>rrfs_only</code> + 50% <code>rrfs_refs</code>), <code>blend_70_30</code> (70% <code>rrfs_only</code> + 30% <code>rrfs_refs</code>), and <code>refs_eas_direct</code> for <code>P06</code>—are evaluated on the identical held-out <code>ops</code> window (<code>n = 5,068</code>, 134 cycles). The lowest-RMSE (continuous) or lowest-Brier (probability) candidate is written into <code>best_source_map</code> and applied live whenever REFS is available.</li>
+        <li><strong>Physical Consistency Enforcement:</strong> Dewpoint is capped at <code>DPT ≤ TMP</code>; wind speed is floored at <code>0 kt</code>; cloud probabilities enforce monotonicity (<code>P(OV) ≤ P(BK) ≤ P(SC) ≤ P(FW)</code>); <code>N</code> (overnight min valid <code>12Z</code>) is clamped <code>≤ min(TMP)</code> and <code>X</code> (daytime max valid <code>00Z</code>) is clamped <code>≥ max(TMP)</code> across the 12-hr window; <code>P12</code> is derived from its calibrated <code>P06</code> pair as <code>max(p_cur, p_prev, 0.92 × (1 - (1 - p_cur)(1 - p_prev)))</code>; flight category is re-derived from calibrated <code>CIG</code>/<code>VIS</code>.</li>
+        <li><strong>Rare-Event Guard:</strong> Conditional winter p-types (<code>pos_cond</code>, <code>poz_cond</code>) require ≥ 40 positive training cases before a logistic model is activated (regular probability events require ≥ 15).</li>
+      </ul>
+
+      <h3>5.4 Candidate Methods Tested &amp; Rejected</h3>
+      <p>
+        Strict chronological A/B testing (including a 738-row subset of cold-front passages with 24-hr <code>ΔT ≤ −10°F</code>) rejected three alternatives that degraded out-of-sample skill:
+      </p>
+      <ul>
+        <li><strong>10-day EWMA Bias Correction (<code>#1</code>):</strong> Degraded <code>TMP</code> RMSE overall and especially behind cold fronts (warming bias carried forward from pre-frontal air masses), and slightly degraded <code>WSP</code>.</li>
+        <li><strong>Era / Recency Weighting (<code>#3</code>):</strong> Down-weighting retrospective cycles slightly degraded <code>TMP</code>, <code>DPT</code>, and <code>WSP</code> RMSE.</li>
+        <li><strong>Separate Lead-Time Bins:</strong> Splitting equations into <code>≤18h / 24–42h / ≥48h</code> bins slightly degraded skill due to reduced sample size per equation; revisit once the archive exceeds ~20,000+ independent cycles.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Verification -->
+    <section class="card pdd-section" id="verification">
+      <h2>6. Verification &amp; Skill Scores (Snapshot: 2026-12-25 16:59Z)</h2>
+      <p>
+        The tables below record out-of-sample performance from the <code>2026-12-25T16:59:19Z</code> training run. Live updated verification scores are rendered automatically after each monthly retrain on the <a href="./index.html#verificationSection">Live Dashboard Verification Scoreboard</a>.
+      </p>
+
+      <h3>6.1 Active Per-Variable Best-Source Selection (Apples-to-Apples <code>ops</code> Hold-Out: n = 5,068, 134 cycles)</h3>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Element / Metric</th>
+              <th>Selected Winner</th>
+              <th class="num">rrfs_only</th>
+              <th class="num">rrfs_refs</th>
+              <th class="num">50/50 Blend</th>
+              <th class="num">70/30 Blend</th>
+              <th class="num">Direct / Raw</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>TMP (°F) RMSE</td><td class="mono verif-improve">rrfs_only</td><td class="num"><strong>3.45</strong></td><td class="num">3.46</td><td class="num">—</td><td class="num">—</td><td class="num">Raw 3.69</td></tr>
+            <tr><td>DPT (°F) RMSE</td><td class="mono verif-improve">rrfs_only</td><td class="num"><strong>3.66</strong></td><td class="num">3.88</td><td class="num">—</td><td class="num">—</td><td class="num">Raw 4.40</td></tr>
+            <tr><td>WSP (kt) RMSE</td><td class="mono verif-improve">rrfs_refs</td><td class="num">2.75</td><td class="num"><strong>2.71</strong></td><td class="num">—</td><td class="num">—</td><td class="num">Raw 4.15</td></tr>
+            <tr><td>P06 Brier</td><td class="mono verif-improve">refs_eas_direct</td><td class="num">0.0808</td><td class="num">0.0659</td><td class="num">0.0677</td><td class="num">0.0716</td><td class="num"><strong>EAS 0.0623</strong> / DMO 0.0989</td></tr>
+            <tr><td>CLD ≥ BKN Brier</td><td class="mono verif-improve">blend_50_50</td><td class="num">0.1531</td><td class="num">0.1429</td><td class="num"><strong>0.1409</strong></td><td class="num">0.1441</td><td class="num">—</td></tr>
+            <tr><td>CIG ≤ 3000 ft Brier</td><td class="mono verif-improve">blend_70_30</td><td class="num">0.1170</td><td class="num">0.1296</td><td class="num">0.1164</td><td class="num"><strong>0.1150</strong></td><td class="num">—</td></tr>
+            <tr><td>VIS ≤ 5 SM Brier</td><td class="mono verif-improve">blend_70_30</td><td class="num">0.0885</td><td class="num">0.0956</td><td class="num">0.0891</td><td class="num"><strong>0.0881</strong></td><td class="num">—</td></tr>
+            <tr><td>OBV (BR/FG/HZ) Brier</td><td class="mono verif-improve">rrfs_only</td><td class="num"><strong>0.0946</strong></td><td class="num">0.1038</td><td class="num">0.0959</td><td class="num">0.0946</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6.2 Per-Tier Chronological Hold-Out Summary</h3>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Tier / Variable</th>
+              <th class="num">Test n</th>
+              <th class="num">Raw MAE</th>
+              <th class="num">MOS MAE</th>
+              <th class="num">Raw RMSE</th>
+              <th class="num">MOS RMSE</th>
+              <th class="num">Raw Bias</th>
+              <th class="num">MOS Bias</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tier A (rrfs_refs)</strong> · TMP (°F)</td><td class="num">5,068</td><td class="num">2.81</td><td class="num verif-improve">2.62</td><td class="num">3.69</td><td class="num verif-improve">3.46</td><td class="num">-0.61</td><td class="num">-0.01</td></tr>
+            <tr><td><strong>Tier A (rrfs_refs)</strong> · DPT (°F)</td><td class="num">5,068</td><td class="num">3.35</td><td class="num verif-improve">2.88</td><td class="num">4.40</td><td class="num verif-improve">3.88</td><td class="num">+2.29</td><td class="num">+1.63</td></tr>
+            <tr><td><strong>Tier A (rrfs_refs)</strong> · WSP (kt)</td><td class="num">5,038</td><td class="num">3.32</td><td class="num verif-improve">1.92</td><td class="num">4.15</td><td class="num verif-improve">2.71</td><td class="num">+2.48</td><td class="num">-0.39</td></tr>
+            <tr><td><strong>Tier B (rrfs_only)</strong> · TMP (°F)</td><td class="num">6,600</td><td class="num">2.94</td><td class="num verif-improve">2.73</td><td class="num">3.86</td><td class="num verif-improve">3.65</td><td class="num">-0.72</td><td class="num">-0.31</td></tr>
+            <tr><td><strong>Tier B (rrfs_only)</strong> · DPT (°F)</td><td class="num">6,600</td><td class="num">3.36</td><td class="num verif-improve">2.79</td><td class="num">4.47</td><td class="num verif-improve">3.78</td><td class="num">+2.08</td><td class="num">+1.06</td></tr>
+            <tr><td><strong>Tier B (rrfs_only)</strong> · WSP (kt)</td><td class="num">6,542</td><td class="num">3.26</td><td class="num verif-improve">2.00</td><td class="num">4.09</td><td class="num verif-improve">2.77</td><td class="num">+2.32</td><td class="num">-0.45</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Tier B Probability Event (rrfs_only, 4 seasons)</th>
+              <th class="num">n_pos / n</th>
+              <th class="num">Base Rate</th>
+              <th class="num">Brier</th>
+              <th class="num">BSS</th>
+              <th class="num">AUC</th>
+              <th>Status / Baseline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>P06 (≥ 0.01 in)</td><td class="num">1,413 / 6,599</td><td class="num">21.4%</td><td class="num">0.0828</td><td class="num verif-improve">+0.508</td><td class="num">0.932</td><td class="mono">DMO Brier 0.1064</td></tr>
+            <tr><td>CLD ≥ BKN</td><td class="num">3,054 / 6,586</td><td class="num">46.4%</td><td class="num">0.1534</td><td class="num verif-improve">+0.383</td><td class="num">0.859</td><td class="mono">Climo 0.2487</td></tr>
+            <tr><td>CIG ≤ 3000 ft</td><td class="num">1,351 / 6,586</td><td class="num">20.5%</td><td class="num">0.1098</td><td class="num verif-improve">+0.327</td><td class="num">0.877</td><td class="mono">Climo 0.1631</td></tr>
+            <tr><td>VIS ≤ 5 SM</td><td class="num">776 / 6,600</td><td class="num">11.8%</td><td class="num">0.0826</td><td class="num verif-improve">+0.203</td><td class="num">0.843</td><td class="mono">Climo 0.1038</td></tr>
+            <tr><td>OBV (BR/FG/HZ)</td><td class="num">844 / 6,600</td><td class="num">12.8%</td><td class="num">0.0894</td><td class="num verif-improve">+0.198</td><td class="num">0.845</td><td class="mono">Climo 0.1115</td></tr>
+            <tr><td>POS (Snow | Precip)</td><td class="num">99 / 1,413</td><td class="num">7.0%</td><td class="num">0.0558</td><td class="num verif-improve">+0.143</td><td class="num">0.905</td><td class="mono">Climo 0.0652</td></tr>
+            <tr><td>POZ (FZRA/PL | Precip)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="mono muted">insufficient_samples (n_pos_train=32)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. MAV Format -->
+    <section class="card pdd-section" id="format">
+      <h2>7. MAV Bulletin Format &amp; Element Code Reference</h2>
+      <p>
+        Generated text bulletins adhere to the fixed-width <strong>69-column NWS GFS MOS (MAV)</strong> convention (<code>pipeline/format_mav.py</code>): 21 forecast columns (<code>f006–f060</code> every 3 hr, then <code>f066</code> and <code>f072</code>), <code>DT</code> headers aligned to date transitions (column 4 for the initial date, column <code>6 + i × 3</code> thereafter), and right-aligned <code>T06/T12</code> pairs.
+      </p>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Row</th>
+              <th>Description &amp; Units</th>
+              <th>Encoding / Category Definitions</th>
+              <th>Source Method</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono"><strong>DT / HR</strong></td><td>Date &amp; Valid Hour (UTC)</td><td><code>/MMM D</code> date transitions; 2-digit UTC hour (Local Time toggle available in UI).</td><td>Metadata</td></tr>
+            <tr><td class="mono"><strong>N/X · X/N</strong></td><td>12-hr Min (N) / Max (X) °F</td><td><code>N/X</code> header on <code>12Z/18Z</code> cycles; <code>X/N</code> on <code>00Z/06Z</code>. N valid <code>12Z</code>, X valid <code>00Z</code>.</td><td>DMO shifted by calibrated TMP Δ + clamped</td></tr>
+            <tr><td class="mono"><strong>TMP / DPT</strong></td><td>2-m Temp &amp; Dewpoint (°F)</td><td>Whole degrees °F, rounded; enforces <code>DPT ≤ TMP</code>.</td><td>MOS (best source: <code>rrfs_only</code>)</td></tr>
+            <tr><td class="mono"><strong>CLD</strong></td><td>Total Sky Cover</td><td><code>CL</code> (&lt;10%) · <code>FW</code> (10–29%) · <code>SC</code> (30–59%) · <code>BK</code> (60–89%) · <code>OV</code> (≥90%)</td><td>MOS (<code>blend_50_50</code>, monotonic)</td></tr>
+            <tr><td class="mono"><strong>WDR / WSP</strong></td><td>10-m Wind (tens deg / kt)</td><td><code>00 / 00</code> = calm; <code>36</code> = north; rounded knots from calibrated speed + U/V components.</td><td>MOS (best source: <code>rrfs_refs</code>)</td></tr>
+            <tr><td class="mono"><strong>P06 / P12</strong></td><td>6-hr / 12-hr PoP (%)</td><td>Probability of ≥ 0.01 in liquid-equivalent precip (0–99%). <code>P12</code> starts at <code>f018</code>.</td><td><code>P06</code>: <code>refs_eas_direct</code> (fallback MOS); <code>P12</code>: derived</td></tr>
+            <tr><td class="mono"><strong>Q06 / Q12</strong></td><td>6-hr / 12-hr QPF Category</td><td><code>0</code>: &lt;0.01" · <code>1</code>: 0.01–0.09" · <code>2</code>: 0.10–0.24" · <code>3</code>: 0.25–0.49" · <code>4</code>: 0.50–0.99" · <code>5</code>: 1.00–1.99" · <code>6</code>: ≥2.00"</td><td>RRFS DMO accumulation grid</td></tr>
+            <tr><td class="mono"><strong>T06 / T12</strong></td><td>T-storm / Cond. Severe (%)</td><td>Formatted <code>pp/--</code>. Severe % intentionally left blank (<code>--</code>) because uncalibrated.</td><td>Proxy (CAPE/REFC/LTNG)</td></tr>
+            <tr><td class="mono"><strong>POZ / POS</strong></td><td>Cond. Freezing / Snow (%)</td><td>Conditional on measurable precip (0–100%).</td><td><code>POS</code>: MOS (<code>rrfs_only</code>); <code>POZ</code>: REFS/DMO fallback</td></tr>
+            <tr><td class="mono"><strong>TYP</strong></td><td>Predominant Precip Type</td><td><code>R</code> = Rain · <code>S</code> = Snow · <code>Z</code> = Freezing Rain / Sleet</td><td>Derived from conditional probs</td></tr>
+            <tr><td class="mono"><strong>SNW</strong></td><td>24-hr Snowfall Category</td><td><code>0</code>: &lt;0.1" · <code>1</code>: 0.1–&lt;2" · <code>2</code>: 2–&lt;4" · <code>4</code>: 4–&lt;6" · <code>6</code>: 6–&lt;8" · <code>8</code>: ≥8"</td><td>RRFS DMO <code>ASNOW</code></td></tr>
+            <tr><td class="mono"><strong>CIG</strong></td><td>Ceiling Height Category</td><td><code>1</code>: &lt;200 ft · <code>2</code>: 200–400 · <code>3</code>: 500–900 · <code>4</code>: 1000–1900 · <code>5</code>: 2000–3000 · <code>6</code>: 3100–6500 · <code>7</code>: 6600–12000 · <code>8</code>: &gt;12000/UNL</td><td>MOS (<code>blend_70_30</code>)</td></tr>
+            <tr><td class="mono"><strong>VIS</strong></td><td>Surface Visibility Category</td><td><code>1</code>: &lt;0.5 SM · <code>2</code>: 0.5–&lt;1 · <code>3</code>: 1–&lt;2 · <code>4</code>: 2–&lt;3 · <code>5</code>: 3–5 · <code>6</code>: 6 · <code>7</code>: &gt;6 SM</td><td>MOS (<code>blend_70_30</code>)</td></tr>
+            <tr><td class="mono"><strong>OBV</strong></td><td>Obstruction to Vision</td><td><code>N</code> = None · <code>HZ</code> = Haze · <code>BR</code> = Mist · <code>FG</code> = Fog · <code>BL</code> = Blowing</td><td>DMO / MOS regime</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Automation -->
+    <section class="card pdd-section" id="automation">
+      <h2>8. Production Automation, Hosting &amp; Extensibility</h2>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Workflow / Component</th>
+              <th>Schedule (UTC)</th>
+              <th>Action &amp; Outputs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">run_mos.yml</td>
+              <td class="mono">0 3,9,15,21 * * *</td>
+              <td>Runs <code>python -m pipeline.run_pipeline</code> (~3 hr post-cycle so RRFS <code>f072</code> &amp; REFS <code>f60</code> are posted), updates <code>data/latest/</code> + <code>mos_archive.sqlite</code>, stages <code>web/*</code> and <code>data/latest/*</code>, and deploys GitHub Pages.</td>
+            </tr>
+            <tr>
+              <td class="mono">update_metar.yml</td>
+              <td class="mono">58 * * * *</td>
+              <td>Lightweight <code>requests</code>-only job running <code>python -m pipeline.update_metar</code> right after ASOS <code>:53</code> issuance. Commits <strong>only</strong> <code>data/latest/metar_live.json</code> (avoiding conflicts with <code>index.json</code>) and redeploys Pages.</td>
+            </tr>
+            <tr>
+              <td class="mono">retrain_mos.yml</td>
+              <td class="mono">30 7 1 * *</td>
+              <td>Monthly on the 1st: incrementally backfills new <code>ops</code> RRFS/REFS cycles + IEM METARs, retrains <code>mos_equations.json</code>, updates <code>mos_verification.json</code>, and pushes to <code>main</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono">gas/Code.gs</td>
+              <td>Optional (every 6 hr)</td>
+              <td>Google Apps Script client fetching <code>data/index.json</code> &amp; station bulletins from GitHub Pages to send scheduled email digests.</td>
+            </tr>
+            <tr>
+              <td class="mono">Dockerfile &amp; env overrides</td>
+              <td>On demand (GCP ready)</td>
+              <td>Supports Cloud Run Jobs / Cloud Storage separation via <code>MOS_OUTPUT_DIR</code>, <code>MOS_ARCHIVE_DIR</code>, <code>MOS_CACHE_DIR</code>, <code>MOS_REFS_ENABLED</code>, and <code>window.MOS_DATA_BASE</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem;">
+        <strong>Local Development &amp; Preview:</strong> Run <code>python serve_local.py --port 8080</code> (serving <code>web/</code> at <code>/</code> and <code>data/latest/</code> at <code>/data/</code>). Output files include <code>index.json</code>, <code>combined_rrfs_mav.txt</code>, <code>metar_live.json</code>, <code>mos_verification.json</code>, and per-station <code>{ICAO}.json</code> / <code>{ICAO}_rrfs_mav.txt</code>.
+      </p>
+    </section>
+
+    <!-- 9. Limitations & Change Log -->
+    <section class="card pdd-section" id="limitations">
+      <h2>9. Known Limitations, Disclaimers &amp; Change Log</h2>
+      <ul>
+        <li><strong>Short REFS Operational Record:</strong> NOAA operational REFS (<code>noaa-rrfs-ops-pds</code>) begins in August 2026 (&lt;1 year archived). As full winter, spring, and summer operational cycles accumulate via monthly retraining, <code>rrfs_refs</code> skill and seasonal robustness are expected to improve further.</li>
+        <li><strong>Uncalibrated Rare / Severe Elements:</strong> <code>POZ</code> (freezing rain / sleet) remains uncalibrated (<code>n_pos_train = 32 &lt; 40</code> threshold). <code>T06/T12</code> thunderstorm probabilities are DMO proxies and conditional severe thunderstorm probabilities remain <code>--</code>.</li>
+        <li><strong>Uncalibrated Accumulation Categories:</strong> <code>Q06/Q12</code> (QPF) and <code>SNW</code> (24-hr snowfall) categorical codes reflect raw deterministic RRFS accumulation grids rather than MOS-calibrated probabilities.</li>
+        <li><strong>Non-MOS Baseline Risk:</strong> If a cycle’s REFS files are temporarily delayed on S3, the pipeline degrades gracefully to the <code>rrfs_only</code> tier (and ultimately to DMO if equations are unavailable), clearly flagged inside cell tooltips and JSON <code>ext.mos_sources</code>.</li>
+        <li><strong>Data Latency:</strong> Browser live METAR updates depend on the hourly GitHub Action (<code>:58Z</code>) and/or <code>api.weather.gov</code>, which can occasionally lag real-time ASOS transmission or omit gusts/layers in structured JSON (mitigated via <code>rawMessage</code> regex parsing in <code>app.js</code>).</li>
+      </ul>
+
+      <h3>Change Log</h3>
+      <div class="pdd-table-wrap">
+        <table class="pdd-table">
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Date</th>
+              <th>Summary of Changes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>v1.0</strong></td>
+              <td class="mono">2026-12-25</td>
+              <td>Initial PDD release. Covers 4-station operational RRFS/REFS MOS (<code>KOQT</code>, <code>KTYS</code>, <code>KCSV</code>, <code>KPAH</code>), 26,828 paired training rows (retro 2023–2024 + ops 2026), residual Ridge + pooled L2 Logistic regression, <code>#5</code> physics interaction features, <code>#2</code> probability blending (<code>blend_50_50</code> / <code>blend_70_30</code>), physical <code>N/X</code> clamp, isolated hourly METAR updater, and GitHub Pages deployment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. References -->
+    <section class="card pdd-section" id="references">
+      <h2>10. Technical References &amp; Links</h2>
+      <ul>
+        <li><strong>Project Repository &amp; Live Site:</strong> <a href="https://github.com/wxvol09/RRFS-MOS" target="_blank" rel="noopener">github.com/wxvol09/RRFS-MOS</a> · <a href="https://wxvol09.github.io/RRFS-MOS/" target="_blank" rel="noopener">wxvol09.github.io/RRFS-MOS</a></li>
+        <li><strong>NOAA RRFS / REFS Operational AWS Open Data:</strong> <a href="https://noaa-rrfs-ops-pds.s3.amazonaws.com/index.html" target="_blank" rel="noopener">noaa-rrfs-ops-pds.s3.amazonaws.com</a></li>
+        <li><strong>NOAA RRFS Retrospective Archive (2023–2024):</strong> <a href="https://noaa-rrfs-pds.s3.amazonaws.com/index.html#retro_output_final/" target="_blank" rel="noopener">noaa-rrfs-pds.s3.amazonaws.com/#retro_output_final/</a></li>
+        <li><strong>NCEP NOMADS — Official GFS MOS (MAV) Feed:</strong> <a href="https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs_mos/prod/" target="_blank" rel="noopener">nomads.ncep.noaa.gov/pub/data/nccf/com/gfs_mos/prod/</a></li>
+        <li><strong>NWS MDL GFS MOS (MAV) Documentation &amp; Technical Procedures:</strong> <a href="https://vlab.noaa.gov/web/mdl/gfs-mos" target="_blank" rel="noopener">vlab.noaa.gov/web/mdl/gfs-mos</a></li>
+        <li><strong>NOAA Aviation Weather Center METAR Data API:</strong> <a href="https://aviationweather.gov/data/api/" target="_blank" rel="noopener">aviationweather.gov/data/api/</a></li>
+        <li><strong>NWS Public Weather API (<code>api.weather.gov</code>):</strong> <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">weather.gov/documentation/services-web-api</a></li>
+        <li><strong>Iowa Environmental Mesonet (IEM) ASOS Archive:</strong> <a href="https://mesonet.agron.iastate.edu/request/download.phtml" target="_blank" rel="noopener">mesonet.agron.iastate.edu/request/download.phtml</a></li>
+        <li><strong>ECMWF ecCodes GRIB2 Decoder:</strong> <a href="https://confluence.ecmwf.int/display/ECC" target="_blank" rel="noopener">confluence.ecmwf.int/display/ECC</a></li>
+        <li><strong>Foundational MOS Reference:</strong> Glahn, H. R., and D. A. Lowry, 1972: <em>The Use of Model Output Statistics (MOS) in Objective Weather Forecasting.</em> J. Appl. Meteor., 11, 1203–1211.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>RRFS/REFS MOS · Document RRFS-MOS-PDD-v1.0 · Effective 2026-12-25</span>
+      <span><a href="./index.html" style="color:var(--accent);text-decoration:none;">← Return to Live Dashboard</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("themeToggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        const html = document.documentElement;
+        html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+      });
+    })();
+  </script>
+</body>
+</html>
