@@ -20,7 +20,7 @@
   "source_mode": "rrfs_refs_mos",
   "refs_available": true,
   "probability_source": "trained_mos_refs_rrfs",
-  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 18 RRFS+REFS hrs, 3 RRFS-only hrs",
+  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 19 RRFS+REFS hrs, 2 RRFS-only hrs",
   "cycle_utc": "2026-12-26T00:00:00Z",
   "cycle_label": "12/26/2026  0000 UTC",
   "nx_label": "X/N",
@@ -1000,7 +1000,7 @@
       "tmp_f": 39,
       "dpt_f": 33,
       "cld": "OV",
-      "wdr": 21,
+      "wdr": 25,
       "wsp_kt": 1,
       "p06": null,
       "p12": null,
@@ -1024,8 +1024,8 @@
         "lcdc_pct": 56.1,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 210.9,
-        "wsp_exact_kt": 0.9,
+        "wdir_deg": 253.2,
+        "wsp_exact_kt": 1.5,
         "gust_kt": 8.6,
         "ceil_ft": null,
         "vis_sm": 9.69,
@@ -1051,9 +1051,9 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 58.9,
-        "mos_p_mvfr_cig": 28.6,
-        "mos_p_mvfr_vis": 9.1
+        "mos_p_bkn": 70.1,
+        "mos_p_mvfr_cig": 34.3,
+        "mos_p_mvfr_vis": 10.9
       }
     },
     {
@@ -1064,9 +1064,9 @@
       "tmp_f": 36,
       "dpt_f": 32,
       "cld": "CL",
-      "wdr": 23,
-      "wsp_kt": 1,
-      "p06": 6,
+      "wdr": 27,
+      "wsp_kt": 2,
+      "p06": 24,
       "p12": null,
       "q06": 1,
       "q12": null,
@@ -1088,8 +1088,8 @@
         "lcdc_pct": 29.0,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 231.6,
-        "wsp_exact_kt": 1.1,
+        "wdir_deg": 274.7,
+        "wsp_exact_kt": 1.5,
         "gust_kt": 5.5,
         "ceil_ft": null,
         "vis_sm": 10.06,
@@ -1115,10 +1115,10 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 26.0,
-        "mos_p_mvfr_cig": 11.4,
-        "mos_p_mvfr_vis": 7.4,
-        "refs_eas_pop6_01": 0.0
+        "mos_p_bkn": 46.7,
+        "mos_p_mvfr_cig": 13.0,
+        "mos_p_mvfr_vis": 8.2,
+        "refs_eas_pop6_01": 23.8
       }
     },
     {
@@ -1129,8 +1129,8 @@
       "tmp_f": 34,
       "dpt_f": 31,
       "cld": "CL",
-      "wdr": 0,
-      "wsp_kt": 0,
+      "wdr": 22,
+      "wsp_kt": 1,
       "p06": null,
       "p12": null,
       "q06": null,
@@ -1153,8 +1153,8 @@
         "lcdc_pct": 42.2,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 0.0,
-        "wsp_exact_kt": 0.4,
+        "wdir_deg": 217.4,
+        "wsp_exact_kt": 0.6,
         "gust_kt": 3.0,
         "ceil_ft": null,
         "vis_sm": 9.76,
@@ -1180,9 +1180,9 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 21.8,
-        "mos_p_mvfr_cig": 10.5,
-        "mos_p_mvfr_vis": 14.1
+        "mos_p_bkn": 35.3,
+        "mos_p_mvfr_cig": 11.0,
+        "mos_p_mvfr_vis": 14.7
       }
     },
     {
@@ -1193,10 +1193,10 @@
       "tmp_f": 34,
       "dpt_f": 30,
       "cld": "SC",
-      "wdr": 28,
+      "wdr": 26,
       "wsp_kt": 1,
       "p06": 5,
-      "p12": 10,
+      "p12": 26,
       "q06": 0,
       "q12": 1,
       "t06": " 0/--",
@@ -1217,8 +1217,8 @@
         "lcdc_pct": 48.8,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 277.6,
-        "wsp_exact_kt": 1.4,
+        "wdir_deg": 255.6,
+        "wsp_exact_kt": 1.1,
         "gust_kt": 7.8,
         "ceil_ft": null,
         "vis_sm": 8.26,
@@ -1234,20 +1234,20 @@
         "dmo_dpt_f": 33,
         "dmo_wsp_kt": 5,
         "dmo_p06": 0,
-        "mos_tier": "rrfs_only",
+        "mos_tier": "best_blend",
         "mos_sources": {
           "tmp_f": "rrfs_only",
           "dpt_f": "rrfs_only",
-          "wsp_kt": "rrfs_only",
-          "pop6": "rrfs_only",
-          "cld": "rrfs_only",
-          "cig": "rrfs_only",
-          "vis": "rrfs_only"
+          "wsp_kt": "rrfs_refs",
+          "pop6": "refs_eas_direct",
+          "cld": "blend_50_50",
+          "cig": "blend_70_30",
+          "vis": "blend_70_30"
         },
-        "mos_p_bkn": 43.3,
-        "mos_p_mvfr_cig": 30.2,
-        "mos_p_mvfr_vis": 20.0,
-        "refs_eas_pop6_01": null
+        "mos_p_bkn": 49.2,
+        "mos_p_mvfr_cig": 31.4,
+        "mos_p_mvfr_vis": 19.9,
+        "refs_eas_pop6_01": 0.0
       }
     },
     {
@@ -1382,8 +1382,8 @@
     }
   ],
   "mos_trained_utc": "2026-12-25T16:59:19Z",
-  "raw_text": " KOQT   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    49          33          42          34    45 \n TMP  30 30 29 38 46 49 39 35 37 36 34 41 41 41 41 39 36 34 34 45 38 \n DPT  20 21 22 21 25 26 29 28 29 29 29 29 32 33 35 33 32 31 30 31 30 \n CLD  CL CL CL CL CL CL CL CL CL CL BK OV OV OV OV OV CL CL SC OV CL \n WDR  00 22 00 23 21 21 31 00 00 00 00 24 21 28 05 21 23 00 28 28 00 \n WSP  00 01 00 01 02 02 01 00 00 00 00 01 02 02 01 01 01 00 01 03 01 \n P06         0     0     0     0     9    91    92     6     5 21 10 \n P12                     0           9          92          10    27 \n Q06         0     0     0     0     0     1     1     1     0  0  0 \n Q12                     0           0           2           1     0 \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--        0/--        0/--     0/--    \n POZ  10 10 10  0  0  0  0  3  0  0  3  0  0  0  0  0  0  3  3  0  0 \n POS  31 28 74 76 67 43 10  5 41 40 22 28  5  2  8  4 11 11 14  7  3 \n TYP   S  S  S  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R \n SNW                                 0                       0       \n CIG   8  8  8  8  8  8  8  8  8  8  8  7  6  5  5  6  8  8  6  6  8 \n VIS   7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N  N  N BR  N  N  N  N  N  N  N ",
-  "generated_utc": "2026-12-26T03:30:50Z",
+  "raw_text": " KOQT   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    49          33          42          34    45 \n TMP  30 30 29 38 46 49 39 35 37 36 34 41 41 41 41 39 36 34 34 45 38 \n DPT  20 21 22 21 25 26 29 28 29 29 29 29 32 33 35 33 32 31 30 31 30 \n CLD  CL CL CL CL CL CL CL CL CL CL BK OV OV OV OV OV CL CL SC OV CL \n WDR  00 22 00 23 21 21 31 00 00 00 00 24 21 28 05 25 27 22 26 28 00 \n WSP  00 01 00 01 02 02 01 00 00 00 00 01 02 02 01 01 02 01 01 03 01 \n P06         0     0     0     0     9    91    92    24     5 21 10 \n P12                     0           9          92          26    27 \n Q06         0     0     0     0     0     1     1     1     0  0  0 \n Q12                     0           0           2           1     0 \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--        0/--        0/--     0/--    \n POZ  10 10 10  0  0  0  0  3  0  0  3  0  0  0  0  0  0  3  3  0  0 \n POS  31 28 74 76 67 43 10  5 41 40 22 28  5  2  8  4 11 11 14  7  3 \n TYP   S  S  S  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R \n SNW                                 0                       0       \n CIG   8  8  8  8  8  8  8  8  8  8  8  7  6  5  5  6  8  8  6  6  8 \n VIS   7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N  N  N BR  N  N  N  N  N  N  N ",
+  "generated_utc": "2026-12-26T03:38:08Z",
   "gfs_mav": {
     "icao": "KOQT",
     "cycle_utc": "2026-12-25T18:00:00Z",

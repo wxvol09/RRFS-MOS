@@ -20,7 +20,7 @@
   "source_mode": "rrfs_refs_mos",
   "refs_available": true,
   "probability_source": "trained_mos_refs_rrfs",
-  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 18 RRFS+REFS hrs, 3 RRFS-only hrs",
+  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 19 RRFS+REFS hrs, 2 RRFS-only hrs",
   "cycle_utc": "2026-12-26T00:00:00Z",
   "cycle_label": "12/26/2026  0000 UTC",
   "nx_label": "X/N",
@@ -1051,7 +1051,7 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 17.6,
+        "mos_p_bkn": 17.5,
         "mos_p_mvfr_cig": 9.8,
         "mos_p_mvfr_vis": 2.2
       }
@@ -1066,7 +1066,7 @@
       "cld": "CL",
       "wdr": 1,
       "wsp_kt": 1,
-      "p06": 2,
+      "p06": 0,
       "p12": null,
       "q06": 0,
       "q12": null,
@@ -1196,7 +1196,7 @@
       "wdr": 36,
       "wsp_kt": 2,
       "p06": 12,
-      "p12": 13,
+      "p12": 12,
       "q06": 0,
       "q12": 0,
       "t06": " 0/--",
@@ -1206,7 +1206,7 @@
       "typ": "S",
       "snw": 0,
       "cig": 5,
-      "vis": 6,
+      "vis": 7,
       "obv": "FG",
       "ext": {
         "tmp_grid_f": 32.3,
@@ -1217,8 +1217,8 @@
         "lcdc_pct": 85.8,
         "mcdc_pct": 85.2,
         "hcdc_pct": 100.0,
-        "wdir_deg": 355.6,
-        "wsp_exact_kt": 2.1,
+        "wdir_deg": 1.6,
+        "wsp_exact_kt": 1.6,
         "gust_kt": 8.4,
         "ceil_ft": 486,
         "vis_sm": 0.18,
@@ -1234,20 +1234,20 @@
         "dmo_dpt_f": 32,
         "dmo_wsp_kt": 5,
         "dmo_p06": 0,
-        "mos_tier": "rrfs_only",
+        "mos_tier": "best_blend",
         "mos_sources": {
           "tmp_f": "rrfs_only",
           "dpt_f": "rrfs_only",
-          "wsp_kt": "rrfs_only",
-          "pop6": "rrfs_only",
-          "cld": "rrfs_only",
-          "cig": "rrfs_only",
-          "vis": "rrfs_only"
+          "wsp_kt": "rrfs_refs",
+          "pop6": "refs_eas_direct",
+          "cld": "blend_50_50",
+          "cig": "blend_70_30",
+          "vis": "blend_70_30"
         },
-        "mos_p_bkn": 78.3,
-        "mos_p_mvfr_cig": 75.1,
-        "mos_p_mvfr_vis": 44.9,
-        "refs_eas_pop6_01": null
+        "mos_p_bkn": 62.3,
+        "mos_p_mvfr_cig": 63.7,
+        "mos_p_mvfr_vis": 38.9,
+        "refs_eas_pop6_01": 0.0
       }
     },
     {
@@ -1382,8 +1382,8 @@
     }
   ],
   "mos_trained_utc": "2026-12-25T16:59:19Z",
-  "raw_text": " KPAH   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    50          40          45          32    44 \n TMP  36 35 34 40 49 49 46 44 41 40 40 42 43 45 44 41 36 33 32 44 38 \n DPT  27 28 27 27 33 35 36 35 36 38 39 37 37 37 36 35 33 31 30 33 32 \n CLD  CL CL CL CL FW BK CL OV OV OV OV OV OV OV BK CL CL CL OV CL OV \n WDR  21 20 19 20 20 19 17 16 13 13 06 01 36 36 36 36 01 00 36 36 09 \n WSP  06 05 05 07 08 07 05 07 04 04 04 06 07 07 06 04 01 00 02 04 04 \n P06         0     0     0    72    99    68     1     2    12  6 25 \n P12                     0          99          68          13    27 \n Q06         0     0     0     1     4     2     0     0     0  0  0 \n Q12                     0           4           2           0     0 \n T06      0/--  0/--  0/--  0/-- 26/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--       26/--        0/--     0/--    \n POZ   3  3  3  0  0  0  0  0  0  0  0  0  0  0  0  0  0  3 10  0  0 \n POS  55 62 33 50 36 13  6  6  3  1  2  0  4  2  3  5  5 34 21 21  6 \n TYP   R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  S  R  R \n SNW                                 0                       0       \n CIG   8  8  8  8  8  7  8  7  7  6  3  4  5  5  6  8  8  8  5  8  6 \n VIS   7  7  7  7  7  7  7  7  7  6  6  7  7  7  7  7  7  7  6  7  7 \n OBV   N  N  N  N  N  N  N  N BR BR BR  N  N  N  N  N  N FG FG  N  N ",
-  "generated_utc": "2026-12-26T03:30:50Z",
+  "raw_text": " KPAH   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    50          40          45          32    44 \n TMP  36 35 34 40 49 49 46 44 41 40 40 42 43 45 44 41 36 33 32 44 38 \n DPT  27 28 27 27 33 35 36 35 36 38 39 37 37 37 36 35 33 31 30 33 32 \n CLD  CL CL CL CL FW BK CL OV OV OV OV OV OV OV BK CL CL CL OV CL OV \n WDR  21 20 19 20 20 19 17 16 13 13 06 01 36 36 36 36 01 00 36 36 09 \n WSP  06 05 05 07 08 07 05 07 04 04 04 06 07 07 06 04 01 00 02 04 04 \n P06         0     0     0    72    99    68     1     0    12  6 25 \n P12                     0          99          68          12    27 \n Q06         0     0     0     1     4     2     0     0     0  0  0 \n Q12                     0           4           2           0     0 \n T06      0/--  0/--  0/--  0/-- 26/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--       26/--        0/--     0/--    \n POZ   3  3  3  0  0  0  0  0  0  0  0  0  0  0  0  0  0  3 10  0  0 \n POS  55 62 33 50 36 13  6  6  3  1  2  0  4  2  3  5  5 34 21 21  6 \n TYP   R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  S  R  R \n SNW                                 0                       0       \n CIG   8  8  8  8  8  7  8  7  7  6  3  4  5  5  6  8  8  8  5  8  6 \n VIS   7  7  7  7  7  7  7  7  7  6  6  7  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N BR BR BR  N  N  N  N  N  N FG FG  N  N ",
+  "generated_utc": "2026-12-26T03:38:08Z",
   "gfs_mav": {
     "icao": "KPAH",
     "cycle_utc": "2026-12-25T18:00:00Z",

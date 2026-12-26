@@ -20,7 +20,7 @@
   "source_mode": "rrfs_refs_mos",
   "refs_available": true,
   "probability_source": "trained_mos_refs_rrfs",
-  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 18 RRFS+REFS hrs, 3 RRFS-only hrs",
+  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 19 RRFS+REFS hrs, 2 RRFS-only hrs",
   "cycle_utc": "2026-12-26T00:00:00Z",
   "cycle_label": "12/26/2026  0000 UTC",
   "nx_label": "X/N",
@@ -1024,8 +1024,8 @@
         "lcdc_pct": 93.6,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 333.2,
-        "wsp_exact_kt": 7.0,
+        "wdir_deg": 329.2,
+        "wsp_exact_kt": 7.4,
         "gust_kt": 16.3,
         "ceil_ft": 2277,
         "vis_sm": 7.98,
@@ -1051,9 +1051,9 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 77.2,
-        "mos_p_mvfr_cig": 69.7,
-        "mos_p_mvfr_vis": 6.9
+        "mos_p_bkn": 83.7,
+        "mos_p_mvfr_cig": 72.1,
+        "mos_p_mvfr_vis": 9.1
       }
     },
     {
@@ -1064,9 +1064,9 @@
       "tmp_f": 35,
       "dpt_f": 32,
       "cld": "OV",
-      "wdr": 32,
+      "wdr": 33,
       "wsp_kt": 7,
-      "p06": 21,
+      "p06": 9,
       "p12": null,
       "q06": 0,
       "q12": null,
@@ -1088,8 +1088,8 @@
         "lcdc_pct": 98.5,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 324.1,
-        "wsp_exact_kt": 7.0,
+        "wdir_deg": 325.2,
+        "wsp_exact_kt": 7.1,
         "gust_kt": 18.1,
         "ceil_ft": 2287,
         "vis_sm": 8.01,
@@ -1115,10 +1115,10 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 67.3,
-        "mos_p_mvfr_cig": 71.7,
-        "mos_p_mvfr_vis": 6.5,
-        "refs_eas_pop6_01": 0.0
+        "mos_p_bkn": 82.1,
+        "mos_p_mvfr_cig": 73.2,
+        "mos_p_mvfr_vis": 7.0,
+        "refs_eas_pop6_01": 9.2
       }
     },
     {
@@ -1180,7 +1180,7 @@
           "cig": "blend_70_30",
           "vis": "blend_70_30"
         },
-        "mos_p_bkn": 75.5,
+        "mos_p_bkn": 75.4,
         "mos_p_mvfr_cig": 78.2,
         "mos_p_mvfr_vis": 23.1
       }
@@ -1194,9 +1194,9 @@
       "dpt_f": 32,
       "cld": "OV",
       "wdr": 33,
-      "wsp_kt": 7,
+      "wsp_kt": 6,
       "p06": 20,
-      "p12": 34,
+      "p12": 25,
       "q06": 0,
       "q12": 0,
       "t06": " 0/--",
@@ -1217,8 +1217,8 @@
         "lcdc_pct": 99.1,
         "mcdc_pct": 0.0,
         "hcdc_pct": 0.0,
-        "wdir_deg": 332.4,
-        "wsp_exact_kt": 6.9,
+        "wdir_deg": 333.9,
+        "wsp_exact_kt": 5.6,
         "gust_kt": 18.2,
         "ceil_ft": 2782,
         "vis_sm": 8.44,
@@ -1234,20 +1234,20 @@
         "dmo_dpt_f": 33,
         "dmo_wsp_kt": 9,
         "dmo_p06": 0,
-        "mos_tier": "rrfs_only",
+        "mos_tier": "best_blend",
         "mos_sources": {
           "tmp_f": "rrfs_only",
           "dpt_f": "rrfs_only",
-          "wsp_kt": "rrfs_only",
-          "pop6": "rrfs_only",
-          "cld": "rrfs_only",
-          "cig": "rrfs_only",
-          "vis": "rrfs_only"
+          "wsp_kt": "rrfs_refs",
+          "pop6": "refs_eas_direct",
+          "cld": "blend_50_50",
+          "cig": "blend_70_30",
+          "vis": "blend_70_30"
         },
-        "mos_p_bkn": 83.9,
-        "mos_p_mvfr_cig": 73.2,
-        "mos_p_mvfr_vis": 10.9,
-        "refs_eas_pop6_01": null
+        "mos_p_bkn": 62.0,
+        "mos_p_mvfr_cig": 72.5,
+        "mos_p_mvfr_vis": 9.5,
+        "refs_eas_pop6_01": 0.0
       }
     },
     {
@@ -1382,8 +1382,8 @@
     }
   ],
   "mos_trained_utc": "2026-12-25T16:59:19Z",
-  "raw_text": " KCSV   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    48          35          39          35    38 \n TMP  32 32 32 40 48 48 39 36 36 36 36 36 37 39 37 36 35 35 36 38 37 \n DPT  17 18 20 20 23 27 27 24 26 27 28 29 30 30 31 30 32 33 32 30 28 \n CLD  CL CL CL CL CL CL CL CL CL CL OV OV OV OV OV OV OV OV OV OV OV \n WDR  22 22 21 21 20 20 19 19 19 16 19 15 16 24 31 33 32 33 33 35 01 \n WSP  03 03 01 03 05 05 02 02 03 05 03 07 05 04 06 07 07 06 07 06 05 \n P06         0     0     0     0    31    99    91    21    20 18 16 \n P12                     0          31          99          34    29 \n Q06         0     0     0     0     0     2     2     0     0  0  0 \n Q12                     0           0           2           0     0 \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--        0/--        0/--     0/--    \n POZ  10 10 10  0  0  0  0  3  3  3  0  0  0  0  0  0  3  3  3  0  3 \n POS  77 85 92 88 83 63 49 59 71 62 71 44 35 45 69 42 44 63 31 26 44 \n TYP   S  S  S  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R \n SNW                                 0                       1       \n CIG   8  8  8  8  8  8  8  8  8  8  7  6  5  5  5  5  5  3  5  5  6 \n VIS   7  7  7  7  7  7  7  7  7  7  7  3  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N BR  N  N  N  N  N FG  N  N  N ",
-  "generated_utc": "2026-12-26T03:30:50Z",
+  "raw_text": " KCSV   RRFS/REFS MOS GUIDANCE   12/26/2026  0000 UTC                \n DT /DEC  26            /DEC  27                /DEC  28          /DE\n HR   06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 18 00 \n X/N                    48          35          39          35    38 \n TMP  32 32 32 40 48 48 39 36 36 36 36 36 37 39 37 36 35 35 36 38 37 \n DPT  17 18 20 20 23 27 27 24 26 27 28 29 30 30 31 30 32 33 32 30 28 \n CLD  CL CL CL CL CL CL CL CL CL CL OV OV OV OV OV OV OV OV OV OV OV \n WDR  22 22 21 21 20 20 19 19 19 16 19 15 16 24 31 33 33 33 33 35 01 \n WSP  03 03 01 03 05 05 02 02 03 05 03 07 05 04 06 07 07 06 06 06 05 \n P06         0     0     0     0    31    99    91     9    20 18 16 \n P12                     0          31          99          25    29 \n Q06         0     0     0     0     0     2     2     0     0  0  0 \n Q12                     0           0           2           0     0 \n T06      0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/--  0/-- \n T12            0/--        0/--        0/--        0/--     0/--    \n POZ  10 10 10  0  0  0  0  3  3  3  0  0  0  0  0  0  3  3  3  0  3 \n POS  77 85 92 88 83 63 49 59 71 62 71 44 35 45 69 42 44 63 31 26 44 \n TYP   S  S  S  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R  R \n SNW                                 0                       1       \n CIG   8  8  8  8  8  8  8  8  8  8  7  6  5  5  5  5  5  3  5  5  6 \n VIS   7  7  7  7  7  7  7  7  7  7  7  3  7  7  7  7  7  7  7  7  7 \n OBV   N  N  N  N  N  N  N  N  N  N  N BR  N  N  N  N  N FG  N  N  N ",
+  "generated_utc": "2026-12-26T03:38:08Z",
   "gfs_mav": {
     "icao": "KCSV",
     "cycle_utc": "2026-12-25T18:00:00Z",
