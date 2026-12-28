@@ -105,7 +105,7 @@ def _http_get_with_retry(
     url: str,
     headers: dict[str, str] | None = None,
     timeout: int = 30,
-    retries: int = 3,
+    retries: int = 4,
 ) -> requests.Response:
     last_err: Exception | None = None
     for attempt in range(1, retries + 1):
@@ -115,11 +115,21 @@ def _http_get_with_retry(
                 return resp
             if resp.status_code == 404:
                 return resp
-            last_err = RuntimeError(f"HTTP {resp.status_code} for {url}")
+            loc = resp.headers.get("Location")
+            extra = f" -> {loc}" if loc else ""
+            last_err = RuntimeError(f"HTTP {resp.status_code}{extra} for {url}")
+            if attempt < retries:
+                # NOMADS throttles bursts with HTTP 302/429/503; use longer exponential backoff.
+                delay = min(20.0, 2.5 * (2 ** (attempt - 1))) if resp.status_code in (302, 429, 500, 502, 503, 504) else 1.5 * attempt
+                logger.warning("Retrying %s in %.1fs after %s (%d/%d)", url, delay, last_err, attempt, retries)
+                time.sleep(delay)
+                continue
         except Exception as exc:  # pragma: no cover - network retry path
             last_err = exc
-        if attempt < retries:
-            time.sleep(1.5 * attempt)
+            if attempt < retries:
+                delay = 1.5 * attempt
+                time.sleep(delay)
+                continue
     raise RuntimeError(f"Failed GET {url} after {retries} attempts: {last_err}")
 
 
@@ -286,6 +296,39 @@ def fetch_forecast_hour_messages(
     return messages, idx_lines
 
 
+def _fetch_hour_with_fallback(
+    cycle_dt: datetime,
+    fxx: int,
+    settings: dict[str, Any],
+    source: str,
+    include_terrain: bool,
+) -> tuple[dict[str, bytes], dict[str, str]]:
+    try:
+        return fetch_forecast_hour_messages(
+            cycle_dt=cycle_dt,
+            fxx=fxx,
+            settings=settings,
+            source=source,
+            include_terrain=include_terrain,
+        )
+    except Exception as primary_exc:
+        alt_source = "s3" if source == "nomads" else "nomads"
+        logger.warning(
+            "f%03d fetch failed from %s (%s); trying fallback source %s",
+            fxx,
+            source,
+            primary_exc,
+            alt_source,
+        )
+        return fetch_forecast_hour_messages(
+            cycle_dt=cycle_dt,
+            fxx=fxx,
+            settings=settings,
+            source=alt_source,
+            include_terrain=include_terrain,
+        )
+
+
 def fetch_cycle_messages(
     cycle_dt: datetime,
     lead_hours: list[int],
@@ -295,7 +338,9 @@ def fetch_cycle_messages(
     progress_cb: Any | None = None,
 ) -> dict[int, dict[str, bytes]]:
     """Fetch selected GRIB2 messages concurrently across all requested forecast hours."""
-    max_workers = int(settings["rrfs"].get("max_workers", 6))
+    configured_workers = int(settings["rrfs"].get("max_workers", 6))
+    # Throttle concurrency against NOMADS to avoid HTTP 302 rate-limiting.
+    max_workers = min(configured_workers, 2) if source == "nomads" else configured_workers
     results: dict[int, dict[str, bytes]] = {}
     first_fxx = min(lead_hours)
 
@@ -303,7 +348,7 @@ def fetch_cycle_messages(
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         future_map = {
             pool.submit(
-                fetch_forecast_hour_messages,
+                _fetch_hour_with_fallback,
                 cycle_dt,
                 fxx,
                 settings,
