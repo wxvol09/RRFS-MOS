@@ -22,8 +22,8 @@ Example commands (run from c:\\Python\\mos):
   # Seasonal look-back (DJF=Dec-Feb, MAM=Mar-May, JJA=Jun-Aug, SON=Sep-Nov):
   python -m pipeline.verify_forecasts --season MAM --year 2027 --fetch-iem --csv-out data/latest/verif_mam2027.csv
 
-  # Custom UTC date window + export JSON and raw matched pairs CSV for spreadsheet auditing:
-  python -m pipeline.verify_forecasts --start 2026-12-24 --end 2026-12-27 --by-station --json-out verif.json --csv-out pairs.csv
+  # Custom UTC date window + export summary CSV (printed stats), raw pairs CSV, and JSON:
+  python -m pipeline.verify_forecasts --start 2026-12-24 --end 2026-12-27 --by-station --by-lead --summary-csv-out verif_summary.csv --csv-out pairs.csv --json-out verif.json
 
 Every metric formula is written explicitly in pure Python/NumPy so it can be audited directly.
 """
@@ -852,6 +852,95 @@ def _print_report(
     print()
 
 
+def _flatten_summary_rows(
+    window_label: str,
+    summary_matched: dict[str, dict[str, Any]],
+    summary_all: dict[str, dict[str, Any]],
+    by_station: dict[str, dict[str, dict[str, Any]]] | None,
+    by_lead: dict[str, dict[str, dict[str, Any]]] | None,
+) -> list[dict[str, Any]]:
+    """Flatten all printed summary error metrics into Excel/Sheets-friendly CSV rows."""
+    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)"]
+    rows: list[dict[str, Any]] = []
+
+    def _add_block(scope: str, group: str, block: dict[str, dict[str, Any]]) -> None:
+        if not block:
+            return
+        models = [m for m in model_order if m in block] + [m for m in sorted(block) if m not in model_order]
+        for mname in models:
+            data = block[mname]
+            # Continuous variables (TMP, DPT, WSP)
+            for key, label in (("tmp_f", "TMP_F"), ("dpt_f", "DPT_F"), ("wsp_kt", "WSP_kt")):
+                m = data.get(key, {})
+                if m.get("n", 0) > 0:
+                    rows.append({
+                        "window": window_label, "scope": scope, "group": group, "model": mname,
+                        "metric_type": "continuous", "variable": label, "n": m["n"], "n_events": "",
+                        "bias": m["bias"], "mae": m["mae"], "rmse": m["rmse"], "corr": m.get("corr", ""),
+                        "wdir_mae_deg": "", "accuracy": "", "pod": "", "far": "", "csi": "", "freq_bias": "",
+                        "brier": "", "brier_climo": "", "bss": "", "auc": "", "prob_bias": "",
+                    })
+            # Wind direction (speeds >= 5 kt)
+            wd = data.get("wdir", {})
+            if wd.get("n", 0) > 0:
+                rows.append({
+                    "window": window_label, "scope": scope, "group": group, "model": mname,
+                    "metric_type": "wind_dir", "variable": "WDIR_ge_5kt", "n": wd["n"], "n_events": "",
+                    "bias": "", "mae": "", "rmse": "", "corr": "",
+                    "wdir_mae_deg": wd["mae_deg"], "accuracy": "", "pod": "", "far": "", "csi": "", "freq_bias": "",
+                    "brier": "", "brier_climo": "", "bss": "", "auc": "", "prob_bias": "",
+                })
+            # 2x2 categorical contingency events
+            for key, label in (
+                ("cld_bkn_cat", "CLD_ge_BKN"),
+                ("cig_mvfr_cat", "CIG_le_3000ft"),
+                ("vis_mvfr_cat", "VIS_le_5SM"),
+                ("obv_cat", "OBV_BR_FG_HZ"),
+            ):
+                cm = data.get(key, {})
+                if cm.get("n", 0) > 0:
+                    rows.append({
+                        "window": window_label, "scope": scope, "group": group, "model": mname,
+                        "metric_type": "categorical", "variable": label, "n": cm["n"], "n_events": cm["n_obs"],
+                        "bias": "", "mae": "", "rmse": "", "corr": "", "wdir_mae_deg": "",
+                        "accuracy": cm["accuracy"],
+                        "pod": cm["pod"] if cm["pod"] is not None else "",
+                        "far": cm["far"] if cm["far"] is not None else "",
+                        "csi": cm["csi"] if cm["csi"] is not None else "",
+                        "freq_bias": cm["freq_bias"] if cm["freq_bias"] is not None else "",
+                        "brier": "", "brier_climo": "", "bss": "", "auc": "", "prob_bias": "",
+                    })
+            # Probabilistic metrics
+            for key, label in (
+                ("p06_prob", "P06_ge_0.01in"),
+                ("cld_bkn_prob", "P_CLD_ge_BKN"),
+                ("cig_mvfr_prob", "P_CIG_le_3000ft"),
+                ("vis_mvfr_prob", "P_VIS_le_5SM"),
+            ):
+                pm = data.get(key, {})
+                if pm.get("n", 0) > 0:
+                    rows.append({
+                        "window": window_label, "scope": scope, "group": group, "model": mname,
+                        "metric_type": "probability", "variable": label, "n": pm["n"], "n_events": pm["n_pos"],
+                        "bias": "", "mae": "", "rmse": "", "corr": "", "wdir_mae_deg": "",
+                        "accuracy": "", "pod": "", "far": "", "csi": "", "freq_bias": "",
+                        "brier": pm["brier"], "brier_climo": pm["brier_climo"],
+                        "bss": pm["bss"] if pm["bss"] is not None else "",
+                        "auc": pm["auc"] if pm["auc"] is not None else "",
+                        "prob_bias": pm["prob_bias"],
+                    })
+
+    _add_block("three_way_matched", "ALL", summary_matched)
+    _add_block("all_available", "ALL", summary_all)
+    if by_station:
+        for icao, mdict in sorted(by_station.items()):
+            _add_block("by_station", icao, mdict)
+    if by_lead:
+        for blbl, mdict in by_lead.items():
+            _add_block("by_lead", blbl, mdict)
+    return rows
+
+
 def _write_csv(path: Path, records: list[dict[str, Any]]) -> None:
     if not records:
         return
@@ -880,6 +969,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--by-station", action="store_true", help="Print per-station RMSE/MAE/Bias breakdown.")
     p.add_argument("--by-lead", action="store_true", help="Print lead-hour bucket breakdown (f006-24, f027-48, f051-72).")
     p.add_argument("--json-out", type=Path, help="Optional path to save structured JSON summary.")
+    p.add_argument("--summary-csv-out", type=Path, help="Optional path to save the printed summary error metrics as a flat CSV.")
     p.add_argument("--csv-out", type=Path, help="Optional path to export raw matched forecast-obs rows as CSV.")
     return p
 
@@ -967,6 +1057,11 @@ def main(argv: list[str] | None = None) -> int:
         }
         args.json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         print(f"Saved JSON report -> {args.json_out}")
+
+    if args.summary_csv_out:
+        summary_rows = _flatten_summary_rows(window_label, summary_matched, summary_all, by_station, by_lead)
+        _write_csv(args.summary_csv_out, summary_rows)
+        print(f"Saved summary error CSV -> {args.summary_csv_out} ({len(summary_rows)} rows)")
 
     if args.csv_out:
         _write_csv(args.csv_out, matched if matched else records)
