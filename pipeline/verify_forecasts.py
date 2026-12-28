@@ -289,55 +289,83 @@ def _fetch_iem_obs(
 ) -> dict[tuple[str, str], dict[str, Any]]:
     """Fetch routine hourly (:53, report_type=3) ASOS METARs + 1-hr precip from IEM.
 
-    Uses plain HTTP and IPv4 because IEM HTTPS/IPv6 occasionally times out on Windows.
+    Tries HTTP/IPv4 first, then HTTPS/IPv4, then HTTPS default with short connect
+    timeouts (12s) and backoff so transient port-80 timeouts or HTTP 429s recover cleanly.
     Includes a 6-hr buffer before start_utc so trailing 6-hr precip sums (`p06`) work at the start.
     """
+    import time
     import requests
     import urllib3.util.connection as urllib3_cn
 
+    buf_start = start_utc - timedelta(hours=6)
+    # IEM treats year2/month2/day2 as exclusive midnight UTC, so advance by +1 day to capture today's obs.
+    buf_end = min(end_utc, datetime.now(timezone.utc)) + timedelta(days=1)
+    params: list[tuple[str, str]] = [("station", s[1:] if len(s) == 4 and s.startswith("K") else s) for s in icaos]
+    params.extend(
+        [
+            ("data", "tmpf"),
+            ("data", "dwpf"),
+            ("data", "drct"),
+            ("data", "sknt"),
+            ("data", "vsby"),
+            ("data", "p01i"),
+            ("data", "skyc1"),
+            ("data", "skyc2"),
+            ("data", "skyc3"),
+            ("data", "skyc4"),
+            ("data", "skyl1"),
+            ("data", "skyl2"),
+            ("data", "skyl3"),
+            ("data", "skyl4"),
+            ("data", "wxcodes"),
+            ("year1", str(buf_start.year)),
+            ("month1", str(buf_start.month)),
+            ("day1", str(buf_start.day)),
+            ("year2", str(buf_end.year)),
+            ("month2", str(buf_end.month)),
+            ("day2", str(buf_end.day)),
+            ("tz", "Etc/UTC"),
+            ("format", "onlycomma"),
+            ("latlon", "no"),
+            ("elev", "no"),
+            ("missing", "M"),
+            ("trace", "0.0001"),
+            ("direct", "no"),
+            ("report_type", "3"),
+        ]
+    )
+
+    attempts = [
+        ("http://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", True),
+        ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", True),
+        ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", False),
+    ]
     orig_family = urllib3_cn.allowed_gai_family
-    urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+    r = None
+    last_err: Exception | None = None
     try:
-        buf_start = start_utc - timedelta(hours=6)
-        buf_end = min(end_utc + timedelta(hours=1), datetime.now(timezone.utc) + timedelta(hours=1))
-        params: list[tuple[str, str]] = [("station", s[1:] if len(s) == 4 and s.startswith("K") else s) for s in icaos]
-        params.extend(
-            [
-                ("data", "tmpf"),
-                ("data", "dwpf"),
-                ("data", "drct"),
-                ("data", "sknt"),
-                ("data", "vsby"),
-                ("data", "p01i"),
-                ("data", "skyc1"),
-                ("data", "skyc2"),
-                ("data", "skyc3"),
-                ("data", "skyc4"),
-                ("data", "skyl1"),
-                ("data", "skyl2"),
-                ("data", "skyl3"),
-                ("data", "skyl4"),
-                ("data", "wxcodes"),
-                ("year1", str(buf_start.year)),
-                ("month1", str(buf_start.month)),
-                ("day1", str(buf_start.day)),
-                ("year2", str(buf_end.year)),
-                ("month2", str(buf_end.month)),
-                ("day2", str(buf_end.day)),
-                ("tz", "Etc/UTC"),
-                ("format", "onlycomma"),
-                ("latlon", "no"),
-                ("elev", "no"),
-                ("missing", "M"),
-                ("trace", "0.0001"),
-                ("direct", "no"),
-                ("report_type", "3"),
-            ]
-        )
-        r = requests.get("http://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", params=params, timeout=45)
-        r.raise_for_status()
+        for i, (url, force_ipv4) in enumerate(attempts, start=1):
+            urllib3_cn.allowed_gai_family = (lambda: socket.AF_INET) if force_ipv4 else orig_family
+            try:
+                resp = requests.get(url, params=params, timeout=(12, 45))
+                if resp.status_code == 200:
+                    r = resp
+                    break
+                last_err = RuntimeError(f"HTTP {resp.status_code} from {url} (ipv4={force_ipv4})")
+                if i < len(attempts):
+                    delay = 5.0 if resp.status_code == 429 else 2.5
+                    print(f"[INFO] IEM returned HTTP {resp.status_code} ({url}); retrying in {delay:.0f}s...")
+                    time.sleep(delay)
+            except Exception as exc:
+                last_err = exc
+                if i < len(attempts):
+                    print(f"[INFO] IEM connect error ({type(exc).__name__} on {url}, ipv4={force_ipv4}); trying fallback...")
+                    time.sleep(2.0)
     finally:
         urllib3_cn.allowed_gai_family = orig_family
+
+    if r is None:
+        raise RuntimeError(f"All IEM fetch attempts failed: {last_err}")
 
     obs_map: dict[tuple[str, str], dict[str, Any]] = {}
     reader = csv.DictReader(ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#"))
@@ -460,8 +488,14 @@ def _load_observations(
 
     # Source 3: Optional live IEM ASOS fetch (most complete hourly :53 series + p01i for P06).
     if fetch_iem:
-        live_iem = _fetch_iem_obs(icaos, start_utc, end_utc)
-        obs_map.update(live_iem)
+        try:
+            live_iem = _fetch_iem_obs(icaos, start_utc, end_utc)
+            obs_map.update(live_iem)
+        except Exception as exc:
+            print(
+                f"[WARNING] Live IEM fetch failed ({exc}). "
+                "Continuing with local archive obs only (P06 precip & some 10+ SM vis obs may be incomplete)."
+            )
 
     # Compute trailing 6-hr observed precip totals (p6_in) for verifying P06 Brier/BSS/AUC.
     for (icao, valid_s), ob in obs_map.items():
