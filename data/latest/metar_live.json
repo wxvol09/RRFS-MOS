@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T02:01:53Z",
+  "updated_utc": "2026-12-28T02:50:01Z",
   "source": "aviationweather.gov",
   "stations": {
     "KOQT": {
@@ -23,21 +23,21 @@
     },
     "KTYS": {
       "icao": "KTYS",
-      "obs_time_utc": "2026-12-28T01:53:00Z",
-      "report_type": "METAR",
-      "raw": "METAR KTYS 280153Z 27005KT 1SM BR BKN002 OVC005 03/03 A3011 RMK AO2 TWR VIS 1 1/2 SLP200 T00330028 RVRNO $",
+      "obs_time_utc": "2026-12-28T02:29:00Z",
+      "report_type": "SPECI",
+      "raw": "SPECI KTYS 280229Z 30004KT 3SM BR BKN002 OVC005 03/03 A3012 RMK AO2 T00330028 $",
       "temp_c": 3.3,
       "temp_f": 37.9,
       "dewp_c": 2.8,
       "dewp_f": 37.0,
-      "wdir": 270,
-      "wspd_kt": 5,
+      "wdir": 300,
+      "wspd_kt": 4,
       "wgst_kt": null,
-      "visib_sm": 1,
+      "visib_sm": 3,
       "cover": "OVC",
       "ceiling_ft": 200,
       "flt_cat": "LIFR",
-      "altim_hpa": 1019.7,
+      "altim_hpa": 1020.1,
       "wx_string": "BR"
     },
     "KCSV": {
