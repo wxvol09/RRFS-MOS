@@ -8,7 +8,7 @@
   "rrfs_source": "s3",
   "cycle_utc": "2026-12-27T18:00:00Z",
   "cycle_label": "12/27/2026  1800 UTC",
-  "generated_utc": "2026-12-27T21:21:18Z",
+  "generated_utc": "2026-12-28T02:03:46Z",
   "combined_txt_file": "combined_rrfs_mav.txt",
   "stations": [
     {
@@ -22,8 +22,8 @@
       "has_taf": false,
       "json_file": "stations/KOQT.json",
       "txt_file": "stations/KOQT_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-27T12:00:00Z",
-      "latest_flt_cat": "IFR",
+      "gfs_cycle_utc": "2026-12-27T18:00:00Z",
+      "latest_flt_cat": "MVFR",
       "latest_temp_f": 37.9
     },
     {
@@ -37,8 +37,8 @@
       "has_taf": true,
       "json_file": "stations/KTYS.json",
       "txt_file": "stations/KTYS_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-27T12:00:00Z",
-      "latest_flt_cat": "IFR",
+      "gfs_cycle_utc": "2026-12-27T18:00:00Z",
+      "latest_flt_cat": "LIFR",
       "latest_temp_f": 37.9
     },
     {
@@ -52,9 +52,9 @@
       "has_taf": true,
       "json_file": "stations/KCSV.json",
       "txt_file": "stations/KCSV_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-27T12:00:00Z",
-      "latest_flt_cat": "LIFR",
-      "latest_temp_f": 37.0
+      "gfs_cycle_utc": "2026-12-27T18:00:00Z",
+      "latest_flt_cat": "IFR",
+      "latest_temp_f": 35.1
     },
     {
       "icao": "KPAH",
@@ -67,14 +67,14 @@
       "has_taf": true,
       "json_file": "stations/KPAH.json",
       "txt_file": "stations/KPAH_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-27T12:00:00Z",
+      "gfs_cycle_utc": "2026-12-27T18:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 45.0
+      "latest_temp_f": 41.0
     }
   ],
   "archive_stats": {
     "forecast_rows": 63,
     "rrfs_cycles": 1,
-    "metar_rows": 369
+    "metar_rows": 403
   }
 }
