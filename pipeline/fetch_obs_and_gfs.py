@@ -1,4 +1,17 @@
-"""Fetch live METAR observations (AWC) and official GFS MOS (MAV) bulletins (NOMADS)."""
+"""Fetch live METAR observations (AWC) and official GFS MOS (MAV) bulletins (NOMADS).
+
+Two separate upstream feeds are handled here:
+  1. `fetch_latest_metars`: JSON METAR/SPECI feed from `aviationweather.gov` (no browser CORS,
+     so used server-side by `run_pipeline.py` and `update_metar.py`). Note that AWC returns
+     `visib: "10+"` as a string rather than a float, and omits `precip` unless parsed from `rawOb`.
+  2. `fetch_gfs_mav`: Official NCEP MDL `mdl_gfsmav.tCCz` text bulletins from NOMADS, parsed
+     strictly for side-by-side comparison and `verify_forecasts.py` (never used as a predictor).
+
+Troubleshooting:
+  - If `GFS MOS (MAV)` disappears from the dashboard, NOMADS may be delayed or throttling;
+    check warnings for `No official GFS MAV file found`. The RRFS MOS bulletin still builds.
+  - Station headers match `" {ICAO}   GFS MOS GUIDANCE"` (or left-aligned without leading space).
+"""
 
 from __future__ import annotations
 
@@ -76,6 +89,7 @@ def fetch_latest_metars(stations: list[Station], settings: dict[str, Any]) -> di
 
 
 def _parse_mav_slice(line: str, col_idx: int) -> str:
+    """Slice one 3-char MAV column starting at character offset `5 + col_idx * 3`."""
     start = 5 + col_idx * 3
     end = start + 3
     return line[start:end].strip() if len(line) >= start else ""

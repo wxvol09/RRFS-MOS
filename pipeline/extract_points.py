@@ -1,4 +1,19 @@
-"""eccodes-based point extraction with cached bilinear weights and terrain heights."""
+"""eccodes-based point extraction with cached bilinear weights and terrain heights.
+
+How station values are extracted from CONUS 3-km Lambert Conformal GRIB2 grids (1799x1059):
+  - Continuous fields (TMP, DPT, wind, RH, clouds, VIS, QPF): inverse-distance-squared (IDW)
+    interpolation over the 2x2 grid quad enclosing each station (handles curvilinear grids cleanly).
+  - Categorical p-types (CRAIN/CSNOW/CFRZR/CICEP): nearest grid point + 5x5 neighborhood fraction.
+  - Precip/convection (APCP/CAPE/LTNG/REFC/PRATE): IDW point value + 5x5 neighborhood max/mean.
+  - Ceiling (`HGT:cloud ceiling`): nearest grid point; GRIB missing/bitmap means clear/unlimited.
+
+Troubleshooting:
+  - Grid indices and terrain elevations are cached in `data/cache/rrfs_station_grid.json`.
+    If RRFS ever changes grid dimensions (`Ni`, `Nj`), cache rebuilds automatically; if you
+    edit a station's lat/lon, delete `rrfs_station_grid.json` so weights recompute cleanly.
+  - On Windows, always run with Python 3.14 (`eccodes 2.50.0` works there; Python 3.15 may
+    raise `ModuleNotFoundError: No module named 'eccodes._eccodes'`).
+"""
 
 from __future__ import annotations
 
@@ -23,6 +38,7 @@ MISSING_MEANS_CLEAR = {"ceiling"}
 
 
 def _decode_grib_message(raw: bytes) -> tuple[np.ndarray, dict[str, Any]]:
+    """Decode one in-memory GRIB2 message into a 2D (Nj, Ni) float64 array (NaN for bitmapped gaps)."""
     gid = eccodes.codes_new_from_message(raw)
     try:
         ni = int(eccodes.codes_get(gid, "Ni"))
@@ -48,6 +64,7 @@ def _decode_grib_message(raw: bytes) -> tuple[np.ndarray, dict[str, Any]]:
 
 
 def _decode_latlon(raw: bytes) -> tuple[np.ndarray, np.ndarray, int, int]:
+    """Decode 2D latitude/longitude arrays from a GRIB2 message; convert [0, 360] lons to [-180, 180]."""
     gid = eccodes.codes_new_from_message(raw)
     try:
         ni = int(eccodes.codes_get(gid, "Ni"))

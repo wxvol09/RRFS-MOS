@@ -1,4 +1,19 @@
-"""CLI entrypoint for the RRFS MAV-formatted MOS / DMO pipeline."""
+"""CLI entrypoint for the RRFS/REFS MAV-formatted MOS / DMO pipeline.
+
+End-to-end execution order (run via `python -m pipeline.run_pipeline`):
+  1. Discover latest complete 00/06/12/18Z cycle (`f072.idx` on S3, fallback NOMADS).
+  2. Byte-range fetch RRFS 3-km 2dfld GRIB2 messages (21 MAV leads: f006..f060 3h, f066, f072).
+  3. Extract station points via cached IDW bilinear weights (`data/cache/rrfs_station_grid.json`).
+  4. Fetch REFS `ensprod` predictors (`f006..f060`, optional graceful fallback if missing).
+  5. Fetch live AWC METARs + official GFS MOS (MAV) for dashboard side-by-side comparison.
+  6. Build Phase 1 DMO baseline -> overlay trained MOS equations (`mos_equations.json`) ->
+     format exact 69-col MAV text -> write `data/latest/` JSON/TXT + upsert `mos_archive.sqlite`.
+
+Troubleshooting:
+  - Use `--raw-dmo-only` to isolate model/GRIB issues from MOS equation calibration issues.
+  - Use `--skip-refs`, `--skip-gfs`, `--skip-metar`, or `--skip-archive` to isolate slow feeds.
+  - Scheduled via `.github/workflows/run_mos.yml` at `0 3,9,15,21 * * *` UTC.
+"""
 
 from __future__ import annotations
 

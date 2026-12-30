@@ -1,6 +1,14 @@
 """Direct AWS S3 .idx byte-range fetcher and extractor for operational REFS ensprod GRIB2 files.
 
-REFS shares s3://noaa-rrfs-ops-pds/ with deterministic RRFS and runs 4x/day (00/06/12/18Z) to f60.
+REFS shares `s3://noaa-rrfs-ops-pds/` with deterministic RRFS and runs 4x/day (00/06/12/18Z)
+out to `f60` (`REFS_MAX_LEAD`). Products fetched: `mean`, `sprd`, `eas`, and `prob`.
+
+Troubleshooting:
+  - If REFS files lag on S3 for a brand-new cycle, `run_pipeline.py` logs a warning and degrades
+    gracefully to the `rrfs_only` MOS tier (never breaks the forecast run).
+  - All REFS `prob` and `eas` GRIB2 messages are encoded as percent (0..100); normalization to
+    [0, 1] happens unconditionally inside `pipeline/features.py` (do not divide twice here!).
+  - `_GRID_WEIGHT_CACHE` caches interpolation weights in memory across cycles for fast backfills.
 """
 
 from __future__ import annotations

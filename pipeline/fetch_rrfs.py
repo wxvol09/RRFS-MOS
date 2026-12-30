@@ -1,4 +1,17 @@
-"""Direct AWS S3 / NOMADS .idx byte-range fetcher for operational RRFSv1 GRIB2 files."""
+"""Direct AWS S3 / NOMADS .idx byte-range fetcher for operational RRFSv1 GRIB2 files.
+
+How it avoids downloading full multi-hundred-MB GRIB2 files:
+  1. Fetches each hour's small `.idx` inventory file.
+  2. Regex-matches only the fields needed for MAV (`INSTANT_PATTERNS`, `CUMULATIVE_VARS`).
+  3. Merges contiguous/nearby byte ranges (gap <= 64 KB) into batched HTTP `Range` requests.
+
+Troubleshooting:
+  - NOMADS throttles concurrent bursts with `HTTP 302`/`429`/`503`; `fetch_cycle_messages`
+    caps NOMADS workers at 2 (vs. 6 on S3), backs off exponentially (4 attempts up to 20s),
+    and falls back per-hour to the alternate source (`nomads` <-> `s3`) via `_fetch_hour_with_fallback`.
+  - Exact 24-hr multiples (`f024`, `f048`, `f072`) are labeled `0-1 day`, `0-2 day`, `0-3 day
+    acc fcst` rather than `0-24 hour` — see `_cumulative_label_regex`.
+"""
 
 from __future__ import annotations
 

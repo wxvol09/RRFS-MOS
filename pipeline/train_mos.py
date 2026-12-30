@@ -1,11 +1,25 @@
 """True statistical MOS trainer (pure numpy Ridge + L2 Logistic regression).
 
-Reads data/archive/mos_training.sqlite, pairs RRFS/REFS forecasts with historical routine
-METAR observations, performs chronological train/test splits (zero leakage), tunes L2
-penalties via chronological block cross-validation, computes verification skill scores vs
-raw RRFS DMO, and writes:
-  - data/models/mos_equations.json
-  - data/latest/mos_verification.json
+Reads `data/archive/mos_training.sqlite`, pairs RRFS/REFS forecasts with historical routine
+`:53` IEM METAR observations, performs chronological 75/25 train/test splits inside EACH dataset
+(zero temporal leakage), tunes L2 penalties via 4-fold chronological block cross-validation,
+computes verification skill scores vs. raw RRFS DMO, and writes:
+  - `data/models/mos_equations.json` (used live by `mos_equations.py`)
+  - `data/latest/mos_verification.json` (rendered on the dashboard verification scoreboard)
+
+Per-station vs. pooled design:
+  - Continuous targets (`tmp_f`, `dpt_f`, `wsp_kt`, `u_kt`, `v_kt`): trained SEPARATELY for
+    each station (unique `alpha`, intercept, standardization, and predictor weights per site).
+  - Probability/category targets (`pop6`, `cld_*`, `cig_*`, `vis_*`, `obv_*`, `pos_cond`,
+    `poz_cond`): POOLED across all 4 stations for rare-event sample size, with unique
+    per-station one-hot intercept offsets (`st_KOQT`, `st_KTYS`, `st_KCSV`, `st_KPAH`).
+
+Troubleshooting:
+  - Watch `alpha` / `lam` values inside `data/models/mos_equations.json`: if several stations
+    pin at the top of the grid (`alpha=1000`, `lam=300`) or bottom (`alpha=1`, `lam=1`),
+    expand the grid and/or add a cycle embargo gap between CV folds.
+  - `pos_cond` and `poz_cond` require >= 40 positive training events before activating so rare
+    winter p-types do not overfit (`insufficient_samples` falls back to REFS/DMO).
 """
 
 from __future__ import annotations
@@ -125,6 +139,8 @@ def _block_cv_indices(n: int, k: int = 4) -> list[tuple[np.ndarray, np.ndarray]]
 
 
 def _tune_and_fit_ridge(X: np.ndarray, y: np.ndarray) -> tuple[dict[str, Any], float]:
+    # NOTE: Inspect fitted `alpha` in mos_equations.json after retraining; expanding above 1000
+    # and adding a cycle embargo gap in _block_cv_indices are top next improvements.
     alphas = [1.0, 5.0, 20.0, 80.0, 300.0, 1000.0]
     splits = _block_cv_indices(len(y), k=4)
     best_alpha = 20.0

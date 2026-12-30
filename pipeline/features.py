@@ -1,6 +1,26 @@
 """Shared feature engineering for both training (train_mos.py) and live inference (mos_equations.py).
 
-Keeping one implementation guarantees zero train/serve skew.
+Keeping ONE implementation guarantees zero train/serve skew.
+
+Model feature layout:
+  - `RRFS_FEATURE_NAMES` (33 features): base deterministic RRFS predictors + diurnal/seasonal
+    harmonics + elevation difference + 6 physics interaction terms (#5: `rad_cool`,
+    `rad_cool_x_dep`, `moist_calm`, `apcp_x_tcdc`, `wsp_x_tcdc`, `tmp_tend_6h`).
+  - `REFS_EXTRA_FEATURE_NAMES` (25 features): REFS ensemble mean diffs vs. deterministic RRFS,
+    spreads, log-odds/raw EAS 6-hr PoP, and exceedance probabilities.
+  - `STATION_ORDER` one-hot indicators (`st_KOQT`, `st_KTYS`, `st_KCSV`, `st_KPAH`): appended
+    ONLY for pooled logistic probability equations (each station keeps unique intercept offset;
+    continuous Ridge equations are trained completely separately per station!).
+
+Troubleshooting & gotchas:
+  - `elev_diff_m = grid_elev_m - station_elev_m`: positive means RRFS terrain is higher than
+    the ASOS sensor, so lapse correction warms the grid temp/dewpoint slightly down to station.
+  - REFS `prob` / `eas` GRIB2 fields are ALWAYS encoded as percent (0..100). Divide by 100.0
+    unconditionally — never use a threshold like `if val > 1`, which corrupts values like 0.8%.
+  - `sin_doy` / `cos_doy` are intentionally dropped in `rrfs_refs` because the operational REFS
+    archive is still <1 year long; extrapolating annual harmonics would bias unseen seasons.
+  - If you add or rename a feature here, you MUST retrain `data/models/mos_equations.json` via
+    `python -m pipeline.train_mos` before deploying.
 """
 
 from __future__ import annotations

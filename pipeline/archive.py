@@ -1,7 +1,20 @@
-"""SQLite archive for accumulating matched RRFS predictors, MAV forecasts, and METAR obs.
+"""SQLite archive for accumulating matched RRFS/REFS forecasts, GFS MAV, and METAR obs.
 
-Phase 2 MOS calibration queries this archive directly to train station-specific bias corrections
-and probabilistic equations once enough seasonal history accumulates.
+Tables inside `data/archive/mos_archive.sqlite`:
+  - `forecasts`: Primary key `(source_mode, cycle_utc, icao, lead_hr)`.
+      Stores `rrfs_refs_mos` / `rrfs_mos`, `gfs_mav`, and legacy `rrfs_dmo`.
+      The `raw_json` column holds the full MAV column dict including `ext.dmo_*` (pre-MOS
+      values) and `ext.mos_p_*` probabilities, which `verify_forecasts.py` reads directly.
+  - `metar_obs`: Primary key `(icao, obs_time_utc)`.
+      Stores AWC METAR/SPECI snapshots fetched during each 6-hr pipeline run.
+      NOTE: `visib_sm` is stored as REAL; AWC returns `"10+"` as a string, so `10+ SM` rows
+      are saved as NULL here (raw text remains in `raw_ob`, and `verify_forecasts.py` parses
+      `raw_ob` / `Pxxxx` remarks automatically).
+
+Troubleshooting:
+  - Re-running the same cycle safely overwrites existing rows via `INSERT OR REPLACE`.
+  - GitHub Actions commits this file after every 6-hr run (`run_mos.yml`); run `git pull`
+    locally before running `pipeline.verify_forecasts` so you score the newest runs.
 """
 
 from __future__ import annotations
@@ -202,6 +215,8 @@ def get_archive_stats(archive_dir: Path) -> dict[str, Any]:
         return {"forecast_rows": 0, "rrfs_cycles": 0, "metar_rows": 0}
     conn = sqlite3.connect(db_path)
     try:
+        # NOTE: Legacy filter still checks 'rrfs_dmo'; active runs write 'rrfs_refs_mos' or 'rrfs_mos'.
+        # Left unchanged here for backwards compatibility — use verify_forecasts.py for true counts.
         fc_rows = conn.execute("SELECT COUNT(*) FROM forecasts WHERE source_mode='rrfs_dmo'").fetchone()[0]
         rrfs_cycles = conn.execute("SELECT COUNT(DISTINCT cycle_utc) FROM forecasts WHERE source_mode='rrfs_dmo'").fetchone()[0]
         obs_rows = conn.execute("SELECT COUNT(*) FROM metar_obs").fetchone()[0]

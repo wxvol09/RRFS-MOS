@@ -1,7 +1,16 @@
 """Lightweight hourly METAR updater (stdlib + requests only, zero GRIB2/eccodes needed).
 
 Fetches the newest METAR/SPECI for all configured stations from aviationweather.gov
-and writes data/latest/metar_live.json (plus refreshes summary badges in index.json).
+and writes ONLY data/latest/metar_live.json (intentionally does NOT modify index.json
+so the hourly cron workflow `update_metar.yml` never causes Git merge conflicts with the
+6-hour `run_mos.yml` workflow).
+
+Troubleshooting:
+  - Runs at :58 past each UTC hour (~5 min after ASOS :53 release on AWC).
+  - If the dashboard METAR card looks stale, inspect data/latest/metar_live.json on GitHub
+    and check the "Update Hourly METARs & Redeploy Pages" Action logs.
+  - AWC has no browser CORS header, which is why this server-side script exists rather than
+    having the dashboard call aviationweather.gov directly.
 """
 
 from __future__ import annotations

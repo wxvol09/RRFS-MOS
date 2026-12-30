@@ -1,4 +1,17 @@
-"""Exact 69-character NWS GFS MOS (MAV)-compatible text bulletin formatter."""
+"""Exact 69-character NWS GFS MOS (MAV)-compatible text bulletin formatter.
+
+Fixed-width line geometry (0-indexed characters, matching NCEP MDL `mdl_gfsmav.tCCz`):
+  - Col 0       : leading space
+  - Cols 1..3   : 3-char element label (e.g., `TMP`, `DPT`, `N/X`, `P06`)
+  - Col 4       : separator space (except initial `DT` marker starts at col 4)
+  - Cols 5..67  : 21 forecast columns, 3 chars each (`start = 5 + col_idx * 3`, right-aligned)
+  - `T06`/`T12` : 5-char `pp/qq` pair right-aligned to the end of its column (`5 + col_idx*3 + 3`)
+  - Col 68      : trailing padding so every line is exactly 69 characters wide
+
+Troubleshooting:
+  - If columns look misaligned in the dashboard, verify `valid_utc` is strictly ISO-8601
+    `YYYY-MM-DDTHH:MM:SSZ` and `columns` contains the expected 21 MAV lead hours.
+"""
 
 from __future__ import annotations
 
@@ -26,6 +39,7 @@ def _blank_row(label: str) -> list[str]:
 
 
 def _place_cell(buf: list[str], col_idx: int, value: str | None) -> None:
+    """Right-align a 1-to-3-char value into forecast column `col_idx` (0..20)."""
     if value is None or value == "":
         return
     start = 5 + col_idx * 3

@@ -1,4 +1,25 @@
-"""Inference engine applying trained Ridge + Logistic MOS equations to live RRFS+REFS output."""
+"""Inference engine applying trained Ridge + Logistic MOS equations to live RRFS/REFS output.
+
+Equation architecture (loaded from `data/models/mos_equations.json`):
+  - Continuous elements (`TMP`, `DPT`, `WSP`, `U`, `V`): UNIQUE per-station Residual Ridge
+    regression (`y_hat = x_raw + intercept + coef . (x - mean)/std`). Each site learns its own
+    terrain/valley/plateau bias, alpha penalty, and predictor weights.
+  - Probabilistic / categorical elements (`P06`, `CLD`, `CIG`, `VIS`, `OBV`, `POS`, `POZ`):
+    pooled regionalized L2 Logistic equations (shared slopes across all 4 stations for stability
+    on rare events) with UNIQUE per-station one-hot intercept offsets (`st_KOQT`, etc.).
+  - `best_source_map` selects the winning tier/blend per variable from apples-to-apples hold-out
+    verification (`rrfs_only`, `rrfs_refs`, `blend_50_50`, `blend_70_30`, or `refs_eas_direct`).
+
+Fallback order & safety guards:
+  - Lead hours `f066–f072` (past REFS `f60`) or runs where REFS fails use `rrfs_only`.
+  - If `mos_equations.json` is missing/corrupt, output gracefully falls back to Phase 1 DMO.
+  - Enforces `DPT <= TMP`, `WSP >= 0`, monotonic cloud probabilities, and physical `N/X` bounds
+    (`N <= min(TMP)` at 12Z; `X >= max(TMP)` at 00Z across the 12-hr window).
+
+Troubleshooting:
+  - Inspect `ext.mos_sources` and `ext.dmo_*` inside `data/latest/stations/{ICAO}.json` to verify
+    which tier/blend produced each cell and how far MOS shifted the raw RRFS forecast.
+"""
 
 from __future__ import annotations
 

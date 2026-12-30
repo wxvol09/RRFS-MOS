@@ -1,4 +1,22 @@
-"""Configuration loader with environment-variable overrides for local & GCP runs."""
+"""Configuration loader with environment-variable overrides for local, CI & GCP runs.
+
+Config files (relative to repo root):
+  - `config/settings.json`: data endpoints, cycle hours, worker counts, default paths.
+  - `config/stations.json`: ICAO list, lat/lon, station elevation (m), timezone, WMO ID, TAF flag.
+
+Supported environment overrides (handy for Docker / GCP Cloud Run / testing):
+  - `MOS_SETTINGS_PATH` : alternate settings JSON path
+  - `MOS_STATIONS_PATH` : alternate stations JSON path
+  - `MOS_OUTPUT_DIR`    : override `data/latest` output directory
+  - `MOS_ARCHIVE_DIR`   : override `data/archive` SQLite directory
+  - `MOS_CACHE_DIR`     : override `data/cache` grid-cache directory
+  - `MOS_REFS_ENABLED`  : `"1"/"true"/"yes"` or `"0"/"false"/"no"`
+
+Troubleshooting:
+  - When adding a new station to `config/stations.json`, delete `data/cache/rrfs_station_grid.json`
+    (or let `extract_points.py` append it on the next run) and retrain MOS before expecting
+    station-specific Ridge equations (`rrfs_only` / `rrfs_refs`).
+"""
 
 from __future__ import annotations
 
