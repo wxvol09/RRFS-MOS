@@ -34,6 +34,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import socket
 import sqlite3
 import sys
@@ -405,6 +406,107 @@ def _fetch_iem_obs(
     return obs_map
 
 
+def _parse_awc_vis_and_precip(visib_raw: Any, raw_ob: str | None) -> tuple[float | None, float | None]:
+    """Parse visibility (handling AWC's '10+' string) and 1-hr ASOS precip (`Pxxxx` in RMK).
+
+    ASOS AO2 stations report hourly liquid precip as `P0012` (0.12 in) or `P0000` (trace),
+    and omit the P-group during dry routine hours.
+    """
+    vis_sm = None
+    if isinstance(visib_raw, (int, float)):
+        vis_sm = float(visib_raw)
+    elif isinstance(visib_raw, str):
+        s = visib_raw.strip().replace("+", "")
+        vis_sm = _to_float(s)
+
+    raw = (raw_ob or "").upper()
+    if vis_sm is None and " 10SM " in f" {raw} ":
+        vis_sm = 10.0
+
+    p01i = None
+    m = re.search(r"\bP(\d{4})\b", raw)
+    if m:
+        p01i = int(m.group(1)) / 100.0
+    elif " RMK " in f" {raw} " and "AO2" in raw and not raw.rstrip().endswith("$"):
+        # Routine dry AO2 hour with no P-group and no sensor-maintenance flag.
+        p01i = 0.0
+    return vis_sm, p01i
+
+
+def _fetch_awc_obs(
+    icaos: list[str],
+    start_utc: datetime,
+    end_utc: datetime,
+    include_speci: bool,
+) -> dict[tuple[str, str], dict[str, Any]]:
+    """Fetch recent routine METARs (up to ~15 days) from NOAA Aviation Weather Center API.
+
+    Used with --fetch-awc or automatically as a reliable NOAA HTTPS fallback when IEM is unreachable.
+    """
+    import requests
+
+    now = datetime.now(timezone.utc)
+    hours = int(math.ceil((now - (start_utc - timedelta(hours=7))).total_seconds() / 3600.0))
+    hours = max(6, min(360, hours))
+
+    r = requests.get(
+        "https://aviationweather.gov/api/data/metar",
+        params={"ids": ",".join(icaos), "format": "json", "hours": str(hours)},
+        timeout=(12, 30),
+    )
+    r.raise_for_status()
+    payload = r.json()
+    if not isinstance(payload, list):
+        raise RuntimeError(f"Unexpected AWC response type: {type(payload).__name__}")
+
+    obs_map: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in payload:
+        icao = (row.get("icaoId") or "").strip().upper()
+        rtype = (row.get("metarType") or "METAR").strip().upper()
+        if not include_speci and rtype == "SPECI":
+            continue
+        rt = row.get("reportTime") or ""
+        if not rt or not icao:
+            continue
+        dt = _parse_utc(rt)
+        snapped, delta_min = _floor_to_nearest_hour(dt)
+        if delta_min > 20.0:
+            continue
+        key = (icao, snapped.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        prev = obs_map.get(key)
+        if prev is not None and delta_min >= prev["delta_min"]:
+            continue
+
+        temp_c = _to_float(row.get("temp"))
+        dewp_c = _to_float(row.get("dewp"))
+        vis_sm, p01i = _parse_awc_vis_and_precip(row.get("visib"), row.get("rawOb"))
+
+        ceil_ft = None
+        clouds = row.get("clouds") or []
+        for layer in clouds:
+            cov = (layer.get("cover") or "").strip().upper()
+            base = _to_float(layer.get("base"))
+            if cov in ("BKN", "OVC", "VV") and base is not None:
+                ceil_ft = base
+                break
+
+        obs_map[key] = {
+            "source": "awc_live",
+            "obs_time_utc": dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "delta_min": delta_min,
+            "tmp_f": round(temp_c * 9.0 / 5.0 + 32.0, 1) if temp_c is not None else None,
+            "dpt_f": round(dewp_c * 9.0 / 5.0 + 32.0, 1) if dewp_c is not None else None,
+            "wdir_deg": _to_float(row.get("wdir")),
+            "wsp_kt": _to_float(row.get("wspd")),
+            "vis_sm": vis_sm,
+            "cover": (row.get("cover") or "").strip().upper() or None,
+            "ceiling_ft": ceil_ft,
+            "p01i": p01i,
+            "wx_string": (row.get("wxString") or "").strip().upper(),
+        }
+    return obs_map
+
+
 def _load_observations(
     archive_db: Path,
     training_db: Path,
@@ -412,15 +514,16 @@ def _load_observations(
     start_utc: datetime,
     end_utc: datetime,
     fetch_iem: bool,
+    fetch_awc: bool,
     include_speci: bool,
 ) -> dict[tuple[str, str], dict[str, Any]]:
-    """Build (icao, synoptic_hour_utc) -> observation dict from local DBs and optional IEM fetch."""
+    """Build (icao, synoptic_hour_utc) -> observation dict from local DBs and optional live fetches."""
     obs_map: dict[tuple[str, str], dict[str, Any]] = {}
     allowed = set(icaos)
     buf_start_s = (start_utc - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
     buf_end_s = (end_utc + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Source 1: Archive DB metar_obs (AWC METARs captured every 6 hr; no p01i precip field).
+    # Source 1: Archive DB metar_obs (AWC METARs captured every 6 hr; parse raw_ob for 10SM & Pxxxx precip).
     if archive_db.exists():
         conn = sqlite3.connect(archive_db)
         conn.row_factory = sqlite3.Row
@@ -439,6 +542,7 @@ def _load_observations(
             prev = obs_map.get(key)
             # Keep the observation closest to the top of the synoptic hour.
             if prev is None or delta_min < prev["delta_min"]:
+                vis_parsed, p01i_parsed = _parse_awc_vis_and_precip(r["visib_sm"], r["raw_ob"])
                 obs_map[key] = {
                     "source": "archive_awc",
                     "obs_time_utc": r["obs_time_utc"],
@@ -447,10 +551,10 @@ def _load_observations(
                     "dpt_f": _to_float(r["dewp_f"]),
                     "wdir_deg": _to_float(r["wdir"]),
                     "wsp_kt": _to_float(r["wspd_kt"]),
-                    "vis_sm": _to_float(r["visib_sm"]),
+                    "vis_sm": vis_parsed,
                     "cover": (r["cover"] or "").strip().upper() or None,
                     "ceiling_ft": _to_float(r["ceiling_ft"]),
-                    "p01i": None,
+                    "p01i": p01i_parsed,
                     "wx_string": (r["wx_string"] or "").strip().upper(),
                 }
         conn.close()
@@ -486,16 +590,33 @@ def _load_observations(
                 }
         conn.close()
 
-    # Source 3: Optional live IEM ASOS fetch (most complete hourly :53 series + p01i for P06).
+    # Source 3: Optional live AWC METAR fetch (fast official NOAA HTTPS, up to ~15 days).
+    if fetch_awc:
+        try:
+            obs_map.update(_fetch_awc_obs(icaos, start_utc, end_utc, include_speci))
+        except Exception as exc:
+            print(f"[WARNING] Live AWC fetch failed ({exc}). Continuing with local archive obs.")
+
+    # Source 4: Optional live IEM ASOS fetch (best for multi-week / seasonal look-backs).
     if fetch_iem:
         try:
             live_iem = _fetch_iem_obs(icaos, start_utc, end_utc)
             obs_map.update(live_iem)
         except Exception as exc:
-            print(
-                f"[WARNING] Live IEM fetch failed ({exc}). "
-                "Continuing with local archive obs only (P06 precip & some 10+ SM vis obs may be incomplete)."
-            )
+            window_age_days = (datetime.now(timezone.utc) - start_utc).total_seconds() / 86400.0
+            if not fetch_awc and window_age_days <= 15.0:
+                print(f"[WARNING] Live IEM fetch failed ({exc}). Falling back to NOAA AWC METAR API...")
+                try:
+                    awc_obs = _fetch_awc_obs(icaos, start_utc, end_utc, include_speci)
+                    obs_map.update(awc_obs)
+                    print(f"[INFO] Loaded {len(awc_obs)} routine hourly obs from aviationweather.gov fallback.")
+                except Exception as awc_exc:
+                    print(f"[WARNING] AWC fallback also failed ({awc_exc}). Continuing with local archive obs only.")
+            else:
+                print(
+                    f"[WARNING] Live IEM fetch failed ({exc}). "
+                    "Continuing with local archive obs only (P06 precip & some 10+ SM vis obs may be incomplete)."
+                )
 
     # Compute trailing 6-hr observed precip totals (p6_in) for verifying P06 Brier/BSS/AUC.
     for (icao, valid_s), ob in obs_map.items():
@@ -998,7 +1119,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stations", help="Comma-separated ICAO subset (default: all configured stations).")
     p.add_argument("--archive-db", type=Path, default=DEFAULT_ARCHIVE_DB, help="Live forecast SQLite path.")
     p.add_argument("--training-db", type=Path, default=DEFAULT_TRAINING_DB, help="Training SQLite path (for iem_metar p01i).")
-    p.add_argument("--fetch-iem", action="store_true", help="Pull fresh :53 ASOS obs + p01i precip from IEM.")
+    p.add_argument("--fetch-awc", action="store_true", help="Pull recent :53 METARs + RMK Pxxxx precip from NOAA AWC (up to ~15 days).")
+    p.add_argument("--fetch-iem", action="store_true", help="Pull :53 ASOS obs + p01i precip from IEM (best for seasonal look-backs; falls back to AWC <=15d).")
     p.add_argument("--include-speci", action="store_true", help="Include SPECI obs from archive (default: routine METAR only).")
     p.add_argument("--by-station", action="store_true", help="Print per-station RMSE/MAE/Bias breakdown.")
     p.add_argument("--by-lead", action="store_true", help="Print lead-hour bucket breakdown (f006-24, f027-48, f051-72).")
@@ -1035,6 +1157,7 @@ def main(argv: list[str] | None = None) -> int:
         start_utc=start_utc,
         end_utc=end_utc,
         fetch_iem=args.fetch_iem,
+        fetch_awc=args.fetch_awc,
         include_speci=args.include_speci,
     )
     obs_source_counts: dict[str, int] = {}
