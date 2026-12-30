@@ -79,5 +79,19 @@ jobs:
         with:
           path: _site
 
+      # Brief wait + single retry guards against GitHub's artifact-metadata propagation race ("Found 0 artifact(s)").
+      - name: Wait for Pages artifact metadata
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
+        id: deploy_pages
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Retry Deploy to GitHub Pages
+        if: steps.deploy_pages.outcome == 'failure'
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deploy_pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
