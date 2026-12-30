@@ -103,14 +103,28 @@ def _choose_cig_from_probs(p1000: float | None, p3000: float | None, p6500: floa
     return 8
 
 
-def _choose_vis_from_probs(p3: float | None, p5: float | None, p6: float | None, fallback_vis: int) -> int:
+def _choose_vis_from_probs(
+    p3: float | None,
+    p5: float | None,
+    p6: float | None,
+    fallback_vis: int,
+    thr_vis5: float = 0.50,
+) -> int:
+    """Map calibrated cumulative visibility probabilities to MAV category 1..7.
+
+    Uses the out-of-fold tuned cutoff `thr_vis5` (typically ~0.20–0.28 for imbalanced MVFR
+    visibility) so `VIS <= 5 SM` achieves balanced CSI and frequency bias near 1.0 instead
+    of collapsing under a naive 0.50 cutoff. Preserves ordering against `p3` (IFR).
+    """
     if p5 is None:
         return fallback_vis
-    if p3 is not None and p3 >= 0.5:
+    # Keep IFR (<=3 SM) cutoff stricter than MVFR (<=5 SM) cutoff to maintain physical ordering.
+    thr_vis3 = min(0.50, max(thr_vis5 + 0.08, 0.30))
+    if p3 is not None and p3 >= thr_vis3:
         return fallback_vis if fallback_vis <= 4 else 4
-    if p5 >= 0.5:
+    if p5 >= thr_vis5:
         return 5
-    if p6 is not None and p6 >= 0.5:
+    if p6 is not None and p6 >= max(thr_vis5, 0.50):
         return 6
     return 7
 
@@ -129,6 +143,10 @@ def apply_mos_equations(
 
     tiers = bundle.get("tiers", {})
     best_map = bundle.get("best_source_map", {})
+    # Out-of-fold tuned categorical cutoffs for imbalanced events (default 0.50 for legacy models).
+    cat_thresholds = bundle.get("cat_thresholds", {})
+    thr_vis5 = float(cat_thresholds.get("vis_le_5", 0.50))
+    thr_obv = float(cat_thresholds.get("obv_any", 0.50))
     used_refs_count = 0
     used_rrfs_only_count = 0
 
@@ -204,11 +222,17 @@ def apply_mos_equations(
             prev_tmp_f_adj=adj_tmp_by_lead.get(fxx - 6),
         )
 
-        # Save raw DMO predictions in ext for transparent comparison in UI tooltips!
+        # Save full raw DMO baseline in ext so UI tooltips AND verify_forecasts.py can score
+        # Raw RRFS DMO head-to-head across continuous, wind-direction, and aviation categories.
         ext["dmo_tmp_f"] = col.get("tmp_f")
         ext["dmo_dpt_f"] = col.get("dpt_f")
         ext["dmo_wsp_kt"] = col.get("wsp_kt")
+        ext["dmo_wdr"] = col.get("wdr")
         ext["dmo_p06"] = col.get("p06")
+        ext["dmo_cld"] = col.get("cld")
+        ext["dmo_cig"] = col.get("cig")
+        ext["dmo_vis"] = col.get("vis")
+        ext["dmo_obv"] = col.get("obv")
         ext["mos_tier"] = "best_blend" if best_map and use_refs else ("rrfs_refs" if use_refs else "rrfs_only")
         ext["mos_sources"] = {
             "tmp_f": _tier_label("tmp_f", use_refs),
@@ -285,9 +309,24 @@ def apply_mos_equations(
         pv3 = _eval_prob_blended("vis_le_5", "vis_lt_3", feats, use_refs)
         pv5 = _eval_prob_blended("vis_le_5", "vis_le_5", feats, use_refs)
         pv6 = _eval_prob_blended("vis_le_5", "vis_le_6", feats, use_refs)
-        col["vis"] = _choose_vis_from_probs(pv3, pv5, pv6, col.get("vis") or 7)
+        col["vis"] = _choose_vis_from_probs(pv3, pv5, pv6, col.get("vis") or 7, thr_vis5=thr_vis5)
         if pv5 is not None:
             ext["mos_p_mvfr_vis"] = round(pv5 * 100.0, 1)
+
+        # Apply calibrated OBV (BR/FG/HZ) probability equation with out-of-fold tuned cutoff.
+        p_obv = _eval_prob_blended("obv_any", "obv_any", feats, use_refs)
+        if p_obv is not None:
+            ext["mos_p_obv"] = round(p_obv * 100.0, 1)
+            if p_obv >= thr_obv:
+                # Choose specific obscuration type from visibility & moisture when MOS triggers OBV.
+                if (col.get("vis") or 7) <= 2:
+                    col["obv"] = "FG"
+                elif feats.get("rh_pct", 0.0) >= 75.0 or feats.get("dewpt_dep_f", 99.0) <= 6.0:
+                    col["obv"] = "BR"
+                else:
+                    col["obv"] = "HZ"
+            else:
+                col["obv"] = "N"
 
         if col.get("p06") is not None:
             ext["refs_eas_pop6_01"] = round(feats.get("refs_eas_pop6_01", 0.0) * 100.0, 1) if use_refs else None

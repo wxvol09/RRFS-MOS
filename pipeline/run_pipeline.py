@@ -29,7 +29,7 @@ from typing import Any
 from .archive import archive_metars, archive_station_forecast, get_archive_stats
 from .config import load_settings, load_stations
 from .extract_points import extract_cycle_points
-from .fetch_obs_and_gfs import fetch_gfs_mav, fetch_latest_metars
+from .fetch_obs_and_gfs import fetch_gfs_mav, fetch_latest_metars, fetch_nbm_nbs
 from .fetch_refs import fetch_refs_cycle_points
 from .fetch_rrfs import MAV_LEAD_HOURS, discover_latest_cycle, fetch_cycle_messages
 from .format_mav import format_mav_text
@@ -129,6 +129,14 @@ def run(args: argparse.Namespace) -> int:
         except Exception as exc:
             logger.warning("GFS MAV fetch failed (continuing): %s", exc)
 
+    # Fetch NBM NBS short-range text bulletins strictly as a verification benchmark (never as a predictor).
+    nbm_nbs: dict[str, dict[str, Any]] = {}
+    if not args.skip_nbm:
+        try:
+            nbm_nbs = fetch_nbm_nbs(stations, settings, preferred_cycle=cycle_dt, keep_leads=set(MAV_LEAD_HOURS))
+        except Exception as exc:
+            logger.warning("NBM NBS fetch failed (continuing): %s", exc)
+
     # Step 4: Derive MAV elements, write text + JSON, and archive for Phase 2 MOS training.
     combined_bulletins: list[str] = []
     manifest_stations: list[dict[str, Any]] = []
@@ -175,6 +183,8 @@ def run(args: argparse.Namespace) -> int:
             archive_station_forecast(archive_dir, st_fc)
             if st_fc.get("gfs_mav") and st_fc["gfs_mav"].get("columns"):
                 archive_station_forecast(archive_dir, st_fc["gfs_mav"], source_mode_override="gfs_mav")
+            if nbm_nbs.get(st.icao) and nbm_nbs[st.icao].get("columns"):
+                archive_station_forecast(archive_dir, nbm_nbs[st.icao], source_mode_override="nbm_nbs")
 
         latest_obs = st_fc["metar_latest"]
         manifest_stations.append(
@@ -232,6 +242,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--source", choices=["s3", "nomads"], help="Force RRFS source (default: auto/s3).")
     p.add_argument("--stations", help="Comma-separated ICAO subset, e.g. KOQT,KTYS.")
     p.add_argument("--skip-gfs", action="store_true", help="Skip fetching official GFS MOS (MAV) comparison.")
+    p.add_argument("--skip-nbm", action="store_true", help="Skip fetching NBM (NBS) verification benchmark.")
     p.add_argument("--skip-metar", action="store_true", help="Skip fetching live METAR observations.")
     p.add_argument("--skip-refs", action="store_true", help="Skip fetching REFS ensemble predictors.")
     p.add_argument("--raw-dmo-only", action="store_true", help="Disable trained MOS equations and output raw DMO.")

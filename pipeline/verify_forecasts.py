@@ -686,6 +686,8 @@ def _load_paired_records(
             model = "RRFS/REFS MOS"
         elif src_mode == "gfs_mav":
             model = "GFS MOS (MAV)"
+        elif src_mode == "nbm_nbs":
+            model = "NBM (NBS)"
         elif src_mode == "rrfs_dmo":
             model = "Raw RRFS DMO"
         else:
@@ -729,7 +731,10 @@ def _load_paired_records(
         )
 
         # Also emit the embedded raw RRFS DMO baseline saved before MOS calibration.
+        # Newer archive rows also include dmo_wdr, dmo_cld, dmo_cig, dmo_vis, and dmo_obv.
         if src_mode in ("rrfs_refs_mos", "rrfs_mos") and ext.get("dmo_tmp_f") is not None:
+            dmo_wdr = ext.get("dmo_wdr")
+            dmo_wdir_deg = float(dmo_wdr) * 10.0 if (dmo_wdr is not None and dmo_wdr > 0) else None
             paired.append(
                 {
                     "model": "Raw RRFS DMO",
@@ -742,12 +747,12 @@ def _load_paired_records(
                     "fcst_tmp_f": _to_float(ext.get("dmo_tmp_f")),
                     "fcst_dpt_f": _to_float(ext.get("dmo_dpt_f")),
                     "fcst_wsp_kt": _to_float(ext.get("dmo_wsp_kt")),
-                    "fcst_wdir_deg": None,
+                    "fcst_wdir_deg": dmo_wdir_deg,
                     "fcst_p06": (_to_float(ext.get("dmo_p06")) / 100.0) if ext.get("dmo_p06") is not None else None,
-                    "fcst_cld": None,
-                    "fcst_cig": None,
-                    "fcst_vis": None,
-                    "fcst_obv": None,
+                    "fcst_cld": (str(ext["dmo_cld"]).strip().upper() if ext.get("dmo_cld") else None),
+                    "fcst_cig": int(ext["dmo_cig"]) if ext.get("dmo_cig") is not None else None,
+                    "fcst_vis": int(ext["dmo_vis"]) if ext.get("dmo_vis") is not None else None,
+                    "fcst_obv": (str(ext["dmo_obv"]).strip().upper() if ext.get("dmo_obv") else None),
                     "fcst_p_bkn": None,
                     "fcst_p_cig3000": None,
                     "fcst_p_vis5": None,
@@ -766,17 +771,30 @@ def _load_paired_records(
     return paired
 
 
-def _filter_three_way_matched(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Restrict records to exact (cycle_utc, icao, valid_utc) keys present in all 3 models.
+def _filter_n_way_matched(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, list[str]]:
+    """Restrict records to exact (cycle_utc, icao, valid_utc) keys shared by all active models.
 
-    Ensures a 100% apples-to-apples comparison between Raw RRFS DMO, RRFS/REFS MOS, and GFS MAV.
+    Automatically upgrades to 4-way matched (`Raw RRFS DMO`, `RRFS/REFS MOS`, `GFS MOS (MAV)`,
+    `NBM (NBS)`) whenever NBM rows overlap in the window; otherwise falls back cleanly to 3-way.
     """
-    required = {"Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)"}
-    seen: dict[tuple[str, str, str], set[str]] = {}
-    for rec in records:
-        if rec["model"] in required:
-            seen.setdefault((rec["cycle_utc"], rec["icao"], rec["valid_utc"]), set()).add(rec["model"])
-    common_keys = {k for k, models in seen.items() if models == required}
+    base_req = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)"]
+    with_nbm = base_req + ["NBM (NBS)"]
+
+    def _common(req_list: list[str]) -> set[tuple[str, str, str]]:
+        req_set = set(req_list)
+        seen: dict[tuple[str, str, str], set[str]] = {}
+        for rec in records:
+            if rec["model"] in req_set:
+                seen.setdefault((rec["cycle_utc"], rec["icao"], rec["valid_utc"]), set()).add(rec["model"])
+        return {k for k, models in seen.items() if models == req_set}
+
+    common_4 = _common(with_nbm)
+    if common_4:
+        required_list, common_keys = with_nbm, common_4
+    else:
+        required_list, common_keys = base_req, _common(base_req)
+
+    required = set(required_list)
     # Keep at most one row per (model, cycle_utc, icao, valid_utc), preferring embedded DMO
     # from the matched MOS row if a standalone legacy `rrfs_dmo` row also exists for that cycle.
     deduped: dict[tuple[str, str, str, str], dict[str, Any]] = {}
@@ -789,7 +807,7 @@ def _filter_three_way_matched(records: list[dict[str, Any]]) -> list[dict[str, A
         dk = (r["model"],) + ck
         if dk not in deduped or r["source_mode"] == "rrfs_dmo_embedded":
             deduped[dk] = r
-    return list(deduped.values())
+    return list(deduped.values()), len(required_list), required_list
 
 
 # ---------------------------------------------------------------------------
@@ -890,12 +908,13 @@ def _fmt_cont(m: dict[str, Any]) -> str:
 def _print_report(
     window_label: str,
     obs_source_counts: dict[str, int],
+    n_way: int,
     summary_all: dict[str, dict[str, Any]],
     summary_matched: dict[str, dict[str, Any]],
     by_station: dict[str, dict[str, dict[str, Any]]] | None,
     by_lead: dict[str, dict[str, dict[str, Any]]] | None,
 ) -> None:
-    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)"]
+    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)", "NBM (NBS)"]
 
     print(f"\n=== OPERATIONAL VERIFICATION: {window_label} ===")
     print(f"Obs sources used (hourly slots): {obs_source_counts}")
@@ -973,14 +992,14 @@ def _print_report(
     if summary_matched:
         n_c = next(iter(summary_matched.values()))["n_cycles"]
         n_v = next(iter(summary_matched.values()))["n_valid_hours"]
-        _show_block(f"3-Way Matched Apples-to-Apples (same cycle, station & valid hr | {n_c} cycles, {n_v} valid slots)", summary_matched)
+        _show_block(f"{n_way}-Way Matched Apples-to-Apples (same cycle, station & valid hr | {n_c} cycles, {n_v} valid slots)", summary_matched)
     else:
-        print("\n(No overlapping 3-way matched cycle/station/valid slots found in this window.)")
+        print("\n(No overlapping matched cycle/station/valid slots found in this window.)")
 
     _show_block("All Available Paired Rows per Model", summary_all)
 
     if by_station:
-        print("\n--- By Station (3-Way Matched Continuous RMSE / Bias) ---")
+        print(f"\n--- By Station ({n_way}-Way Matched Continuous RMSE / Bias) ---")
         for icao, mdict in sorted(by_station.items()):
             print(f"  {icao}:")
             for var_key, var_lbl in (("tmp_f", "TMP"), ("dpt_f", "DPT"), ("wsp_kt", "WSP")):
@@ -993,7 +1012,7 @@ def _print_report(
                     print(f"    {var_lbl:3s} | " + "  |  ".join(parts))
 
     if by_lead:
-        print("\n--- By Lead-Hour Bin (3-Way Matched Continuous RMSE / Bias) ---")
+        print(f"\n--- By Lead-Hour Bin ({n_way}-Way Matched Continuous RMSE / Bias) ---")
         for blbl, mdict in by_lead.items():
             print(f"  {blbl}:")
             for var_key, var_lbl in (("tmp_f", "TMP"), ("dpt_f", "DPT"), ("wsp_kt", "WSP")):
@@ -1015,7 +1034,7 @@ def _flatten_summary_rows(
     by_lead: dict[str, dict[str, dict[str, Any]]] | None,
 ) -> list[dict[str, Any]]:
     """Flatten all printed summary error metrics into Excel/Sheets-friendly CSV rows."""
-    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)"]
+    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)", "NBM (NBS)"]
     rows: list[dict[str, Any]] = []
 
     def _add_block(scope: str, group: str, block: dict[str, dict[str, Any]]) -> None:
@@ -1085,7 +1104,7 @@ def _flatten_summary_rows(
                         "prob_bias": pm["prob_bias"],
                     })
 
-    _add_block("three_way_matched", "ALL", summary_matched)
+    _add_block("matched_apples_to_apples", "ALL", summary_matched)
     _add_block("all_available", "ALL", summary_all)
     if by_station:
         for icao, mdict in sorted(by_station.items()):
@@ -1094,6 +1113,78 @@ def _flatten_summary_rows(
         for blbl, mdict in by_lead.items():
             _add_block("by_lead", blbl, mdict)
     return rows
+
+
+def _append_history_csv(
+    path: Path,
+    window_label: str,
+    start_utc: datetime,
+    end_utc: datetime,
+    n_way: int,
+    summary_matched: dict[str, dict[str, Any]],
+) -> int:
+    """Append one compact dated row per model to a rolling verification-history CSV.
+
+    Built for presentation trend charts (e.g., plotting weekly RRFS/REFS MOS vs. GFS MAV
+    vs. NBM skill progression from late December 2026 through April 2027).
+    """
+    if not summary_matched:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    run_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    model_order = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)", "NBM (NBS)"]
+    models = [m for m in model_order if m in summary_matched]
+    fields = [
+        "run_utc", "window", "start_utc", "end_utc", "n_way", "n_cycles", "n_rows", "model",
+        "tmp_mae", "tmp_rmse", "tmp_bias", "dpt_mae", "dpt_rmse", "dpt_bias",
+        "wsp_mae", "wsp_rmse", "wsp_bias", "wdir_mae_deg",
+        "p06_n", "p06_brier", "p06_bss", "p06_auc",
+        "cld_csi", "cld_fbias", "cig_csi", "cig_fbias", "vis_csi", "vis_fbias", "obv_csi", "obv_fbias",
+        "cld_brier", "cig_brier", "vis_brier",
+    ]
+    write_hdr = not path.exists() or path.stat().st_size == 0
+    with path.open("a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        if write_hdr:
+            w.writeheader()
+        for mname in models:
+            d = summary_matched[mname]
+            w.writerow({
+                "run_utc": run_ts,
+                "window": window_label,
+                "start_utc": start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "end_utc": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "n_way": n_way,
+                "n_cycles": d.get("n_cycles", 0),
+                "n_rows": d.get("n_rows", 0),
+                "model": mname,
+                "tmp_mae": d["tmp_f"].get("mae", ""),
+                "tmp_rmse": d["tmp_f"].get("rmse", ""),
+                "tmp_bias": d["tmp_f"].get("bias", ""),
+                "dpt_mae": d["dpt_f"].get("mae", ""),
+                "dpt_rmse": d["dpt_f"].get("rmse", ""),
+                "dpt_bias": d["dpt_f"].get("bias", ""),
+                "wsp_mae": d["wsp_kt"].get("mae", ""),
+                "wsp_rmse": d["wsp_kt"].get("rmse", ""),
+                "wsp_bias": d["wsp_kt"].get("bias", ""),
+                "wdir_mae_deg": d["wdir"].get("mae_deg", ""),
+                "p06_n": d["p06_prob"].get("n", ""),
+                "p06_brier": d["p06_prob"].get("brier", ""),
+                "p06_bss": d["p06_prob"].get("bss", ""),
+                "p06_auc": d["p06_prob"].get("auc", ""),
+                "cld_csi": d["cld_bkn_cat"].get("csi", ""),
+                "cld_fbias": d["cld_bkn_cat"].get("freq_bias", ""),
+                "cig_csi": d["cig_mvfr_cat"].get("csi", ""),
+                "cig_fbias": d["cig_mvfr_cat"].get("freq_bias", ""),
+                "vis_csi": d["vis_mvfr_cat"].get("csi", ""),
+                "vis_fbias": d["vis_mvfr_cat"].get("freq_bias", ""),
+                "obv_csi": d["obv_cat"].get("csi", ""),
+                "obv_fbias": d["obv_cat"].get("freq_bias", ""),
+                "cld_brier": d["cld_bkn_prob"].get("brier", ""),
+                "cig_brier": d["cig_mvfr_prob"].get("brier", ""),
+                "vis_brier": d["vis_mvfr_prob"].get("brier", ""),
+            })
+    return len(models)
 
 
 def _write_csv(path: Path, records: list[dict[str, Any]]) -> None:
@@ -1126,6 +1217,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--by-lead", action="store_true", help="Print lead-hour bucket breakdown (f006-24, f027-48, f051-72).")
     p.add_argument("--json-out", type=Path, help="Optional path to save structured JSON summary.")
     p.add_argument("--summary-csv-out", type=Path, help="Optional path to save the printed summary error metrics as a flat CSV.")
+    p.add_argument("--history-csv", type=Path, help="Optional CSV file to APPEND one dated snapshot row per model (for weekly trend tracking).")
     p.add_argument("--csv-out", type=Path, help="Optional path to export raw matched forecast-obs rows as CSV.")
     return p
 
@@ -1172,7 +1264,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Obs slots in window: {sum(obs_source_counts.values())} {obs_source_counts}")
         return 0
 
-    matched = _filter_three_way_matched(records)
+    matched, n_way, matched_models = _filter_n_way_matched(records)
 
     def _group_by_model(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         models = sorted({r["model"] for r in rows})
@@ -1197,16 +1289,21 @@ def main(argv: list[str] | None = None) -> int:
             if sub:
                 by_lead[blbl] = _group_by_model(sub)
 
-    _print_report(window_label, obs_source_counts, summary_all, summary_matched, by_station, by_lead)
+    _print_report(window_label, obs_source_counts, n_way, summary_all, summary_matched, by_station, by_lead)
 
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
+            "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "window": window_label,
             "start_utc": start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "end_utc": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "stations": icaos,
             "obs_source_counts": obs_source_counts,
+            "n_way": n_way,
+            "matched_models": matched_models,
+            "matched_apples_to_apples": summary_matched,
+            # Keep legacy alias key so older readers keep working seamlessly.
             "three_way_matched": summary_matched,
             "all_available": summary_all,
             "by_station": by_station,
@@ -1214,6 +1311,10 @@ def main(argv: list[str] | None = None) -> int:
         }
         args.json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         print(f"Saved JSON report -> {args.json_out}")
+
+    if args.history_csv:
+        n_app = _append_history_csv(args.history_csv, window_label, start_utc, end_utc, n_way, summary_matched)
+        print(f"Appended {n_app} row(s) -> {args.history_csv}")
 
     if args.summary_csv_out:
         summary_rows = _flatten_summary_rows(window_label, summary_matched, summary_all, by_station, by_lead)

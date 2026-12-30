@@ -20,6 +20,11 @@
     "nomads_base_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs_mos/prod",
     "request_timeout_s": 25
   },
+  "nbm_nbs": {
+    "enabled": true,
+    "s3_base_url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com",
+    "request_timeout_s": 35
+  },
   "metar": {
     "enabled": true,
     "awc_api_url": "https://aviationweather.gov/api/data/metar",

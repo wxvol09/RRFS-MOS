@@ -1129,6 +1129,47 @@
     }
   }
 
+  async function loadAndRenderLiveVerification() {
+    const sec = el("liveVerifSection");
+    if (!sec) return;
+    try {
+      const resp = await fetch(`${DATA_BASE}/live_verif_cumulative.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) {
+        sec.classList.add("hidden");
+        return;
+      }
+      const v = await resp.json();
+      const matched = v.matched_apples_to_apples || v.three_way_matched;
+      if (!matched || !Object.keys(matched).length) {
+        sec.classList.add("hidden");
+        return;
+      }
+      sec.classList.remove("hidden");
+      const nWay = v.n_way || Object.keys(matched).length;
+      const sample = Object.values(matched)[0];
+      el("liveVerifSub").textContent = `· ${nWay}-Way Matched Apples-to-Apples (${v.window})`;
+      el("liveVerifMeta").textContent = `${sample.n_cycles} cycles · ${sample.n_rows} matched station-hours per model · Obs: ${Object.entries(v.obs_source_counts || {}).map(([k, n]) => `${k}:${n}`).join(", ")}`;
+      el("liveVerifBadge").textContent = `Updated ${fmtTime(v.generated_utc || v.end_utc, null, false)}`;
+
+      const modelOrder = ["Raw RRFS DMO", "RRFS/REFS MOS", "GFS MOS (MAV)", "NBM (NBS)"].filter((m) => matched[m]);
+      let html = `<div class="verif-scroll"><table class="verif-table">
+        <thead><tr><th>Model</th><th>TMP RMSE / Bias</th><th>DPT RMSE / Bias</th><th>WSP RMSE / Bias</th><th>WDIR MAE</th><th>P06 Brier / AUC</th><th>CLD CSI / FB</th><th>CIG CSI / FB</th><th>VIS CSI / FB</th></tr></thead><tbody>`;
+      for (const mname of modelOrder) {
+        const d = matched[mname];
+        const cls = mname === "RRFS/REFS MOS" ? " class=\"verif-improve\"" : "";
+        const fmtR = (o) => o?.n > 0 ? `${o.rmse.toFixed(2)} (${o.bias >= 0 ? "+" : ""}${o.bias.toFixed(2)})` : "—";
+        const fmtC = (o) => o?.n > 0 && o.csi !== null ? `${o.csi.toFixed(2)} / ${o.freq_bias.toFixed(2)}` : "—";
+        const p06 = d.p06_prob?.n > 0 ? `${d.p06_prob.brier.toFixed(4)} / ${d.p06_prob.auc !== null ? d.p06_prob.auc.toFixed(3) : "—"}` : "—";
+        const wd = d.wdir?.n > 0 ? `${d.wdir.mae_deg.toFixed(1)}°` : "—";
+        html += `<tr><td${cls}>${mname}</td><td>${fmtR(d.tmp_f)}</td><td>${fmtR(d.dpt_f)}</td><td>${fmtR(d.wsp_kt)}</td><td>${wd}</td><td>${p06}</td><td>${fmtC(d.cld_bkn_cat)}</td><td>${fmtC(d.cig_mvfr_cat)}</td><td>${fmtC(d.vis_mvfr_cat)}</td></tr>`;
+      }
+      html += `</tbody></table></div>`;
+      el("liveVerifContent").innerHTML = html;
+    } catch (err) {
+      sec.classList.add("hidden");
+    }
+  }
+
   async function init() {
     bindControls();
     try {
@@ -1153,6 +1194,7 @@
       if (!manifest.stations.length) throw new Error("No stations found in manifest.");
       await selectStation(manifest.stations[0].icao);
       await loadAndRenderVerification(manifest);
+      await loadAndRenderLiveVerification();
       refreshAllLiveMetars(false);
       scheduleHourlyMetarUpdates();
     } catch (err) {

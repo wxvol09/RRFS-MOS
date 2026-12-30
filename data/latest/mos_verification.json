@@ -1,5 +1,5 @@
 {
-  "trained_utc": "2026-12-25T16:59:19Z",
+  "trained_utc": "2026-12-30T13:24:55Z",
   "method": "Classic NWS-style Ridge linear + pooled L2 logistic regression (chronological block CV)",
   "split": "Chronological hold-out: final 25% of cycles inside each dataset (no temporal leakage)",
   "tiers": {
@@ -560,6 +560,22 @@
             "bss": 0.2034,
             "logloss": 0.2762,
             "auc": 0.843
+          },
+          "threshold_eval": {
+            "at_050": {
+              "threshold": 0.5,
+              "pod": 0.159,
+              "far": 0.376,
+              "csi": 0.145,
+              "freq_bias": 0.254
+            },
+            "at_tuned": {
+              "threshold": 0.18,
+              "pod": 0.559,
+              "far": 0.568,
+              "csi": 0.322,
+              "freq_bias": 1.295
+            }
           }
         },
         "vis_le_6": {
@@ -590,6 +606,22 @@
             "bss": 0.198,
             "logloss": 0.2922,
             "auc": 0.8447
+          },
+          "threshold_eval": {
+            "at_050": {
+              "threshold": 0.5,
+              "pod": 0.177,
+              "far": 0.458,
+              "csi": 0.154,
+              "freq_bias": 0.326
+            },
+            "at_tuned": {
+              "threshold": 0.19,
+              "pod": 0.607,
+              "far": 0.573,
+              "csi": 0.334,
+              "freq_bias": 1.421
+            }
           }
         },
         "pos_cond": {
@@ -600,11 +632,11 @@
             "n": 1413,
             "n_pos": 99,
             "base_rate": 0.0701,
-            "brier": 0.0558,
+            "brier": 0.0543,
             "brier_climo": 0.0652,
-            "bss": 0.143,
-            "logloss": 0.1886,
-            "auc": 0.9046
+            "bss": 0.1659,
+            "logloss": 0.1894,
+            "auc": 0.9178
           }
         },
         "poz_cond": {
@@ -1178,6 +1210,22 @@
             "bss": 0.1656,
             "logloss": 0.3226,
             "auc": 0.8218
+          },
+          "threshold_eval": {
+            "at_050": {
+              "threshold": 0.5,
+              "pod": 0.284,
+              "far": 0.463,
+              "csi": 0.228,
+              "freq_bias": 0.529
+            },
+            "at_tuned": {
+              "threshold": 0.2,
+              "pod": 0.556,
+              "far": 0.556,
+              "csi": 0.328,
+              "freq_bias": 1.251
+            }
           }
         },
         "vis_le_6": {
@@ -1208,6 +1256,22 @@
             "bss": 0.1473,
             "logloss": 0.3454,
             "auc": 0.8186
+          },
+          "threshold_eval": {
+            "at_050": {
+              "threshold": 0.5,
+              "pod": 0.284,
+              "far": 0.49,
+              "csi": 0.223,
+              "freq_bias": 0.556
+            },
+            "at_tuned": {
+              "threshold": 0.22,
+              "pod": 0.535,
+              "far": 0.548,
+              "csi": 0.325,
+              "freq_bias": 1.185
+            }
           }
         },
         "pos_cond": {
@@ -1222,6 +1286,10 @@
         }
       }
     }
+  },
+  "cat_thresholds": {
+    "vis_le_5": 0.186,
+    "obv_any": 0.19
   },
   "apples_to_apples": {
     "n_test": 5068,

@@ -1,0 +1,83 @@
+name: Weekly Operational Verification
+
+on:
+  schedule:
+    # Sundays at 13:00 UTC (08:00 EST / 09:00 EDT) — builds trend data for April 2027 presentation.
+    - cron: "0 13 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "rrfs-mos-pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libeccodes0 libeccodes-tools
+          pip install -r requirements.txt
+
+      - name: Backfill any missing NBM NBS benchmark cycles
+        run: python -m pipeline.backfill_nbm
+
+      - name: Run rolling 30-day & cumulative operational verification
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m pipeline.verify_forecasts \
+            --days 30 --fetch-iem --by-station --by-lead \
+            --json-out data/latest/live_verif_30d.json \
+            --summary-csv-out data/latest/live_verif_30d_summary.csv
+
+          python -m pipeline.verify_forecasts \
+            --start 2026-12-23 --fetch-iem --by-station --by-lead \
+            --json-out data/latest/live_verif_cumulative.json \
+            --summary-csv-out data/latest/live_verif_cumulative_summary.csv \
+            --history-csv data/archive/verification_history.csv
+
+      - name: Commit verification outputs and history CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest/live_verif_30d.json data/latest/live_verif_30d_summary.csv data/latest/live_verif_cumulative.json data/latest/live_verif_cumulative_summary.csv data/archive/verification_history.csv data/archive/mos_archive.sqlite || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update weekly live verification (4-way vs GFS MAV & NBM) $(date -u +'%Y-%m-%d')"
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "No verification updates to commit."
+          fi
+
+      - name: Stage static GitHub Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r web/* _site/
+          cp -r data/latest/* _site/data/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5

@@ -264,3 +264,250 @@ def fetch_gfs_mav(
         results[st.icao] = parse_gfs_mav_block(raw_block)
 
     return results
+
+
+# ---------------------------------------------------------------------------
+# National Blend of Models (NBM NBS) text bulletin fetcher & parser
+# ---------------------------------------------------------------------------
+
+def _sky_pct_to_cld(sky_pct: int | None) -> str | None:
+    """Convert NBM SKY percentage (0-100) into MAV sky-cover code."""
+    if sky_pct is None:
+        return None
+    if sky_pct < 10:
+        return "CL"
+    if sky_pct < 30:
+        return "FW"
+    if sky_pct < 60:
+        return "SC"
+    if sky_pct < 90:
+        return "BK"
+    return "OV"
+
+
+def _nbm_cig_to_mav(cig_hm: int | None) -> tuple[int | None, int | None]:
+    """Convert NBM NBS ceiling (hundreds of ft AGL; -88 = unlimited) into MAV CIG 1..8 and ft."""
+    if cig_hm is None:
+        return None, None
+    if cig_hm < 0 or cig_hm > 120:
+        return 8, None
+    ft = cig_hm * 100
+    if ft < 200:
+        cat = 1
+    elif ft < 500:
+        cat = 2
+    elif ft < 1000:
+        cat = 3
+    elif ft < 2000:
+        cat = 4
+    elif ft < 3100:
+        cat = 5
+    elif ft < 6600:
+        cat = 6
+    elif ft <= 12000:
+        cat = 7
+    else:
+        cat = 8
+    return cat, ft
+
+
+def _nbm_vis_to_mav(vis_tenths: int | None) -> tuple[int | None, float | None]:
+    """Convert NBM NBS visibility (tenths of SM; e.g., 100 = 10.0 SM) into MAV VIS 1..7 and SM."""
+    if vis_tenths is None:
+        return None, None
+    sm = round(vis_tenths / 10.0, 1)
+    if sm < 0.5:
+        cat = 1
+    elif sm < 1.0:
+        cat = 2
+    elif sm < 2.0:
+        cat = 3
+    elif sm < 3.0:
+        cat = 4
+    elif sm <= 5.0:
+        cat = 5
+    elif sm <= 6.0:
+        cat = 6
+    else:
+        cat = 7
+    return cat, sm
+
+
+def _nbm_qpf_to_mav_cat(qpf_in: float | None) -> int | None:
+    """Map liquid QPF (inches) to standard MAV Q06/Q12 category (0..6)."""
+    if qpf_in is None:
+        return None
+    if qpf_in < 0.01:
+        return 0
+    if qpf_in < 0.10:
+        return 1
+    if qpf_in < 0.25:
+        return 2
+    if qpf_in < 0.50:
+        return 3
+    if qpf_in < 1.00:
+        return 4
+    if qpf_in < 2.00:
+        return 5
+    return 6
+
+
+def parse_nbm_nbs_block(raw_text: str, keep_leads: set[int] | None = None) -> dict[str, Any]:
+    """Parse one station's NBM NBS short-range text block into MAV-compatible columns.
+
+    Column geometry matches GFS MAV (`line[5 + i*3 : 5 + i*3 + 3]`, 23 cols f06..f72 3-hourly).
+    Unit conversions applied here:
+      - `SKY`: percent (0-100) -> MAV `CLD` code + `ext.tcdc_pct`
+      - `CIG`: hundreds of ft AGL (`-88` = unlimited) -> MAV `CIG` 1..8 + `ext.ceil_ft`
+      - `VIS`: tenths of SM (`100` = 10.0 SM) -> MAV `VIS` 1..7 + `ext.vis_sm`
+      - `Q06`/`Q12`: hundredths of an inch -> `ext.qpf06_in`/`qpf12_in` + MAV cat 0..6
+      - `GST`: knots -> `ext.gust_kt`
+    """
+    lines = [ln.rstrip("\r\n") for ln in raw_text.splitlines() if ln.strip()]
+    if not lines:
+        return {}
+
+    m = re.search(r"([A-Z0-9]{4})\s+NBM\s+NBS\s+GUIDANCE\s+(\d{2}/\d{2}/\d{4})\s+(\d{4})\s+UTC", lines[0])
+    if not m:
+        return {"raw_text": raw_text}
+
+    icao = m.group(1)
+    cycle_dt = datetime.strptime(f"{m.group(2)} {m.group(3)}", "%m/%d/%Y %H%M").replace(tzinfo=timezone.utc)
+
+    rows_by_label: dict[str, str] = {}
+    for ln in lines[1:]:
+        label = ln[1:4].strip() if len(ln) >= 4 else ""
+        if label:
+            rows_by_label[label] = ln
+
+    fhr_line = rows_by_label.get("FHR", "")
+    columns: list[dict[str, Any]] = []
+    # NBS has 23 forecast columns (f06..f72 every 3 hr). Optionally filter to MAV's 21 leads.
+    for i in range(23):
+        fxx = _parse_int_or_none(_parse_mav_slice(fhr_line, i))
+        if fxx is None:
+            continue
+        if keep_leads is not None and fxx not in keep_leads:
+            continue
+        vdt = cycle_dt + timedelta(hours=fxx)
+        sky_pct = _parse_int_or_none(_parse_mav_slice(rows_by_label.get("SKY", ""), i))
+        cig_cat, ceil_ft = _nbm_cig_to_mav(_parse_int_or_none(_parse_mav_slice(rows_by_label.get("CIG", ""), i)))
+        vis_cat, vis_sm = _nbm_vis_to_mav(_parse_int_or_none(_parse_mav_slice(rows_by_label.get("VIS", ""), i)))
+        q06_raw = _parse_int_or_none(_parse_mav_slice(rows_by_label.get("Q06", ""), i))
+        q12_raw = _parse_int_or_none(_parse_mav_slice(rows_by_label.get("Q12", ""), i))
+        qpf06_in = round(q06_raw / 100.0, 2) if q06_raw is not None else None
+        qpf12_in = round(q12_raw / 100.0, 2) if q12_raw is not None else None
+        gst_kt = _parse_int_or_none(_parse_mav_slice(rows_by_label.get("GST", ""), i))
+
+        columns.append(
+            {
+                "lead_hr": fxx,
+                "valid_utc": vdt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "valid_hr": vdt.hour,
+                "tmp_f": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("TMP", ""), i)),
+                "dpt_f": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("DPT", ""), i)),
+                "cld": _sky_pct_to_cld(sky_pct),
+                "wdr": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("WDR", ""), i)),
+                "wsp_kt": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("WSP", ""), i)),
+                "p06": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("P06", ""), i)),
+                "p12": _parse_int_or_none(_parse_mav_slice(rows_by_label.get("P12", ""), i)),
+                "q06": _nbm_qpf_to_mav_cat(qpf06_in),
+                "q12": _nbm_qpf_to_mav_cat(qpf12_in),
+                "cig": cig_cat,
+                "vis": vis_cat,
+                # Note: NBM NBS does not publish a MAV-style OBV code row.
+                "obv": None,
+                "ext": {
+                    "tcdc_pct": sky_pct,
+                    "ceil_ft": ceil_ft,
+                    "vis_sm": vis_sm,
+                    "qpf06_in": qpf06_in,
+                    "qpf12_in": qpf12_in,
+                    "gust_kt": gst_kt,
+                },
+            }
+        )
+
+    return {
+        "icao": icao,
+        "model": "NBM (NBS)",
+        "source_mode": "nbm_nbs",
+        "cycle_utc": cycle_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "raw_text": "\n".join(lines),
+        "columns": columns,
+    }
+
+
+def fetch_nbm_nbs(
+    stations: list[Station],
+    settings: dict[str, Any],
+    preferred_cycle: datetime | None = None,
+    keep_leads: set[int] | None = None,
+    strict_cycle: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Fetch NBM NBS short-range text bulletins from AWS S3 (`noaa-nbm-grib2-pds`).
+
+    Downloads `blend.YYYYMMDD/CC/text/blend_nbstx.tCCz` (~29 MB) once per cycle and extracts
+    only the configured stations. Used strictly as a verification benchmark (never as a predictor).
+    If `strict_cycle=True`, only checks `preferred_cycle` (helpful when backfilling exact cycles).
+    """
+    cfg = settings.get("nbm_nbs", {})
+    if not cfg.get("enabled", True):
+        return {}
+
+    base_url = cfg.get("s3_base_url", "https://noaa-nbm-grib2-pds.s3.amazonaws.com").rstrip("/")
+    timeout = int(cfg.get("request_timeout_s", 35))
+
+    candidates: list[datetime] = []
+    if preferred_cycle is not None:
+        candidates.append(preferred_cycle)
+        if not strict_cycle:
+            for step in (6, 12, 18, 24):
+                candidates.append(preferred_cycle - timedelta(hours=step))
+    else:
+        now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+        for h in range(0, 36):
+            cand = now - timedelta(hours=h)
+            if cand.hour in (0, 6, 12, 18):
+                candidates.append(cand)
+
+    session = requests.Session()
+    text = None
+    chosen_cycle = None
+    for cand in candidates:
+        date_str = cand.strftime("%Y%m%d")
+        url = f"{base_url}/blend.{date_str}/{cand.hour:02d}/text/blend_nbstx.t{cand.hour:02d}z"
+        try:
+            resp = session.get(url, timeout=timeout)
+            if resp.status_code == 200 and len(resp.text) > 100000:
+                text = resp.text
+                chosen_cycle = cand
+                logger.info("Fetched NBM NBS for %s (%.1f MB)", cand.strftime("%Y-%m-%d %HZ"), len(text) / 1e6)
+                break
+        except requests.RequestException as exc:
+            logger.warning("NBM NBS fetch failed for %s: %s", url, exc)
+
+    if not text or chosen_cycle is None:
+        logger.warning("No NBM NBS bulletin found.")
+        return {}
+
+    results: dict[str, dict[str, Any]] = {}
+    for st in stations:
+        needle = f" {st.icao}    NBM  NBS GUIDANCE"
+        idx = text.find(needle)
+        if idx == -1:
+            # Tolerate spacing variations across NBM versions.
+            m_hdr = re.search(rf"^\s*{st.icao}\s+NBM\s+NBS\s+GUIDANCE", text, flags=re.MULTILINE)
+            idx = m_hdr.start() if m_hdr else -1
+        if idx == -1:
+            logger.warning("Station %s not found in NBM NBS %s", st.icao, chosen_cycle.strftime("%Y-%m-%d %HZ"))
+            continue
+        chunk = text[idx : idx + 3800]
+        block_lines: list[str] = []
+        for i, ln in enumerate(chunk.splitlines()):
+            if i > 0 and ("NBS GUIDANCE" in ln or not ln.strip()):
+                break
+            block_lines.append(ln)
+        results[st.icao] = parse_nbm_nbs_block("\n".join(block_lines), keep_leads=keep_leads)
+
+    return results

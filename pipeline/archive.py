@@ -162,6 +162,23 @@ def archive_station_forecast(archive_dir: Path, station_data: dict[str, Any], so
     return len(rows)
 
 
+def _parse_visib_sm(val: Any) -> float | None:
+    """Convert AWC visibility (number or string like '10+') into a float statute-mile value.
+
+    AWC returns '10+' as a string rather than a float; stripping '+' ensures clear/unlimited
+    visibility hours are stored properly in `metar_obs` instead of becoming NULL.
+    """
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        cleaned = val.strip().replace("+", "")
+        try:
+            return float(cleaned)
+        except ValueError:
+            return None
+    return None
+
+
 def archive_metars(archive_dir: Path, metars_by_icao: dict[str, list[dict[str, Any]]]) -> int:
     """Upsert METAR observations into SQLite archive. Returns rows written."""
     rows = []
@@ -179,7 +196,7 @@ def archive_metars(archive_dir: Path, metars_by_icao: dict[str, list[dict[str, A
                     o.get("wdir") if isinstance(o.get("wdir"), int) else None,
                     o.get("wspd_kt"),
                     o.get("wgst_kt"),
-                    float(o["visib_sm"]) if isinstance(o.get("visib_sm"), (int, float)) else None,
+                    _parse_visib_sm(o.get("visib_sm")),
                     o.get("cover"),
                     o.get("ceiling_ft"),
                     o.get("flt_cat"),
@@ -215,10 +232,13 @@ def get_archive_stats(archive_dir: Path) -> dict[str, Any]:
         return {"forecast_rows": 0, "rrfs_cycles": 0, "metar_rows": 0}
     conn = sqlite3.connect(db_path)
     try:
-        # NOTE: Legacy filter still checks 'rrfs_dmo'; active runs write 'rrfs_refs_mos' or 'rrfs_mos'.
-        # Left unchanged here for backwards compatibility — use verify_forecasts.py for true counts.
-        fc_rows = conn.execute("SELECT COUNT(*) FROM forecasts WHERE source_mode='rrfs_dmo'").fetchone()[0]
-        rrfs_cycles = conn.execute("SELECT COUNT(DISTINCT cycle_utc) FROM forecasts WHERE source_mode='rrfs_dmo'").fetchone()[0]
+        # Count all active RRFS/REFS forecast rows (MOS + legacy DMO), excluding comparison feeds (gfs_mav, nbm_nbs).
+        fc_rows = conn.execute(
+            "SELECT COUNT(*) FROM forecasts WHERE source_mode IN ('rrfs_refs_mos', 'rrfs_mos', 'rrfs_dmo')"
+        ).fetchone()[0]
+        rrfs_cycles = conn.execute(
+            "SELECT COUNT(DISTINCT cycle_utc) FROM forecasts WHERE source_mode IN ('rrfs_refs_mos', 'rrfs_mos', 'rrfs_dmo')"
+        ).fetchone()[0]
         obs_rows = conn.execute("SELECT COUNT(*) FROM metar_obs").fetchone()[0]
         return {
             "forecast_rows": int(fc_rows),

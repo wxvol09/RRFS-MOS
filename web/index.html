@@ -170,6 +170,21 @@
           <div id="verifContent" class="verif-content"></div>
         </section>
 
+        <!-- Rolling Live Operational Verification vs GFS MAV & NBM (loaded when live_verif_cumulative.json exists) -->
+        <section class="card bulletin-card hidden" id="liveVerifSection">
+          <div class="card-header bulletin-header">
+            <div>
+              <h3>Live Operational Verification <span class="muted" id="liveVerifSub">Cumulative Head-to-Head vs. GFS MAV &amp; NBM</span></h3>
+              <div class="card-sub" id="liveVerifMeta">—</div>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-sm" id="liveVerifCsvBtn" href="./data/live_verif_cumulative_summary.csv" download>CSV</a>
+              <span class="badge badge-refs" id="liveVerifBadge">Weekly</span>
+            </div>
+          </div>
+          <div id="liveVerifContent" class="verif-content"></div>
+        </section>
+
         <!-- MAV Code Reference -->
         <section class="card ref-card">
           <details>
