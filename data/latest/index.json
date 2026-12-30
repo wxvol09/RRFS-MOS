@@ -6,9 +6,9 @@
   "mos_trained_utc": "2026-12-30T13:24:55Z",
   "verification_file": "mos_verification.json",
   "rrfs_source": "s3",
-  "cycle_utc": "2026-12-30T12:00:00Z",
-  "cycle_label": "12/30/2026  1200 UTC",
-  "generated_utc": "2026-12-30T15:37:27Z",
+  "cycle_utc": "2026-12-30T18:00:00Z",
+  "cycle_label": "12/30/2026  1800 UTC",
+  "generated_utc": "2026-12-30T21:27:54Z",
   "combined_txt_file": "combined_rrfs_mav.txt",
   "stations": [
     {
@@ -22,9 +22,9 @@
       "has_taf": false,
       "json_file": "stations/KOQT.json",
       "txt_file": "stations/KOQT_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T06:00:00Z",
-      "latest_flt_cat": "LIFR",
-      "latest_temp_f": 33.1
+      "gfs_cycle_utc": "2026-12-30T12:00:00Z",
+      "latest_flt_cat": "VFR",
+      "latest_temp_f": 45.0
     },
     {
       "icao": "KTYS",
@@ -37,9 +37,9 @@
       "has_taf": true,
       "json_file": "stations/KTYS.json",
       "txt_file": "stations/KTYS_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T06:00:00Z",
-      "latest_flt_cat": "LIFR",
-      "latest_temp_f": 27.0
+      "gfs_cycle_utc": "2026-12-30T12:00:00Z",
+      "latest_flt_cat": "VFR",
+      "latest_temp_f": 44.1
     },
     {
       "icao": "KCSV",
@@ -52,9 +52,9 @@
       "has_taf": true,
       "json_file": "stations/KCSV.json",
       "txt_file": "stations/KCSV_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T06:00:00Z",
-      "latest_flt_cat": "IFR",
-      "latest_temp_f": 28.9
+      "gfs_cycle_utc": "2026-12-30T12:00:00Z",
+      "latest_flt_cat": "VFR",
+      "latest_temp_f": 42.1
     },
     {
       "icao": "KPAH",
@@ -67,14 +67,14 @@
       "has_taf": true,
       "json_file": "stations/KPAH.json",
       "txt_file": "stations/KPAH_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T06:00:00Z",
-      "latest_flt_cat": "LIFR",
-      "latest_temp_f": 26.1
+      "gfs_cycle_utc": "2026-12-30T12:00:00Z",
+      "latest_flt_cat": "VFR",
+      "latest_temp_f": 39.0
     }
   ],
   "archive_stats": {
-    "forecast_rows": 2100,
-    "rrfs_cycles": 25,
-    "metar_rows": 766
+    "forecast_rows": 2184,
+    "rrfs_cycles": 26,
+    "metar_rows": 802
   }
 }
