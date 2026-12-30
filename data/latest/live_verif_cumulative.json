@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-30T13:38:37Z",
-  "window": "2026-12-23 00:00Z to 2026-12-30 13:38Z (excl.)",
+  "generated_utc": "2026-12-30T14:14:56Z",
+  "window": "2026-12-23 00:00Z to 2026-12-30 14:14Z (excl.)",
   "start_utc": "2026-12-23T00:00:00Z",
-  "end_utc": "2026-12-30T13:38:36Z",
+  "end_utc": "2026-12-30T14:14:16Z",
   "stations": [
     "KOQT",
     "KTYS",
@@ -10,7 +10,7 @@
     "KPAH"
   ],
   "obs_source_counts": {
-    "iem_live": 728
+    "iem_live": 732
   },
   "n_way": 4,
   "matched_models": [

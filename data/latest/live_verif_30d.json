@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-30T13:38:36Z",
-  "window": "Last 30 day(s) (2026-11-30 13:37Z to 2026-12-30 13:37Z)",
-  "start_utc": "2026-11-30T13:37:56Z",
-  "end_utc": "2026-12-30T13:37:56Z",
+  "generated_utc": "2026-12-30T14:14:16Z",
+  "window": "Last 30 day(s) (2026-11-30 14:14Z to 2026-12-30 14:14Z)",
+  "start_utc": "2026-11-30T14:14:13Z",
+  "end_utc": "2026-12-30T14:14:13Z",
   "stations": [
     "KOQT",
     "KTYS",
@@ -10,8 +10,7 @@
     "KPAH"
   ],
   "obs_source_counts": {
-    "training_iem": 2259,
-    "archive_awc": 521
+    "iem_live": 2870
   },
   "n_way": 4,
   "matched_models": [
@@ -22,91 +21,91 @@
   ],
   "matched_apples_to_apples": {
     "GFS MOS (MAV)": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.405,
-        "mae": 2.106,
-        "rmse": 2.73,
-        "corr": 0.881
+        "n": 1369,
+        "bias": -0.417,
+        "mae": 2.145,
+        "rmse": 2.767,
+        "corr": 0.904
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 0.06,
-        "mae": 1.996,
-        "rmse": 2.575,
-        "corr": 0.952
+        "n": 1369,
+        "bias": 0.069,
+        "mae": 2.047,
+        "rmse": 2.644,
+        "corr": 0.95
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 1.386,
-        "mae": 2.198,
-        "rmse": 2.971,
-        "corr": 0.729
+        "n": 1351,
+        "bias": 1.402,
+        "mae": 2.176,
+        "rmse": 2.959,
+        "corr": 0.736
       },
       "wdir": {
-        "n": 352,
-        "mae_deg": 23.2
+        "n": 407,
+        "mae_deg": 22.0
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 538,
-        "misses": 53,
-        "false_alarms": 176,
-        "accuracy": 0.807,
-        "pod": 0.91,
-        "far": 0.246,
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 634,
+        "misses": 92,
+        "false_alarms": 179,
+        "accuracy": 0.802,
+        "pod": 0.873,
+        "far": 0.22,
         "csi": 0.701,
-        "freq_bias": 1.208
+        "freq_bias": 1.12
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 270,
-        "misses": 52,
-        "false_alarms": 133,
-        "accuracy": 0.844,
-        "pod": 0.839,
-        "far": 0.33,
-        "csi": 0.593,
-        "freq_bias": 1.252
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 306,
+        "misses": 78,
+        "false_alarms": 158,
+        "accuracy": 0.828,
+        "pod": 0.797,
+        "far": 0.341,
+        "csi": 0.565,
+        "freq_bias": 1.208
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 53,
-        "misses": 62,
-        "false_alarms": 98,
-        "accuracy": 0.865,
-        "pod": 0.461,
-        "far": 0.649,
-        "csi": 0.249,
-        "freq_bias": 1.313
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 73,
+        "misses": 92,
+        "false_alarms": 115,
+        "accuracy": 0.849,
+        "pod": 0.442,
+        "far": 0.612,
+        "csi": 0.261,
+        "freq_bias": 1.139
       },
       "obv_cat": {
-        "n": 1186,
-        "n_obs": 162,
-        "hits": 56,
-        "misses": 106,
-        "false_alarms": 80,
-        "accuracy": 0.843,
-        "pod": 0.346,
-        "far": 0.588,
-        "csi": 0.231,
-        "freq_bias": 0.84
+        "n": 1369,
+        "n_obs": 221,
+        "hits": 74,
+        "misses": 147,
+        "false_alarms": 92,
+        "accuracy": 0.825,
+        "pod": 0.335,
+        "far": 0.554,
+        "csi": 0.236,
+        "freq_bias": 0.751
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.0326,
-        "brier_climo": 0.0379,
-        "bss": 0.138,
-        "prob_bias": 0.078,
-        "auc": 0.9865
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0521,
+        "brier_climo": 0.1238,
+        "bss": 0.579,
+        "prob_bias": 0.002,
+        "auc": 0.9711
       },
       "cld_bkn_prob": {
         "n": 0
@@ -119,82 +118,82 @@
       }
     },
     "NBM (NBS)": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.905,
-        "mae": 2.424,
-        "rmse": 3.007,
-        "corr": 0.869
+        "n": 1369,
+        "bias": -0.934,
+        "mae": 2.414,
+        "rmse": 2.998,
+        "corr": 0.899
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": -0.157,
-        "mae": 2.261,
-        "rmse": 2.89,
-        "corr": 0.94
+        "n": 1369,
+        "bias": -0.039,
+        "mae": 2.225,
+        "rmse": 2.856,
+        "corr": 0.941
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": -0.19,
-        "mae": 1.788,
-        "rmse": 2.541,
-        "corr": 0.744
+        "n": 1351,
+        "bias": -0.11,
+        "mae": 1.771,
+        "rmse": 2.508,
+        "corr": 0.749
       },
       "wdir": {
-        "n": 317,
-        "mae_deg": 20.9
+        "n": 368,
+        "mae_deg": 20.2
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 429,
-        "misses": 162,
-        "false_alarms": 130,
-        "accuracy": 0.754,
-        "pod": 0.726,
-        "far": 0.233,
-        "csi": 0.595,
-        "freq_bias": 0.946
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 528,
+        "misses": 198,
+        "false_alarms": 152,
+        "accuracy": 0.744,
+        "pod": 0.727,
+        "far": 0.224,
+        "csi": 0.601,
+        "freq_bias": 0.937
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 292,
-        "misses": 30,
-        "false_alarms": 215,
-        "accuracy": 0.793,
-        "pod": 0.907,
-        "far": 0.424,
-        "csi": 0.544,
-        "freq_bias": 1.575
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 338,
+        "misses": 46,
+        "false_alarms": 244,
+        "accuracy": 0.788,
+        "pod": 0.88,
+        "far": 0.419,
+        "csi": 0.538,
+        "freq_bias": 1.516
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 54,
-        "misses": 61,
-        "false_alarms": 87,
-        "accuracy": 0.875,
-        "pod": 0.47,
-        "far": 0.617,
-        "csi": 0.267,
-        "freq_bias": 1.226
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 74,
+        "misses": 91,
+        "false_alarms": 104,
+        "accuracy": 0.858,
+        "pod": 0.448,
+        "far": 0.584,
+        "csi": 0.275,
+        "freq_bias": 1.079
       },
       "obv_cat": {
         "n": 0
       },
       "p06_prob": {
-        "n": 232,
-        "n_pos": 10,
-        "base_rate": 0.043,
-        "brier": 0.0317,
-        "brier_climo": 0.0412,
-        "bss": 0.23,
-        "prob_bias": 0.052,
-        "auc": 0.9782
+        "n": 772,
+        "n_pos": 109,
+        "base_rate": 0.141,
+        "brier": 0.0548,
+        "brier_climo": 0.1213,
+        "bss": 0.548,
+        "prob_bias": -0.022,
+        "auc": 0.9636
       },
       "cld_bkn_prob": {
         "n": 0
@@ -207,147 +206,147 @@
       }
     },
     "RRFS/REFS MOS": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": 0.34,
-        "mae": 2.174,
-        "rmse": 2.775,
-        "corr": 0.87
+        "n": 1369,
+        "bias": 0.275,
+        "mae": 2.203,
+        "rmse": 2.827,
+        "corr": 0.898
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 0.652,
-        "mae": 2.817,
-        "rmse": 3.571,
-        "corr": 0.928
+        "n": 1369,
+        "bias": 0.753,
+        "mae": 2.908,
+        "rmse": 3.684,
+        "corr": 0.921
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 0.045,
-        "mae": 1.725,
-        "rmse": 2.245,
-        "corr": 0.771
+        "n": 1351,
+        "bias": 0.018,
+        "mae": 1.685,
+        "rmse": 2.216,
+        "corr": 0.773
       },
       "wdir": {
-        "n": 312,
-        "mae_deg": 19.5
+        "n": 355,
+        "mae_deg": 18.5
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 415,
-        "misses": 176,
-        "false_alarms": 93,
-        "accuracy": 0.773,
-        "pod": 0.702,
-        "far": 0.183,
-        "csi": 0.607,
-        "freq_bias": 0.86
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 504,
+        "misses": 222,
+        "false_alarms": 99,
+        "accuracy": 0.766,
+        "pod": 0.694,
+        "far": 0.164,
+        "csi": 0.611,
+        "freq_bias": 0.831
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 139,
-        "misses": 183,
-        "false_alarms": 25,
-        "accuracy": 0.825,
-        "pod": 0.432,
-        "far": 0.152,
-        "csi": 0.401,
-        "freq_bias": 0.509
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 170,
+        "misses": 214,
+        "false_alarms": 30,
+        "accuracy": 0.822,
+        "pod": 0.443,
+        "far": 0.15,
+        "csi": 0.411,
+        "freq_bias": 0.521
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 2,
-        "misses": 113,
-        "false_alarms": 2,
-        "accuracy": 0.903,
-        "pod": 0.017,
-        "far": 0.5,
-        "csi": 0.017,
-        "freq_bias": 0.035
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 11,
+        "misses": 154,
+        "false_alarms": 3,
+        "accuracy": 0.885,
+        "pod": 0.067,
+        "far": 0.214,
+        "csi": 0.065,
+        "freq_bias": 0.085
       },
       "obv_cat": {
-        "n": 1186,
-        "n_obs": 162,
-        "hits": 37,
-        "misses": 125,
-        "false_alarms": 18,
-        "accuracy": 0.879,
-        "pod": 0.228,
-        "far": 0.327,
-        "csi": 0.206,
-        "freq_bias": 0.34
+        "n": 1369,
+        "n_obs": 221,
+        "hits": 55,
+        "misses": 166,
+        "false_alarms": 31,
+        "accuracy": 0.856,
+        "pod": 0.249,
+        "far": 0.36,
+        "csi": 0.218,
+        "freq_bias": 0.389
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.052,
-        "brier_climo": 0.0379,
-        "bss": -0.373,
-        "prob_bias": 0.103,
-        "auc": 0.9718
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0552,
+        "brier_climo": 0.1238,
+        "bss": 0.554,
+        "prob_bias": 0.007,
+        "auc": 0.9606
       },
       "cld_bkn_prob": {
-        "n": 1186,
-        "n_pos": 591,
-        "base_rate": 0.498,
-        "brier": 0.1422,
-        "brier_climo": 0.25,
-        "bss": 0.431,
-        "prob_bias": -0.04,
-        "auc": 0.8839
+        "n": 1369,
+        "n_pos": 726,
+        "base_rate": 0.53,
+        "brier": 0.1431,
+        "brier_climo": 0.2491,
+        "bss": 0.425,
+        "prob_bias": -0.055,
+        "auc": 0.8862
       },
       "cig_mvfr_prob": {
-        "n": 1186,
-        "n_pos": 322,
-        "base_rate": 0.272,
-        "brier": 0.1142,
-        "brier_climo": 0.1978,
-        "bss": 0.423,
-        "prob_bias": -0.06,
-        "auc": 0.9141
+        "n": 1369,
+        "n_pos": 384,
+        "base_rate": 0.28,
+        "brier": 0.1158,
+        "brier_climo": 0.2018,
+        "bss": 0.426,
+        "prob_bias": -0.066,
+        "auc": 0.9147
       },
       "vis_mvfr_prob": {
-        "n": 1186,
-        "n_pos": 115,
-        "base_rate": 0.097,
-        "brier": 0.0759,
-        "brier_climo": 0.0876,
-        "bss": 0.133,
-        "prob_bias": -0.025,
-        "auc": 0.8218
+        "n": 1369,
+        "n_pos": 165,
+        "base_rate": 0.121,
+        "brier": 0.0884,
+        "brier_climo": 0.106,
+        "bss": 0.166,
+        "prob_bias": -0.038,
+        "auc": 0.8367
       }
     },
     "Raw RRFS DMO": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.094,
-        "mae": 2.323,
-        "rmse": 2.986,
-        "corr": 0.847
+        "n": 1369,
+        "bias": -0.121,
+        "mae": 2.402,
+        "rmse": 3.081,
+        "corr": 0.878
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 2.665,
-        "mae": 3.247,
-        "rmse": 4.3,
-        "corr": 0.92
+        "n": 1369,
+        "bias": 2.659,
+        "mae": 3.338,
+        "rmse": 4.419,
+        "corr": 0.912
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 2.086,
-        "mae": 2.857,
-        "rmse": 3.548,
-        "corr": 0.647
+        "n": 1351,
+        "bias": 2.067,
+        "mae": 2.85,
+        "rmse": 3.547,
+        "corr": 0.644
       },
       "wdir": {
         "n": 0
@@ -365,14 +364,14 @@
         "n": 0
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.0541,
-        "brier_climo": 0.0379,
-        "bss": -0.43,
-        "prob_bias": 0.078,
-        "auc": 0.9353
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0681,
+        "brier_climo": 0.1238,
+        "bss": 0.45,
+        "prob_bias": -0.029,
+        "auc": 0.8709
       },
       "cld_bkn_prob": {
         "n": 0
@@ -387,91 +386,91 @@
   },
   "three_way_matched": {
     "GFS MOS (MAV)": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.405,
-        "mae": 2.106,
-        "rmse": 2.73,
-        "corr": 0.881
+        "n": 1369,
+        "bias": -0.417,
+        "mae": 2.145,
+        "rmse": 2.767,
+        "corr": 0.904
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 0.06,
-        "mae": 1.996,
-        "rmse": 2.575,
-        "corr": 0.952
+        "n": 1369,
+        "bias": 0.069,
+        "mae": 2.047,
+        "rmse": 2.644,
+        "corr": 0.95
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 1.386,
-        "mae": 2.198,
-        "rmse": 2.971,
-        "corr": 0.729
+        "n": 1351,
+        "bias": 1.402,
+        "mae": 2.176,
+        "rmse": 2.959,
+        "corr": 0.736
       },
       "wdir": {
-        "n": 352,
-        "mae_deg": 23.2
+        "n": 407,
+        "mae_deg": 22.0
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 538,
-        "misses": 53,
-        "false_alarms": 176,
-        "accuracy": 0.807,
-        "pod": 0.91,
-        "far": 0.246,
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 634,
+        "misses": 92,
+        "false_alarms": 179,
+        "accuracy": 0.802,
+        "pod": 0.873,
+        "far": 0.22,
         "csi": 0.701,
-        "freq_bias": 1.208
+        "freq_bias": 1.12
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 270,
-        "misses": 52,
-        "false_alarms": 133,
-        "accuracy": 0.844,
-        "pod": 0.839,
-        "far": 0.33,
-        "csi": 0.593,
-        "freq_bias": 1.252
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 306,
+        "misses": 78,
+        "false_alarms": 158,
+        "accuracy": 0.828,
+        "pod": 0.797,
+        "far": 0.341,
+        "csi": 0.565,
+        "freq_bias": 1.208
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 53,
-        "misses": 62,
-        "false_alarms": 98,
-        "accuracy": 0.865,
-        "pod": 0.461,
-        "far": 0.649,
-        "csi": 0.249,
-        "freq_bias": 1.313
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 73,
+        "misses": 92,
+        "false_alarms": 115,
+        "accuracy": 0.849,
+        "pod": 0.442,
+        "far": 0.612,
+        "csi": 0.261,
+        "freq_bias": 1.139
       },
       "obv_cat": {
-        "n": 1186,
-        "n_obs": 162,
-        "hits": 56,
-        "misses": 106,
-        "false_alarms": 80,
-        "accuracy": 0.843,
-        "pod": 0.346,
-        "far": 0.588,
-        "csi": 0.231,
-        "freq_bias": 0.84
+        "n": 1369,
+        "n_obs": 221,
+        "hits": 74,
+        "misses": 147,
+        "false_alarms": 92,
+        "accuracy": 0.825,
+        "pod": 0.335,
+        "far": 0.554,
+        "csi": 0.236,
+        "freq_bias": 0.751
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.0326,
-        "brier_climo": 0.0379,
-        "bss": 0.138,
-        "prob_bias": 0.078,
-        "auc": 0.9865
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0521,
+        "brier_climo": 0.1238,
+        "bss": 0.579,
+        "prob_bias": 0.002,
+        "auc": 0.9711
       },
       "cld_bkn_prob": {
         "n": 0
@@ -484,82 +483,82 @@
       }
     },
     "NBM (NBS)": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.905,
-        "mae": 2.424,
-        "rmse": 3.007,
-        "corr": 0.869
+        "n": 1369,
+        "bias": -0.934,
+        "mae": 2.414,
+        "rmse": 2.998,
+        "corr": 0.899
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": -0.157,
-        "mae": 2.261,
-        "rmse": 2.89,
-        "corr": 0.94
+        "n": 1369,
+        "bias": -0.039,
+        "mae": 2.225,
+        "rmse": 2.856,
+        "corr": 0.941
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": -0.19,
-        "mae": 1.788,
-        "rmse": 2.541,
-        "corr": 0.744
+        "n": 1351,
+        "bias": -0.11,
+        "mae": 1.771,
+        "rmse": 2.508,
+        "corr": 0.749
       },
       "wdir": {
-        "n": 317,
-        "mae_deg": 20.9
+        "n": 368,
+        "mae_deg": 20.2
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 429,
-        "misses": 162,
-        "false_alarms": 130,
-        "accuracy": 0.754,
-        "pod": 0.726,
-        "far": 0.233,
-        "csi": 0.595,
-        "freq_bias": 0.946
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 528,
+        "misses": 198,
+        "false_alarms": 152,
+        "accuracy": 0.744,
+        "pod": 0.727,
+        "far": 0.224,
+        "csi": 0.601,
+        "freq_bias": 0.937
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 292,
-        "misses": 30,
-        "false_alarms": 215,
-        "accuracy": 0.793,
-        "pod": 0.907,
-        "far": 0.424,
-        "csi": 0.544,
-        "freq_bias": 1.575
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 338,
+        "misses": 46,
+        "false_alarms": 244,
+        "accuracy": 0.788,
+        "pod": 0.88,
+        "far": 0.419,
+        "csi": 0.538,
+        "freq_bias": 1.516
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 54,
-        "misses": 61,
-        "false_alarms": 87,
-        "accuracy": 0.875,
-        "pod": 0.47,
-        "far": 0.617,
-        "csi": 0.267,
-        "freq_bias": 1.226
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 74,
+        "misses": 91,
+        "false_alarms": 104,
+        "accuracy": 0.858,
+        "pod": 0.448,
+        "far": 0.584,
+        "csi": 0.275,
+        "freq_bias": 1.079
       },
       "obv_cat": {
         "n": 0
       },
       "p06_prob": {
-        "n": 232,
-        "n_pos": 10,
-        "base_rate": 0.043,
-        "brier": 0.0317,
-        "brier_climo": 0.0412,
-        "bss": 0.23,
-        "prob_bias": 0.052,
-        "auc": 0.9782
+        "n": 772,
+        "n_pos": 109,
+        "base_rate": 0.141,
+        "brier": 0.0548,
+        "brier_climo": 0.1213,
+        "bss": 0.548,
+        "prob_bias": -0.022,
+        "auc": 0.9636
       },
       "cld_bkn_prob": {
         "n": 0
@@ -572,147 +571,147 @@
       }
     },
     "RRFS/REFS MOS": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": 0.34,
-        "mae": 2.174,
-        "rmse": 2.775,
-        "corr": 0.87
+        "n": 1369,
+        "bias": 0.275,
+        "mae": 2.203,
+        "rmse": 2.827,
+        "corr": 0.898
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 0.652,
-        "mae": 2.817,
-        "rmse": 3.571,
-        "corr": 0.928
+        "n": 1369,
+        "bias": 0.753,
+        "mae": 2.908,
+        "rmse": 3.684,
+        "corr": 0.921
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 0.045,
-        "mae": 1.725,
-        "rmse": 2.245,
-        "corr": 0.771
+        "n": 1351,
+        "bias": 0.018,
+        "mae": 1.685,
+        "rmse": 2.216,
+        "corr": 0.773
       },
       "wdir": {
-        "n": 312,
-        "mae_deg": 19.5
+        "n": 355,
+        "mae_deg": 18.5
       },
       "cld_bkn_cat": {
-        "n": 1186,
-        "n_obs": 591,
-        "hits": 415,
-        "misses": 176,
-        "false_alarms": 93,
-        "accuracy": 0.773,
-        "pod": 0.702,
-        "far": 0.183,
-        "csi": 0.607,
-        "freq_bias": 0.86
+        "n": 1369,
+        "n_obs": 726,
+        "hits": 504,
+        "misses": 222,
+        "false_alarms": 99,
+        "accuracy": 0.766,
+        "pod": 0.694,
+        "far": 0.164,
+        "csi": 0.611,
+        "freq_bias": 0.831
       },
       "cig_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 322,
-        "hits": 139,
-        "misses": 183,
-        "false_alarms": 25,
-        "accuracy": 0.825,
-        "pod": 0.432,
-        "far": 0.152,
-        "csi": 0.401,
-        "freq_bias": 0.509
+        "n": 1369,
+        "n_obs": 384,
+        "hits": 170,
+        "misses": 214,
+        "false_alarms": 30,
+        "accuracy": 0.822,
+        "pod": 0.443,
+        "far": 0.15,
+        "csi": 0.411,
+        "freq_bias": 0.521
       },
       "vis_mvfr_cat": {
-        "n": 1186,
-        "n_obs": 115,
-        "hits": 2,
-        "misses": 113,
-        "false_alarms": 2,
-        "accuracy": 0.903,
-        "pod": 0.017,
-        "far": 0.5,
-        "csi": 0.017,
-        "freq_bias": 0.035
+        "n": 1369,
+        "n_obs": 165,
+        "hits": 11,
+        "misses": 154,
+        "false_alarms": 3,
+        "accuracy": 0.885,
+        "pod": 0.067,
+        "far": 0.214,
+        "csi": 0.065,
+        "freq_bias": 0.085
       },
       "obv_cat": {
-        "n": 1186,
-        "n_obs": 162,
-        "hits": 37,
-        "misses": 125,
-        "false_alarms": 18,
-        "accuracy": 0.879,
-        "pod": 0.228,
-        "far": 0.327,
-        "csi": 0.206,
-        "freq_bias": 0.34
+        "n": 1369,
+        "n_obs": 221,
+        "hits": 55,
+        "misses": 166,
+        "false_alarms": 31,
+        "accuracy": 0.856,
+        "pod": 0.249,
+        "far": 0.36,
+        "csi": 0.218,
+        "freq_bias": 0.389
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.052,
-        "brier_climo": 0.0379,
-        "bss": -0.373,
-        "prob_bias": 0.103,
-        "auc": 0.9718
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0552,
+        "brier_climo": 0.1238,
+        "bss": 0.554,
+        "prob_bias": 0.007,
+        "auc": 0.9606
       },
       "cld_bkn_prob": {
-        "n": 1186,
-        "n_pos": 591,
-        "base_rate": 0.498,
-        "brier": 0.1422,
-        "brier_climo": 0.25,
-        "bss": 0.431,
-        "prob_bias": -0.04,
-        "auc": 0.8839
+        "n": 1369,
+        "n_pos": 726,
+        "base_rate": 0.53,
+        "brier": 0.1431,
+        "brier_climo": 0.2491,
+        "bss": 0.425,
+        "prob_bias": -0.055,
+        "auc": 0.8862
       },
       "cig_mvfr_prob": {
-        "n": 1186,
-        "n_pos": 322,
-        "base_rate": 0.272,
-        "brier": 0.1142,
-        "brier_climo": 0.1978,
-        "bss": 0.423,
-        "prob_bias": -0.06,
-        "auc": 0.9141
+        "n": 1369,
+        "n_pos": 384,
+        "base_rate": 0.28,
+        "brier": 0.1158,
+        "brier_climo": 0.2018,
+        "bss": 0.426,
+        "prob_bias": -0.066,
+        "auc": 0.9147
       },
       "vis_mvfr_prob": {
-        "n": 1186,
-        "n_pos": 115,
-        "base_rate": 0.097,
-        "brier": 0.0759,
-        "brier_climo": 0.0876,
-        "bss": 0.133,
-        "prob_bias": -0.025,
-        "auc": 0.8218
+        "n": 1369,
+        "n_pos": 165,
+        "base_rate": 0.121,
+        "brier": 0.0884,
+        "brier_climo": 0.106,
+        "bss": 0.166,
+        "prob_bias": -0.038,
+        "auc": 0.8367
       }
     },
     "Raw RRFS DMO": {
-      "n_rows": 1186,
+      "n_rows": 1369,
       "n_cycles": 21,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1186,
-        "bias": -0.094,
-        "mae": 2.323,
-        "rmse": 2.986,
-        "corr": 0.847
+        "n": 1369,
+        "bias": -0.121,
+        "mae": 2.402,
+        "rmse": 3.081,
+        "corr": 0.878
       },
       "dpt_f": {
-        "n": 1186,
-        "bias": 2.665,
-        "mae": 3.247,
-        "rmse": 4.3,
-        "corr": 0.92
+        "n": 1369,
+        "bias": 2.659,
+        "mae": 3.338,
+        "rmse": 4.419,
+        "corr": 0.912
       },
       "wsp_kt": {
-        "n": 1168,
-        "bias": 2.086,
-        "mae": 2.857,
-        "rmse": 3.548,
-        "corr": 0.647
+        "n": 1351,
+        "bias": 2.067,
+        "mae": 2.85,
+        "rmse": 3.547,
+        "corr": 0.644
       },
       "wdir": {
         "n": 0
@@ -730,14 +729,14 @@
         "n": 0
       },
       "p06_prob": {
-        "n": 203,
-        "n_pos": 8,
-        "base_rate": 0.039,
-        "brier": 0.0541,
-        "brier_climo": 0.0379,
-        "bss": -0.43,
-        "prob_bias": 0.078,
-        "auc": 0.9353
+        "n": 691,
+        "n_pos": 100,
+        "base_rate": 0.145,
+        "brier": 0.0681,
+        "brier_climo": 0.1238,
+        "bss": 0.45,
+        "prob_bias": -0.029,
+        "auc": 0.8709
       },
       "cld_bkn_prob": {
         "n": 0
@@ -752,91 +751,91 @@
   },
   "all_available": {
     "GFS MOS (MAV)": {
-      "n_rows": 1334,
+      "n_rows": 1537,
       "n_cycles": 23,
-      "n_valid_hours": 178,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1334,
-        "bias": -0.48,
-        "mae": 2.102,
-        "rmse": 2.722,
-        "corr": 0.877
+        "n": 1537,
+        "bias": -0.493,
+        "mae": 2.146,
+        "rmse": 2.764,
+        "corr": 0.901
       },
       "dpt_f": {
-        "n": 1334,
-        "bias": -0.009,
-        "mae": 1.976,
-        "rmse": 2.542,
-        "corr": 0.951
+        "n": 1537,
+        "bias": 0.008,
+        "mae": 2.029,
+        "rmse": 2.612,
+        "corr": 0.949
       },
       "wsp_kt": {
-        "n": 1315,
+        "n": 1518,
         "bias": 1.375,
-        "mae": 2.187,
-        "rmse": 2.957,
-        "corr": 0.722
+        "mae": 2.156,
+        "rmse": 2.935,
+        "corr": 0.729
       },
       "wdir": {
-        "n": 387,
-        "mae_deg": 22.9
+        "n": 447,
+        "mae_deg": 21.7
       },
       "cld_bkn_cat": {
-        "n": 1334,
-        "n_obs": 700,
-        "hits": 646,
-        "misses": 54,
-        "false_alarms": 201,
-        "accuracy": 0.809,
-        "pod": 0.923,
-        "far": 0.237,
-        "csi": 0.717,
-        "freq_bias": 1.21
+        "n": 1537,
+        "n_obs": 850,
+        "hits": 754,
+        "misses": 96,
+        "false_alarms": 204,
+        "accuracy": 0.805,
+        "pod": 0.887,
+        "far": 0.213,
+        "csi": 0.715,
+        "freq_bias": 1.127
       },
       "cig_mvfr_cat": {
-        "n": 1334,
-        "n_obs": 393,
-        "hits": 334,
-        "misses": 59,
-        "false_alarms": 159,
-        "accuracy": 0.837,
-        "pod": 0.85,
-        "far": 0.323,
-        "csi": 0.605,
-        "freq_bias": 1.254
+        "n": 1537,
+        "n_obs": 462,
+        "hits": 374,
+        "misses": 88,
+        "false_alarms": 185,
+        "accuracy": 0.822,
+        "pod": 0.81,
+        "far": 0.331,
+        "csi": 0.578,
+        "freq_bias": 1.21
       },
       "vis_mvfr_cat": {
-        "n": 1334,
-        "n_obs": 134,
-        "hits": 66,
-        "misses": 68,
-        "false_alarms": 127,
-        "accuracy": 0.854,
-        "pod": 0.493,
-        "far": 0.658,
-        "csi": 0.253,
-        "freq_bias": 1.44
+        "n": 1537,
+        "n_obs": 190,
+        "hits": 89,
+        "misses": 101,
+        "false_alarms": 146,
+        "accuracy": 0.839,
+        "pod": 0.468,
+        "far": 0.621,
+        "csi": 0.265,
+        "freq_bias": 1.237
       },
       "obv_cat": {
-        "n": 1334,
-        "n_obs": 189,
-        "hits": 72,
-        "misses": 117,
-        "false_alarms": 102,
-        "accuracy": 0.836,
-        "pod": 0.381,
-        "far": 0.586,
-        "csi": 0.247,
-        "freq_bias": 0.921
+        "n": 1537,
+        "n_obs": 255,
+        "hits": 92,
+        "misses": 163,
+        "false_alarms": 115,
+        "accuracy": 0.819,
+        "pod": 0.361,
+        "far": 0.556,
+        "csi": 0.249,
+        "freq_bias": 0.812
       },
       "p06_prob": {
-        "n": 233,
-        "n_pos": 10,
-        "base_rate": 0.043,
-        "brier": 0.0352,
-        "brier_climo": 0.0411,
-        "bss": 0.144,
-        "prob_bias": 0.083,
-        "auc": 0.9863
+        "n": 779,
+        "n_pos": 115,
+        "base_rate": 0.148,
+        "brier": 0.053,
+        "brier_climo": 0.1258,
+        "bss": 0.578,
+        "prob_bias": 0.001,
+        "auc": 0.9704
       },
       "cld_bkn_prob": {
         "n": 0
@@ -849,82 +848,82 @@
       }
     },
     "NBM (NBS)": {
-      "n_rows": 1368,
-      "n_cycles": 23,
-      "n_valid_hours": 186,
+      "n_rows": 1572,
+      "n_cycles": 24,
+      "n_valid_hours": 212,
       "tmp_f": {
-        "n": 1368,
-        "bias": -0.944,
-        "mae": 2.424,
-        "rmse": 3.017,
-        "corr": 0.866
+        "n": 1572,
+        "bias": -0.967,
+        "mae": 2.415,
+        "rmse": 3.008,
+        "corr": 0.896
       },
       "dpt_f": {
-        "n": 1368,
-        "bias": -0.166,
-        "mae": 2.236,
-        "rmse": 2.86,
-        "corr": 0.938
+        "n": 1572,
+        "bias": -0.057,
+        "mae": 2.198,
+        "rmse": 2.826,
+        "corr": 0.939
       },
       "wsp_kt": {
-        "n": 1349,
-        "bias": -0.211,
-        "mae": 1.785,
-        "rmse": 2.531,
-        "corr": 0.742
+        "n": 1553,
+        "bias": -0.151,
+        "mae": 1.769,
+        "rmse": 2.503,
+        "corr": 0.747
       },
       "wdir": {
-        "n": 376,
-        "mae_deg": 20.1
+        "n": 432,
+        "mae_deg": 19.6
       },
       "cld_bkn_cat": {
-        "n": 1368,
-        "n_obs": 692,
-        "hits": 506,
-        "misses": 186,
-        "false_alarms": 143,
-        "accuracy": 0.76,
-        "pod": 0.731,
-        "far": 0.22,
-        "csi": 0.606,
-        "freq_bias": 0.938
+        "n": 1572,
+        "n_obs": 846,
+        "hits": 620,
+        "misses": 226,
+        "false_alarms": 164,
+        "accuracy": 0.752,
+        "pod": 0.733,
+        "far": 0.209,
+        "csi": 0.614,
+        "freq_bias": 0.927
       },
       "cig_mvfr_cat": {
-        "n": 1368,
-        "n_obs": 378,
-        "hits": 342,
-        "misses": 36,
-        "false_alarms": 260,
-        "accuracy": 0.784,
-        "pod": 0.905,
-        "far": 0.432,
-        "csi": 0.536,
-        "freq_bias": 1.593
+        "n": 1572,
+        "n_obs": 451,
+        "hits": 392,
+        "misses": 59,
+        "false_alarms": 292,
+        "accuracy": 0.777,
+        "pod": 0.869,
+        "far": 0.427,
+        "csi": 0.528,
+        "freq_bias": 1.517
       },
       "vis_mvfr_cat": {
-        "n": 1368,
-        "n_obs": 133,
-        "hits": 60,
-        "misses": 73,
-        "false_alarms": 105,
-        "accuracy": 0.87,
-        "pod": 0.451,
-        "far": 0.636,
-        "csi": 0.252,
-        "freq_bias": 1.241
+        "n": 1572,
+        "n_obs": 192,
+        "hits": 83,
+        "misses": 109,
+        "false_alarms": 123,
+        "accuracy": 0.852,
+        "pod": 0.432,
+        "far": 0.597,
+        "csi": 0.263,
+        "freq_bias": 1.073
       },
       "obv_cat": {
         "n": 0
       },
       "p06_prob": {
-        "n": 272,
-        "n_pos": 12,
-        "base_rate": 0.044,
-        "brier": 0.0289,
-        "brier_climo": 0.0422,
-        "bss": 0.314,
-        "prob_bias": 0.049,
-        "auc": 0.9821
+        "n": 888,
+        "n_pos": 122,
+        "base_rate": 0.137,
+        "brier": 0.0512,
+        "brier_climo": 0.1185,
+        "bss": 0.568,
+        "prob_bias": -0.021,
+        "auc": 0.9664
       },
       "cld_bkn_prob": {
         "n": 0
@@ -937,209 +936,209 @@
       }
     },
     "RRFS/REFS MOS": {
-      "n_rows": 1310,
-      "n_cycles": 23,
-      "n_valid_hours": 178,
+      "n_rows": 1509,
+      "n_cycles": 24,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1310,
-        "bias": 0.377,
-        "mae": 2.202,
-        "rmse": 2.812,
-        "corr": 0.861
+        "n": 1509,
+        "bias": 0.329,
+        "mae": 2.235,
+        "rmse": 2.867,
+        "corr": 0.89
       },
       "dpt_f": {
-        "n": 1310,
-        "bias": 0.513,
-        "mae": 2.729,
-        "rmse": 3.482,
-        "corr": 0.927
+        "n": 1509,
+        "bias": 0.606,
+        "mae": 2.824,
+        "rmse": 3.597,
+        "corr": 0.919
       },
       "wsp_kt": {
-        "n": 1291,
-        "bias": 0.026,
-        "mae": 1.71,
-        "rmse": 2.222,
-        "corr": 0.769
+        "n": 1490,
+        "bias": -0.003,
+        "mae": 1.67,
+        "rmse": 2.199,
+        "corr": 0.771
       },
       "wdir": {
-        "n": 336,
-        "mae_deg": 19.2
+        "n": 379,
+        "mae_deg": 18.3
       },
       "cld_bkn_cat": {
-        "n": 1310,
-        "n_obs": 673,
-        "hits": 474,
-        "misses": 199,
-        "false_alarms": 111,
-        "accuracy": 0.763,
-        "pod": 0.704,
-        "far": 0.19,
-        "csi": 0.605,
-        "freq_bias": 0.869
+        "n": 1509,
+        "n_obs": 822,
+        "hits": 573,
+        "misses": 249,
+        "false_alarms": 118,
+        "accuracy": 0.757,
+        "pod": 0.697,
+        "far": 0.171,
+        "csi": 0.61,
+        "freq_bias": 0.841
       },
       "cig_mvfr_cat": {
-        "n": 1310,
-        "n_obs": 373,
-        "hits": 157,
-        "misses": 216,
-        "false_alarms": 31,
-        "accuracy": 0.811,
-        "pod": 0.421,
-        "far": 0.165,
-        "csi": 0.389,
-        "freq_bias": 0.504
+        "n": 1509,
+        "n_obs": 445,
+        "hits": 194,
+        "misses": 251,
+        "false_alarms": 35,
+        "accuracy": 0.81,
+        "pod": 0.436,
+        "far": 0.153,
+        "csi": 0.404,
+        "freq_bias": 0.515
       },
       "vis_mvfr_cat": {
-        "n": 1310,
-        "n_obs": 132,
-        "hits": 2,
-        "misses": 130,
-        "false_alarms": 2,
-        "accuracy": 0.899,
-        "pod": 0.015,
-        "far": 0.5,
-        "csi": 0.015,
-        "freq_bias": 0.03
+        "n": 1509,
+        "n_obs": 191,
+        "hits": 12,
+        "misses": 179,
+        "false_alarms": 3,
+        "accuracy": 0.879,
+        "pod": 0.063,
+        "far": 0.2,
+        "csi": 0.062,
+        "freq_bias": 0.079
       },
       "obv_cat": {
-        "n": 1310,
-        "n_obs": 187,
-        "hits": 43,
-        "misses": 144,
-        "false_alarms": 22,
-        "accuracy": 0.873,
-        "pod": 0.23,
-        "far": 0.338,
-        "csi": 0.206,
-        "freq_bias": 0.348
+        "n": 1509,
+        "n_obs": 257,
+        "hits": 64,
+        "misses": 193,
+        "false_alarms": 35,
+        "accuracy": 0.849,
+        "pod": 0.249,
+        "far": 0.354,
+        "csi": 0.219,
+        "freq_bias": 0.385
       },
       "p06_prob": {
-        "n": 233,
-        "n_pos": 9,
-        "base_rate": 0.039,
-        "brier": 0.0543,
-        "brier_climo": 0.0371,
-        "bss": -0.463,
-        "prob_bias": 0.108,
-        "auc": 0.9712
+        "n": 759,
+        "n_pos": 108,
+        "base_rate": 0.142,
+        "brier": 0.0548,
+        "brier_climo": 0.122,
+        "bss": 0.551,
+        "prob_bias": 0.01,
+        "auc": 0.9599
       },
       "cld_bkn_prob": {
-        "n": 1310,
-        "n_pos": 673,
-        "base_rate": 0.514,
-        "brier": 0.1486,
-        "brier_climo": 0.2498,
-        "bss": 0.405,
-        "prob_bias": -0.043,
-        "auc": 0.873
+        "n": 1509,
+        "n_pos": 822,
+        "base_rate": 0.545,
+        "brier": 0.1493,
+        "brier_climo": 0.248,
+        "bss": 0.398,
+        "prob_bias": -0.059,
+        "auc": 0.8747
       },
       "cig_mvfr_prob": {
-        "n": 1310,
-        "n_pos": 373,
-        "base_rate": 0.285,
-        "brier": 0.1235,
-        "brier_climo": 0.2037,
-        "bss": 0.394,
-        "prob_bias": -0.064,
-        "auc": 0.8986
+        "n": 1509,
+        "n_pos": 445,
+        "base_rate": 0.295,
+        "brier": 0.1249,
+        "brier_climo": 0.2079,
+        "bss": 0.399,
+        "prob_bias": -0.072,
+        "auc": 0.9012
       },
       "vis_mvfr_prob": {
-        "n": 1310,
-        "n_pos": 132,
-        "base_rate": 0.101,
-        "brier": 0.0786,
-        "brier_climo": 0.0906,
-        "bss": 0.132,
-        "prob_bias": -0.025,
-        "auc": 0.8127
+        "n": 1509,
+        "n_pos": 191,
+        "base_rate": 0.127,
+        "brier": 0.0927,
+        "brier_climo": 0.1106,
+        "bss": 0.162,
+        "prob_bias": -0.041,
+        "auc": 0.827
       }
     },
     "Raw RRFS DMO": {
-      "n_rows": 1364,
-      "n_cycles": 23,
-      "n_valid_hours": 178,
+      "n_rows": 1572,
+      "n_cycles": 24,
+      "n_valid_hours": 204,
       "tmp_f": {
-        "n": 1364,
-        "bias": -0.07,
-        "mae": 2.318,
-        "rmse": 2.974,
-        "corr": 0.858
+        "n": 1572,
+        "bias": -0.078,
+        "mae": 2.396,
+        "rmse": 3.069,
+        "corr": 0.884
       },
       "dpt_f": {
-        "n": 1364,
-        "bias": 2.635,
-        "mae": 3.207,
-        "rmse": 4.243,
-        "corr": 0.925
+        "n": 1572,
+        "bias": 2.597,
+        "mae": 3.286,
+        "rmse": 4.346,
+        "corr": 0.918
       },
       "wsp_kt": {
-        "n": 1343,
-        "bias": 1.993,
-        "mae": 2.781,
-        "rmse": 3.47,
-        "corr": 0.659
+        "n": 1551,
+        "bias": 1.972,
+        "mae": 2.783,
+        "rmse": 3.479,
+        "corr": 0.656
       },
       "wdir": {
-        "n": 34,
-        "mae_deg": 20.6
+        "n": 39,
+        "mae_deg": 18.7
       },
       "cld_bkn_cat": {
-        "n": 54,
-        "n_obs": 23,
-        "hits": 16,
+        "n": 63,
+        "n_obs": 30,
+        "hits": 23,
         "misses": 7,
-        "false_alarms": 7,
-        "accuracy": 0.741,
-        "pod": 0.696,
-        "far": 0.304,
-        "csi": 0.533,
-        "freq_bias": 1.0
+        "false_alarms": 9,
+        "accuracy": 0.746,
+        "pod": 0.767,
+        "far": 0.281,
+        "csi": 0.59,
+        "freq_bias": 1.067
       },
       "cig_mvfr_cat": {
-        "n": 54,
-        "n_obs": 4,
-        "hits": 1,
+        "n": 63,
+        "n_obs": 8,
+        "hits": 5,
         "misses": 3,
-        "false_alarms": 0,
-        "accuracy": 0.944,
-        "pod": 0.25,
-        "far": 0.0,
-        "csi": 0.25,
-        "freq_bias": 0.25
+        "false_alarms": 1,
+        "accuracy": 0.937,
+        "pod": 0.625,
+        "far": 0.167,
+        "csi": 0.556,
+        "freq_bias": 0.75
       },
       "vis_mvfr_cat": {
-        "n": 54,
-        "n_obs": 0,
+        "n": 63,
+        "n_obs": 1,
         "hits": 0,
-        "misses": 0,
-        "false_alarms": 0,
-        "accuracy": 1.0,
-        "pod": null,
-        "far": null,
-        "csi": null,
-        "freq_bias": null
+        "misses": 1,
+        "false_alarms": 1,
+        "accuracy": 0.968,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "freq_bias": 1.0
       },
       "obv_cat": {
-        "n": 54,
-        "n_obs": 0,
+        "n": 63,
+        "n_obs": 1,
         "hits": 0,
-        "misses": 0,
-        "false_alarms": 0,
-        "accuracy": 1.0,
-        "pod": null,
-        "far": null,
-        "csi": null,
-        "freq_bias": null
+        "misses": 1,
+        "false_alarms": 1,
+        "accuracy": 0.968,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "freq_bias": 1.0
       },
       "p06_prob": {
-        "n": 241,
-        "n_pos": 9,
-        "base_rate": 0.037,
-        "brier": 0.0542,
-        "brier_climo": 0.0359,
-        "bss": -0.508,
-        "prob_bias": 0.08,
-        "auc": 0.9353
+        "n": 792,
+        "n_pos": 112,
+        "base_rate": 0.141,
+        "brier": 0.0651,
+        "brier_climo": 0.1214,
+        "bss": 0.464,
+        "prob_bias": -0.024,
+        "auc": 0.8776
       },
       "cld_bkn_prob": {
         "n": 0
@@ -1155,91 +1154,91 @@
   "by_station": {
     "KOQT": {
       "GFS MOS (MAV)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.518,
-          "mae": 2.107,
-          "rmse": 2.773,
-          "corr": 0.873
+          "n": 358,
+          "bias": 0.489,
+          "mae": 2.087,
+          "rmse": 2.77,
+          "corr": 0.904
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.83,
-          "mae": 2.086,
-          "rmse": 2.684,
-          "corr": 0.954
+          "n": 358,
+          "bias": 0.933,
+          "mae": 2.084,
+          "rmse": 2.689,
+          "corr": 0.955
         },
         "wsp_kt": {
-          "n": 292,
-          "bias": 1.271,
-          "mae": 1.86,
-          "rmse": 2.482,
-          "corr": 0.583
+          "n": 340,
+          "bias": 1.197,
+          "mae": 1.715,
+          "rmse": 2.356,
+          "corr": 0.613
         },
         "wdir": {
-          "n": 18,
-          "mae_deg": 33.9
+          "n": 20,
+          "mae_deg": 31.5
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 147,
-          "hits": 141,
+          "n": 358,
+          "n_obs": 168,
+          "hits": 162,
           "misses": 6,
-          "false_alarms": 59,
-          "accuracy": 0.79,
-          "pod": 0.959,
-          "far": 0.295,
-          "csi": 0.684,
-          "freq_bias": 1.361
+          "false_alarms": 64,
+          "accuracy": 0.804,
+          "pod": 0.964,
+          "far": 0.283,
+          "csi": 0.698,
+          "freq_bias": 1.345
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 58,
-          "hits": 49,
-          "misses": 9,
-          "false_alarms": 59,
-          "accuracy": 0.781,
-          "pod": 0.845,
-          "far": 0.546,
-          "csi": 0.419,
-          "freq_bias": 1.862
+          "n": 358,
+          "n_obs": 67,
+          "hits": 56,
+          "misses": 11,
+          "false_alarms": 66,
+          "accuracy": 0.785,
+          "pod": 0.836,
+          "far": 0.541,
+          "csi": 0.421,
+          "freq_bias": 1.821
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 14,
-          "misses": 9,
-          "false_alarms": 28,
-          "accuracy": 0.881,
-          "pod": 0.609,
-          "far": 0.667,
-          "csi": 0.275,
-          "freq_bias": 1.826
+          "n": 358,
+          "n_obs": 30,
+          "hits": 20,
+          "misses": 10,
+          "false_alarms": 29,
+          "accuracy": 0.891,
+          "pod": 0.667,
+          "far": 0.592,
+          "csi": 0.339,
+          "freq_bias": 1.633
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 41,
-          "hits": 15,
-          "misses": 26,
+          "n": 358,
+          "n_obs": 57,
+          "hits": 21,
+          "misses": 36,
           "false_alarms": 25,
-          "accuracy": 0.835,
-          "pod": 0.366,
-          "far": 0.625,
-          "csi": 0.227,
-          "freq_bias": 0.976
+          "accuracy": 0.83,
+          "pod": 0.368,
+          "far": 0.543,
+          "csi": 0.256,
+          "freq_bias": 0.807
         },
         "p06_prob": {
-          "n": 32,
-          "n_pos": 8,
-          "base_rate": 0.25,
-          "brier": 0.0844,
-          "brier_climo": 0.1875,
-          "bss": 0.55,
-          "prob_bias": 0.032,
-          "auc": 0.9974
+          "n": 181,
+          "n_pos": 26,
+          "base_rate": 0.144,
+          "brier": 0.0595,
+          "brier_climo": 0.123,
+          "bss": 0.516,
+          "prob_bias": 0.009,
+          "auc": 0.9605
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1252,82 +1251,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -0.566,
-          "mae": 2.565,
-          "rmse": 3.278,
-          "corr": 0.826
+          "n": 358,
+          "bias": -0.573,
+          "mae": 2.506,
+          "rmse": 3.179,
+          "corr": 0.874
         },
         "dpt_f": {
-          "n": 310,
-          "bias": -0.08,
-          "mae": 2.167,
-          "rmse": 2.831,
-          "corr": 0.948
+          "n": 358,
+          "bias": 0.142,
+          "mae": 2.126,
+          "rmse": 2.77,
+          "corr": 0.95
         },
         "wsp_kt": {
-          "n": 292,
-          "bias": -0.103,
-          "mae": 0.849,
-          "rmse": 1.752,
-          "corr": 0.64
+          "n": 340,
+          "bias": -0.015,
+          "mae": 0.803,
+          "rmse": 1.674,
+          "corr": 0.684
         },
         "wdir": {
-          "n": 14,
-          "mae_deg": 39.3
+          "n": 16,
+          "mae_deg": 34.4
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 147,
-          "hits": 94,
+          "n": 358,
+          "n_obs": 168,
+          "hits": 115,
           "misses": 53,
-          "false_alarms": 40,
-          "accuracy": 0.7,
-          "pod": 0.639,
-          "far": 0.299,
-          "csi": 0.503,
-          "freq_bias": 0.912
+          "false_alarms": 50,
+          "accuracy": 0.712,
+          "pod": 0.685,
+          "far": 0.303,
+          "csi": 0.528,
+          "freq_bias": 0.982
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 58,
-          "hits": 53,
-          "misses": 5,
-          "false_alarms": 77,
-          "accuracy": 0.735,
-          "pod": 0.914,
-          "far": 0.592,
-          "csi": 0.393,
-          "freq_bias": 2.241
+          "n": 358,
+          "n_obs": 67,
+          "hits": 61,
+          "misses": 6,
+          "false_alarms": 86,
+          "accuracy": 0.743,
+          "pod": 0.91,
+          "far": 0.585,
+          "csi": 0.399,
+          "freq_bias": 2.194
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 13,
-          "misses": 10,
-          "false_alarms": 26,
-          "accuracy": 0.884,
-          "pod": 0.565,
-          "far": 0.667,
-          "csi": 0.265,
-          "freq_bias": 1.696
+          "n": 358,
+          "n_obs": 30,
+          "hits": 19,
+          "misses": 11,
+          "false_alarms": 27,
+          "accuracy": 0.894,
+          "pod": 0.633,
+          "far": 0.587,
+          "csi": 0.333,
+          "freq_bias": 1.533
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 37,
-          "n_pos": 9,
-          "base_rate": 0.243,
-          "brier": 0.0611,
-          "brier_climo": 0.1841,
-          "bss": 0.668,
+          "n": 202,
+          "n_pos": 29,
+          "base_rate": 0.144,
+          "brier": 0.0605,
+          "brier_climo": 0.123,
+          "bss": 0.508,
           "prob_bias": -0.034,
-          "auc": 0.9683
+          "auc": 0.95
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1340,147 +1339,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.602,
-          "mae": 2.416,
-          "rmse": 2.897,
-          "corr": 0.859
+          "n": 358,
+          "bias": 0.528,
+          "mae": 2.444,
+          "rmse": 2.949,
+          "corr": 0.891
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.901,
-          "mae": 3.113,
-          "rmse": 4.125,
-          "corr": 0.915
+          "n": 358,
+          "bias": 1.182,
+          "mae": 3.277,
+          "rmse": 4.252,
+          "corr": 0.907
         },
         "wsp_kt": {
-          "n": 292,
-          "bias": 0.158,
-          "mae": 1.288,
-          "rmse": 1.653,
-          "corr": 0.639
+          "n": 340,
+          "bias": 0.1,
+          "mae": 1.271,
+          "rmse": 1.643,
+          "corr": 0.651
         },
         "wdir": {
           "n": 6,
           "mae_deg": 23.3
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 147,
-          "hits": 94,
-          "misses": 53,
+          "n": 358,
+          "n_obs": 168,
+          "hits": 114,
+          "misses": 54,
           "false_alarms": 17,
-          "accuracy": 0.774,
-          "pod": 0.639,
-          "far": 0.153,
-          "csi": 0.573,
-          "freq_bias": 0.755
+          "accuracy": 0.802,
+          "pod": 0.679,
+          "far": 0.13,
+          "csi": 0.616,
+          "freq_bias": 0.78
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 58,
-          "hits": 23,
-          "misses": 35,
-          "false_alarms": 4,
+          "n": 358,
+          "n_obs": 67,
+          "hits": 27,
+          "misses": 40,
+          "false_alarms": 5,
           "accuracy": 0.874,
-          "pod": 0.397,
-          "far": 0.148,
-          "csi": 0.371,
-          "freq_bias": 0.466
+          "pod": 0.403,
+          "far": 0.156,
+          "csi": 0.375,
+          "freq_bias": 0.478
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 0,
-          "misses": 23,
-          "false_alarms": 0,
-          "accuracy": 0.926,
-          "pod": 0.0,
-          "far": null,
-          "csi": 0.0,
-          "freq_bias": 0.0
+          "n": 358,
+          "n_obs": 30,
+          "hits": 3,
+          "misses": 27,
+          "false_alarms": 1,
+          "accuracy": 0.922,
+          "pod": 0.1,
+          "far": 0.25,
+          "csi": 0.097,
+          "freq_bias": 0.133
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 41,
-          "hits": 4,
-          "misses": 37,
-          "false_alarms": 1,
-          "accuracy": 0.877,
-          "pod": 0.098,
-          "far": 0.2,
-          "csi": 0.095,
-          "freq_bias": 0.122
+          "n": 358,
+          "n_obs": 57,
+          "hits": 8,
+          "misses": 49,
+          "false_alarms": 3,
+          "accuracy": 0.855,
+          "pod": 0.14,
+          "far": 0.273,
+          "csi": 0.133,
+          "freq_bias": 0.193
         },
         "p06_prob": {
-          "n": 32,
-          "n_pos": 8,
-          "base_rate": 0.25,
-          "brier": 0.0496,
-          "brier_climo": 0.1875,
-          "bss": 0.735,
-          "prob_bias": 0.068,
-          "auc": 1.0
+          "n": 181,
+          "n_pos": 26,
+          "base_rate": 0.144,
+          "brier": 0.0494,
+          "brier_climo": 0.123,
+          "bss": 0.598,
+          "prob_bias": 0.007,
+          "auc": 0.9617
         },
         "cld_bkn_prob": {
-          "n": 310,
-          "n_pos": 147,
-          "base_rate": 0.474,
-          "brier": 0.1422,
-          "brier_climo": 0.2493,
-          "bss": 0.43,
-          "prob_bias": -0.065,
-          "auc": 0.8972
+          "n": 358,
+          "n_pos": 168,
+          "base_rate": 0.469,
+          "brier": 0.1329,
+          "brier_climo": 0.2491,
+          "bss": 0.466,
+          "prob_bias": -0.049,
+          "auc": 0.9062
         },
         "cig_mvfr_prob": {
-          "n": 310,
-          "n_pos": 58,
+          "n": 358,
+          "n_pos": 67,
           "base_rate": 0.187,
-          "brier": 0.098,
+          "brier": 0.0995,
           "brier_climo": 0.1521,
-          "bss": 0.356,
-          "prob_bias": -0.011,
-          "auc": 0.8901
+          "bss": 0.346,
+          "prob_bias": -0.01,
+          "auc": 0.8768
         },
         "vis_mvfr_prob": {
-          "n": 310,
-          "n_pos": 23,
-          "base_rate": 0.074,
-          "brier": 0.0543,
-          "brier_climo": 0.0687,
-          "bss": 0.209,
+          "n": 358,
+          "n_pos": 30,
+          "base_rate": 0.084,
+          "brier": 0.0587,
+          "brier_climo": 0.0768,
+          "bss": 0.236,
           "prob_bias": 0.015,
-          "auc": 0.924
+          "auc": 0.9026
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.669,
-          "mae": 2.531,
-          "rmse": 3.028,
-          "corr": 0.852
+          "n": 358,
+          "bias": 0.668,
+          "mae": 2.55,
+          "rmse": 3.102,
+          "corr": 0.886
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 2.74,
-          "mae": 3.322,
-          "rmse": 4.513,
-          "corr": 0.919
+          "n": 358,
+          "bias": 2.908,
+          "mae": 3.528,
+          "rmse": 4.673,
+          "corr": 0.917
         },
         "wsp_kt": {
-          "n": 292,
-          "bias": 3.212,
-          "mae": 3.329,
-          "rmse": 3.796,
-          "corr": 0.61
+          "n": 340,
+          "bias": 3.141,
+          "mae": 3.241,
+          "rmse": 3.753,
+          "corr": 0.608
         },
         "wdir": {
           "n": 0
@@ -1498,14 +1497,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 32,
-          "n_pos": 8,
-          "base_rate": 0.25,
-          "brier": 0.0971,
-          "brier_climo": 0.1875,
-          "bss": 0.482,
-          "prob_bias": -0.002,
-          "auc": 0.9479
+          "n": 181,
+          "n_pos": 26,
+          "base_rate": 0.144,
+          "brier": 0.0649,
+          "brier_climo": 0.123,
+          "bss": 0.472,
+          "prob_bias": -0.036,
+          "auc": 0.8782
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1520,91 +1519,91 @@
     },
     "KTYS": {
       "GFS MOS (MAV)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -0.385,
-          "mae": 2.12,
-          "rmse": 2.681,
-          "corr": 0.867
+          "n": 358,
+          "bias": -0.578,
+          "mae": 2.288,
+          "rmse": 2.865,
+          "corr": 0.893
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.263,
-          "mae": 1.702,
-          "rmse": 2.113,
-          "corr": 0.968
+          "n": 358,
+          "bias": 0.265,
+          "mae": 1.763,
+          "rmse": 2.208,
+          "corr": 0.965
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 1.881,
-          "mae": 2.835,
-          "rmse": 3.846,
-          "corr": 0.659
+          "n": 358,
+          "bias": 1.696,
+          "mae": 2.696,
+          "rmse": 3.664,
+          "corr": 0.665
         },
         "wdir": {
-          "n": 120,
-          "mae_deg": 26.9
+          "n": 130,
+          "mae_deg": 26.2
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 203,
-          "hits": 176,
-          "misses": 27,
-          "false_alarms": 25,
-          "accuracy": 0.832,
-          "pod": 0.867,
-          "far": 0.124,
-          "csi": 0.772,
-          "freq_bias": 0.99
+          "n": 358,
+          "n_obs": 242,
+          "hits": 197,
+          "misses": 45,
+          "false_alarms": 29,
+          "accuracy": 0.793,
+          "pod": 0.814,
+          "far": 0.128,
+          "csi": 0.727,
+          "freq_bias": 0.934
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 69,
-          "hits": 58,
+          "n": 358,
+          "n_obs": 71,
+          "hits": 60,
           "misses": 11,
-          "false_alarms": 43,
-          "accuracy": 0.826,
-          "pod": 0.841,
-          "far": 0.426,
-          "csi": 0.518,
-          "freq_bias": 1.464
+          "false_alarms": 55,
+          "accuracy": 0.816,
+          "pod": 0.845,
+          "far": 0.478,
+          "csi": 0.476,
+          "freq_bias": 1.62
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 15,
+          "n": 358,
+          "n_obs": 24,
           "hits": 14,
-          "misses": 1,
-          "false_alarms": 31,
-          "accuracy": 0.897,
-          "pod": 0.933,
-          "far": 0.689,
-          "csi": 0.304,
-          "freq_bias": 3.0
+          "misses": 10,
+          "false_alarms": 38,
+          "accuracy": 0.866,
+          "pod": 0.583,
+          "far": 0.731,
+          "csi": 0.226,
+          "freq_bias": 2.167
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 29,
+          "n": 358,
+          "n_obs": 38,
           "hits": 21,
-          "misses": 8,
-          "false_alarms": 23,
-          "accuracy": 0.9,
-          "pod": 0.724,
-          "far": 0.523,
-          "csi": 0.404,
-          "freq_bias": 1.517
+          "misses": 17,
+          "false_alarms": 28,
+          "accuracy": 0.874,
+          "pod": 0.553,
+          "far": 0.571,
+          "csi": 0.318,
+          "freq_bias": 1.289
         },
         "p06_prob": {
-          "n": 24,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0389,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.175,
-          "auc": null
+          "n": 181,
+          "n_pos": 38,
+          "base_rate": 0.21,
+          "brier": 0.0716,
+          "brier_climo": 0.1659,
+          "bss": 0.568,
+          "prob_bias": -0.059,
+          "auc": 0.9799
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1617,82 +1616,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -0.663,
-          "mae": 2.405,
-          "rmse": 2.912,
-          "corr": 0.841
+          "n": 358,
+          "bias": -0.749,
+          "mae": 2.402,
+          "rmse": 2.904,
+          "corr": 0.895
         },
         "dpt_f": {
-          "n": 310,
-          "bias": -0.705,
-          "mae": 2.095,
-          "rmse": 2.62,
-          "corr": 0.955
+          "n": 358,
+          "bias": -0.508,
+          "mae": 2.011,
+          "rmse": 2.527,
+          "corr": 0.956
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 0.561,
-          "mae": 2.097,
-          "rmse": 2.771,
-          "corr": 0.782
+          "n": 358,
+          "bias": 0.422,
+          "mae": 2.176,
+          "rmse": 2.826,
+          "corr": 0.761
         },
         "wdir": {
-          "n": 120,
-          "mae_deg": 28.8
+          "n": 128,
+          "mae_deg": 29.1
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 203,
-          "hits": 149,
-          "misses": 54,
-          "false_alarms": 25,
-          "accuracy": 0.745,
-          "pod": 0.734,
-          "far": 0.144,
-          "csi": 0.654,
-          "freq_bias": 0.857
+          "n": 358,
+          "n_obs": 242,
+          "hits": 176,
+          "misses": 66,
+          "false_alarms": 30,
+          "accuracy": 0.732,
+          "pod": 0.727,
+          "far": 0.146,
+          "csi": 0.647,
+          "freq_bias": 0.851
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 69,
-          "hits": 63,
+          "n": 358,
+          "n_obs": 71,
+          "hits": 65,
           "misses": 6,
-          "false_alarms": 71,
-          "accuracy": 0.752,
-          "pod": 0.913,
-          "far": 0.53,
-          "csi": 0.45,
-          "freq_bias": 1.942
+          "false_alarms": 86,
+          "accuracy": 0.743,
+          "pod": 0.915,
+          "far": 0.57,
+          "csi": 0.414,
+          "freq_bias": 2.127
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 15,
+          "n": 358,
+          "n_obs": 24,
           "hits": 11,
-          "misses": 4,
-          "false_alarms": 23,
-          "accuracy": 0.913,
-          "pod": 0.733,
-          "far": 0.676,
-          "csi": 0.289,
-          "freq_bias": 2.267
+          "misses": 13,
+          "false_alarms": 31,
+          "accuracy": 0.877,
+          "pod": 0.458,
+          "far": 0.738,
+          "csi": 0.2,
+          "freq_bias": 1.75
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 28,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0303,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.118,
-          "auc": null
+          "n": 202,
+          "n_pos": 41,
+          "base_rate": 0.203,
+          "brier": 0.0717,
+          "brier_climo": 0.1618,
+          "bss": 0.557,
+          "prob_bias": -0.079,
+          "auc": 0.9786
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1705,147 +1704,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.744,
-          "mae": 2.224,
-          "rmse": 2.909,
-          "corr": 0.833
+          "n": 358,
+          "bias": 0.634,
+          "mae": 2.31,
+          "rmse": 3.033,
+          "corr": 0.88
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.25,
-          "mae": 2.257,
-          "rmse": 2.819,
-          "corr": 0.96
+          "n": 358,
+          "bias": 0.279,
+          "mae": 2.291,
+          "rmse": 2.859,
+          "corr": 0.955
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 0.529,
-          "mae": 2.303,
-          "rmse": 2.847,
-          "corr": 0.775
+          "n": 358,
+          "bias": 0.408,
+          "mae": 2.19,
+          "rmse": 2.747,
+          "corr": 0.771
         },
         "wdir": {
-          "n": 112,
-          "mae_deg": 23.3
+          "n": 120,
+          "mae_deg": 22.8
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 203,
-          "hits": 161,
-          "misses": 42,
-          "false_alarms": 32,
-          "accuracy": 0.761,
-          "pod": 0.793,
-          "far": 0.166,
-          "csi": 0.685,
-          "freq_bias": 0.951
+          "n": 358,
+          "n_obs": 242,
+          "hits": 184,
+          "misses": 58,
+          "false_alarms": 39,
+          "accuracy": 0.729,
+          "pod": 0.76,
+          "far": 0.175,
+          "csi": 0.655,
+          "freq_bias": 0.921
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 69,
+          "n": 358,
+          "n_obs": 71,
           "hits": 6,
-          "misses": 63,
-          "false_alarms": 1,
-          "accuracy": 0.794,
-          "pod": 0.087,
-          "far": 0.143,
-          "csi": 0.086,
-          "freq_bias": 0.101
+          "misses": 65,
+          "false_alarms": 2,
+          "accuracy": 0.813,
+          "pod": 0.085,
+          "far": 0.25,
+          "csi": 0.082,
+          "freq_bias": 0.113
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 15,
+          "n": 358,
+          "n_obs": 24,
           "hits": 0,
-          "misses": 15,
+          "misses": 24,
           "false_alarms": 0,
-          "accuracy": 0.952,
+          "accuracy": 0.933,
           "pod": 0.0,
           "far": null,
           "csi": 0.0,
           "freq_bias": 0.0
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 29,
+          "n": 358,
+          "n_obs": 38,
           "hits": 1,
-          "misses": 28,
-          "false_alarms": 5,
-          "accuracy": 0.894,
-          "pod": 0.034,
-          "far": 0.833,
-          "csi": 0.029,
-          "freq_bias": 0.207
+          "misses": 37,
+          "false_alarms": 11,
+          "accuracy": 0.866,
+          "pod": 0.026,
+          "far": 0.917,
+          "csi": 0.02,
+          "freq_bias": 0.316
         },
         "p06_prob": {
-          "n": 24,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0396,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.162,
-          "auc": null
+          "n": 181,
+          "n_pos": 38,
+          "base_rate": 0.21,
+          "brier": 0.0718,
+          "brier_climo": 0.1659,
+          "bss": 0.567,
+          "prob_bias": -0.058,
+          "auc": 0.9617
         },
         "cld_bkn_prob": {
-          "n": 310,
-          "n_pos": 203,
-          "base_rate": 0.655,
-          "brier": 0.1557,
-          "brier_climo": 0.226,
-          "bss": 0.311,
-          "prob_bias": -0.053,
-          "auc": 0.8403
+          "n": 358,
+          "n_pos": 242,
+          "base_rate": 0.676,
+          "brier": 0.16,
+          "brier_climo": 0.219,
+          "bss": 0.27,
+          "prob_bias": -0.066,
+          "auc": 0.8259
         },
         "cig_mvfr_prob": {
-          "n": 310,
-          "n_pos": 69,
-          "base_rate": 0.223,
-          "brier": 0.1197,
-          "brier_climo": 0.173,
-          "bss": 0.308,
-          "prob_bias": -0.073,
-          "auc": 0.8957
+          "n": 358,
+          "n_pos": 71,
+          "base_rate": 0.198,
+          "brier": 0.1095,
+          "brier_climo": 0.159,
+          "bss": 0.312,
+          "prob_bias": -0.055,
+          "auc": 0.896
         },
         "vis_mvfr_prob": {
-          "n": 310,
-          "n_pos": 15,
-          "base_rate": 0.048,
-          "brier": 0.0446,
-          "brier_climo": 0.046,
-          "bss": 0.032,
-          "prob_bias": -0.002,
-          "auc": 0.8286
+          "n": 358,
+          "n_pos": 24,
+          "base_rate": 0.067,
+          "brier": 0.0595,
+          "brier_climo": 0.0625,
+          "bss": 0.048,
+          "prob_bias": -0.018,
+          "auc": 0.8444
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.176,
-          "mae": 2.27,
-          "rmse": 2.944,
-          "corr": 0.816
+          "n": 358,
+          "bias": 0.232,
+          "mae": 2.372,
+          "rmse": 3.059,
+          "corr": 0.872
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 1.008,
-          "mae": 2.017,
-          "rmse": 2.703,
-          "corr": 0.954
+          "n": 358,
+          "bias": 0.835,
+          "mae": 2.12,
+          "rmse": 2.842,
+          "corr": 0.946
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 0.145,
-          "mae": 2.139,
-          "rmse": 2.759,
-          "corr": 0.755
+          "n": 358,
+          "bias": 0.095,
+          "mae": 2.128,
+          "rmse": 2.748,
+          "corr": 0.74
         },
         "wdir": {
           "n": 0
@@ -1863,14 +1862,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 24,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0429,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.104,
-          "auc": null
+          "n": 181,
+          "n_pos": 38,
+          "base_rate": 0.21,
+          "brier": 0.1017,
+          "brier_climo": 0.1659,
+          "bss": 0.387,
+          "prob_bias": -0.107,
+          "auc": 0.8255
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1885,91 +1884,91 @@
     },
     "KCSV": {
       "GFS MOS (MAV)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -1.46,
-          "mae": 2.015,
-          "rmse": 2.615,
-          "corr": 0.89
+          "n": 358,
+          "bias": -1.372,
+          "mae": 1.997,
+          "rmse": 2.574,
+          "corr": 0.923
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.207,
-          "mae": 1.981,
-          "rmse": 2.617,
-          "corr": 0.952
+          "n": 358,
+          "bias": 0.24,
+          "mae": 2.084,
+          "rmse": 2.743,
+          "corr": 0.945
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 0.971,
-          "mae": 1.984,
-          "rmse": 2.646,
-          "corr": 0.673
+          "n": 358,
+          "bias": 1.098,
+          "mae": 2.059,
+          "rmse": 2.683,
+          "corr": 0.683
         },
         "wdir": {
-          "n": 123,
-          "mae_deg": 11.7
+          "n": 145,
+          "mae_deg": 11.9
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 177,
-          "hits": 157,
-          "misses": 20,
+          "n": 358,
+          "n_obs": 207,
+          "hits": 178,
+          "misses": 29,
           "false_alarms": 37,
           "accuracy": 0.816,
-          "pod": 0.887,
-          "far": 0.191,
-          "csi": 0.734,
-          "freq_bias": 1.096
+          "pod": 0.86,
+          "far": 0.172,
+          "csi": 0.73,
+          "freq_bias": 1.039
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 156,
-          "hits": 138,
-          "misses": 18,
-          "false_alarms": 5,
-          "accuracy": 0.926,
-          "pod": 0.885,
-          "far": 0.035,
-          "csi": 0.857,
-          "freq_bias": 0.917
+          "n": 358,
+          "n_obs": 176,
+          "hits": 149,
+          "misses": 27,
+          "false_alarms": 11,
+          "accuracy": 0.894,
+          "pod": 0.847,
+          "far": 0.069,
+          "csi": 0.797,
+          "freq_bias": 0.909
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 6,
-          "misses": 17,
-          "false_alarms": 30,
-          "accuracy": 0.848,
-          "pod": 0.261,
-          "far": 0.833,
-          "csi": 0.113,
-          "freq_bias": 1.565
+          "n": 358,
+          "n_obs": 41,
+          "hits": 13,
+          "misses": 28,
+          "false_alarms": 31,
+          "accuracy": 0.835,
+          "pod": 0.317,
+          "far": 0.705,
+          "csi": 0.181,
+          "freq_bias": 1.073
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 29,
-          "hits": 7,
-          "misses": 22,
+          "n": 358,
+          "n_obs": 47,
+          "hits": 13,
+          "misses": 34,
           "false_alarms": 27,
-          "accuracy": 0.842,
-          "pod": 0.241,
-          "far": 0.794,
-          "csi": 0.125,
-          "freq_bias": 1.172
+          "accuracy": 0.83,
+          "pod": 0.277,
+          "far": 0.675,
+          "csi": 0.176,
+          "freq_bias": 0.851
         },
         "p06_prob": {
-          "n": 131,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0227,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.077,
-          "auc": null
+          "n": 181,
+          "n_pos": 10,
+          "base_rate": 0.055,
+          "brier": 0.0411,
+          "brier_climo": 0.0522,
+          "bss": 0.213,
+          "prob_bias": 0.08,
+          "auc": 0.9807
         },
         "cld_bkn_prob": {
           "n": 0
@@ -1982,82 +1981,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -1.302,
-          "mae": 2.564,
-          "rmse": 3.138,
-          "corr": 0.84
+          "n": 358,
+          "bias": -1.413,
+          "mae": 2.654,
+          "rmse": 3.263,
+          "corr": 0.872
         },
         "dpt_f": {
-          "n": 310,
-          "bias": -0.128,
-          "mae": 2.25,
-          "rmse": 2.848,
-          "corr": 0.941
+          "n": 358,
+          "bias": -0.017,
+          "mae": 2.374,
+          "rmse": 2.99,
+          "corr": 0.933
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": -0.374,
-          "mae": 2.097,
-          "rmse": 2.7,
-          "corr": 0.603
+          "n": 358,
+          "bias": -0.19,
+          "mae": 2.078,
+          "rmse": 2.656,
+          "corr": 0.622
         },
         "wdir": {
-          "n": 109,
-          "mae_deg": 10.1
+          "n": 131,
+          "mae_deg": 10.2
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 177,
-          "hits": 138,
-          "misses": 39,
-          "false_alarms": 22,
-          "accuracy": 0.803,
-          "pod": 0.78,
-          "far": 0.138,
-          "csi": 0.693,
-          "freq_bias": 0.904
+          "n": 358,
+          "n_obs": 207,
+          "hits": 160,
+          "misses": 47,
+          "false_alarms": 31,
+          "accuracy": 0.782,
+          "pod": 0.773,
+          "far": 0.162,
+          "csi": 0.672,
+          "freq_bias": 0.923
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 156,
-          "hits": 150,
-          "misses": 6,
-          "false_alarms": 15,
-          "accuracy": 0.932,
-          "pod": 0.962,
-          "far": 0.091,
-          "csi": 0.877,
-          "freq_bias": 1.058
+          "n": 358,
+          "n_obs": 176,
+          "hits": 166,
+          "misses": 10,
+          "false_alarms": 22,
+          "accuracy": 0.911,
+          "pod": 0.943,
+          "far": 0.117,
+          "csi": 0.838,
+          "freq_bias": 1.068
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 7,
-          "misses": 16,
-          "false_alarms": 26,
-          "accuracy": 0.865,
-          "pod": 0.304,
-          "far": 0.788,
-          "csi": 0.143,
-          "freq_bias": 1.435
+          "n": 358,
+          "n_obs": 41,
+          "hits": 15,
+          "misses": 26,
+          "false_alarms": 27,
+          "accuracy": 0.852,
+          "pod": 0.366,
+          "far": 0.643,
+          "csi": 0.221,
+          "freq_bias": 1.024
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 150,
-          "n_pos": 1,
-          "base_rate": 0.007,
-          "brier": 0.0284,
-          "brier_climo": 0.0066,
-          "bss": -3.286,
-          "prob_bias": 0.066,
-          "auc": 1.0
+          "n": 202,
+          "n_pos": 12,
+          "base_rate": 0.059,
+          "brier": 0.0433,
+          "brier_climo": 0.0559,
+          "bss": 0.225,
+          "prob_bias": 0.073,
+          "auc": 0.9901
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2070,147 +2069,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": 0.198,
-          "mae": 1.713,
-          "rmse": 2.3,
-          "corr": 0.861
+          "n": 358,
+          "bias": 0.064,
+          "mae": 1.718,
+          "rmse": 2.339,
+          "corr": 0.899
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 0.888,
-          "mae": 3.025,
-          "rmse": 3.679,
-          "corr": 0.926
+          "n": 358,
+          "bias": 1.053,
+          "mae": 3.288,
+          "rmse": 4.014,
+          "corr": 0.9
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": -0.223,
-          "mae": 1.571,
-          "rmse": 2.052,
-          "corr": 0.753
+          "n": 358,
+          "bias": -0.226,
+          "mae": 1.612,
+          "rmse": 2.141,
+          "corr": 0.735
         },
         "wdir": {
-          "n": 122,
-          "mae_deg": 11.0
+          "n": 139,
+          "mae_deg": 10.9
         },
         "cld_bkn_cat": {
-          "n": 310,
-          "n_obs": 177,
-          "hits": 122,
-          "misses": 55,
+          "n": 358,
+          "n_obs": 207,
+          "hits": 143,
+          "misses": 64,
           "false_alarms": 7,
-          "accuracy": 0.8,
-          "pod": 0.689,
-          "far": 0.054,
-          "csi": 0.663,
-          "freq_bias": 0.729
+          "accuracy": 0.802,
+          "pod": 0.691,
+          "far": 0.047,
+          "csi": 0.668,
+          "freq_bias": 0.725
         },
         "cig_mvfr_cat": {
-          "n": 310,
-          "n_obs": 156,
-          "hits": 96,
-          "misses": 60,
-          "false_alarms": 1,
-          "accuracy": 0.803,
-          "pod": 0.615,
-          "far": 0.01,
-          "csi": 0.611,
-          "freq_bias": 0.622
+          "n": 358,
+          "n_obs": 176,
+          "hits": 106,
+          "misses": 70,
+          "false_alarms": 4,
+          "accuracy": 0.793,
+          "pod": 0.602,
+          "far": 0.036,
+          "csi": 0.589,
+          "freq_bias": 0.625
         },
         "vis_mvfr_cat": {
-          "n": 310,
-          "n_obs": 23,
-          "hits": 1,
-          "misses": 22,
+          "n": 358,
+          "n_obs": 41,
+          "hits": 5,
+          "misses": 36,
           "false_alarms": 2,
-          "accuracy": 0.923,
-          "pod": 0.043,
-          "far": 0.667,
-          "csi": 0.04,
-          "freq_bias": 0.13
+          "accuracy": 0.894,
+          "pod": 0.122,
+          "far": 0.286,
+          "csi": 0.116,
+          "freq_bias": 0.171
         },
         "obv_cat": {
-          "n": 310,
-          "n_obs": 29,
-          "hits": 5,
-          "misses": 24,
-          "false_alarms": 10,
-          "accuracy": 0.89,
-          "pod": 0.172,
-          "far": 0.667,
-          "csi": 0.128,
-          "freq_bias": 0.517
+          "n": 358,
+          "n_obs": 47,
+          "hits": 11,
+          "misses": 36,
+          "false_alarms": 12,
+          "accuracy": 0.866,
+          "pod": 0.234,
+          "far": 0.522,
+          "csi": 0.186,
+          "freq_bias": 0.489
         },
         "p06_prob": {
-          "n": 131,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0602,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.109,
-          "auc": null
+          "n": 181,
+          "n_pos": 10,
+          "base_rate": 0.055,
+          "brier": 0.0641,
+          "brier_climo": 0.0522,
+          "bss": -0.228,
+          "prob_bias": 0.106,
+          "auc": 0.986
         },
         "cld_bkn_prob": {
-          "n": 310,
-          "n_pos": 177,
-          "base_rate": 0.571,
-          "brier": 0.1333,
-          "brier_climo": 0.245,
-          "bss": 0.456,
-          "prob_bias": -0.136,
-          "auc": 0.924
+          "n": 358,
+          "n_pos": 207,
+          "base_rate": 0.578,
+          "brier": 0.1308,
+          "brier_climo": 0.2439,
+          "bss": 0.464,
+          "prob_bias": -0.129,
+          "auc": 0.9283
         },
         "cig_mvfr_prob": {
-          "n": 310,
-          "n_pos": 156,
-          "base_rate": 0.503,
-          "brier": 0.1248,
-          "brier_climo": 0.25,
-          "bss": 0.501,
-          "prob_bias": -0.184,
-          "auc": 0.9804
+          "n": 358,
+          "n_pos": 176,
+          "base_rate": 0.492,
+          "brier": 0.1252,
+          "brier_climo": 0.2499,
+          "bss": 0.499,
+          "prob_bias": -0.176,
+          "auc": 0.9739
         },
         "vis_mvfr_prob": {
-          "n": 310,
-          "n_pos": 23,
-          "base_rate": 0.074,
-          "brier": 0.0686,
-          "brier_climo": 0.0687,
-          "bss": 0.001,
-          "prob_bias": -0.008,
-          "auc": 0.6932
+          "n": 358,
+          "n_pos": 41,
+          "base_rate": 0.115,
+          "brier": 0.0899,
+          "brier_climo": 0.1014,
+          "bss": 0.114,
+          "prob_bias": -0.038,
+          "auc": 0.768
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 310,
+        "n_rows": 358,
         "n_cycles": 21,
-        "n_valid_hours": 46,
+        "n_valid_hours": 53,
         "tmp_f": {
-          "n": 310,
-          "bias": -0.65,
-          "mae": 1.738,
-          "rmse": 2.415,
-          "corr": 0.864
+          "n": 358,
+          "bias": -0.81,
+          "mae": 1.838,
+          "rmse": 2.507,
+          "corr": 0.903
         },
         "dpt_f": {
-          "n": 310,
-          "bias": 3.604,
-          "mae": 3.848,
-          "rmse": 4.861,
-          "corr": 0.934
+          "n": 358,
+          "bias": 3.715,
+          "mae": 4.017,
+          "rmse": 5.163,
+          "corr": 0.912
         },
         "wsp_kt": {
-          "n": 310,
-          "bias": 2.31,
-          "mae": 2.639,
-          "rmse": 3.325,
-          "corr": 0.678
+          "n": 358,
+          "bias": 2.344,
+          "mae": 2.746,
+          "rmse": 3.413,
+          "corr": 0.657
         },
         "wdir": {
           "n": 0
@@ -2228,14 +2227,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 131,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0523,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.102,
-          "auc": null
+          "n": 181,
+          "n_pos": 10,
+          "base_rate": 0.055,
+          "brier": 0.0563,
+          "brier_climo": 0.0522,
+          "bss": -0.078,
+          "prob_bias": 0.091,
+          "auc": 0.9874
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2250,91 +2249,91 @@
     },
     "KPAH": {
       "GFS MOS (MAV)": {
-        "n_rows": 256,
+        "n_rows": 295,
         "n_cycles": 18,
-        "n_valid_hours": 40,
+        "n_valid_hours": 45,
         "tmp_f": {
-          "n": 256,
-          "bias": -0.268,
-          "mae": 2.199,
+          "n": 295,
+          "bias": -0.163,
+          "mae": 2.224,
           "rmse": 2.867,
-          "corr": 0.894
+          "corr": 0.912
         },
         "dpt_f": {
-          "n": 256,
-          "bias": -1.295,
-          "mae": 2.261,
-          "rmse": 2.88,
-          "corr": 0.921
+          "n": 295,
+          "bias": -1.424,
+          "mae": 2.305,
+          "rmse": 2.935,
+          "corr": 0.924
         },
         "wsp_kt": {
-          "n": 256,
-          "bias": 1.422,
-          "mae": 2.07,
-          "rmse": 2.619,
-          "corr": 0.759
+          "n": 295,
+          "bias": 1.651,
+          "mae": 2.22,
+          "rmse": 2.946,
+          "corr": 0.755
         },
         "wdir": {
-          "n": 91,
-          "mae_deg": 31.5
+          "n": 112,
+          "mae_deg": 28.5
         },
         "cld_bkn_cat": {
-          "n": 256,
-          "n_obs": 64,
-          "hits": 64,
-          "misses": 0,
-          "false_alarms": 55,
-          "accuracy": 0.785,
-          "pod": 1.0,
-          "far": 0.462,
-          "csi": 0.538,
-          "freq_bias": 1.859
+          "n": 295,
+          "n_obs": 109,
+          "hits": 97,
+          "misses": 12,
+          "false_alarms": 49,
+          "accuracy": 0.793,
+          "pod": 0.89,
+          "far": 0.336,
+          "csi": 0.614,
+          "freq_bias": 1.339
         },
         "cig_mvfr_cat": {
-          "n": 256,
-          "n_obs": 39,
-          "hits": 25,
-          "misses": 14,
+          "n": 295,
+          "n_obs": 70,
+          "hits": 41,
+          "misses": 29,
           "false_alarms": 26,
-          "accuracy": 0.844,
-          "pod": 0.641,
-          "far": 0.51,
-          "csi": 0.385,
-          "freq_bias": 1.308
+          "accuracy": 0.814,
+          "pod": 0.586,
+          "far": 0.388,
+          "csi": 0.427,
+          "freq_bias": 0.957
         },
         "vis_mvfr_cat": {
-          "n": 256,
-          "n_obs": 54,
-          "hits": 19,
-          "misses": 35,
-          "false_alarms": 9,
-          "accuracy": 0.828,
-          "pod": 0.352,
-          "far": 0.321,
-          "csi": 0.302,
-          "freq_bias": 0.519
+          "n": 295,
+          "n_obs": 70,
+          "hits": 26,
+          "misses": 44,
+          "false_alarms": 17,
+          "accuracy": 0.793,
+          "pod": 0.371,
+          "far": 0.395,
+          "csi": 0.299,
+          "freq_bias": 0.614
         },
         "obv_cat": {
-          "n": 256,
-          "n_obs": 63,
-          "hits": 13,
-          "misses": 50,
-          "false_alarms": 5,
-          "accuracy": 0.785,
-          "pod": 0.206,
-          "far": 0.278,
-          "csi": 0.191,
-          "freq_bias": 0.286
+          "n": 295,
+          "n_obs": 79,
+          "hits": 19,
+          "misses": 60,
+          "false_alarms": 12,
+          "accuracy": 0.756,
+          "pod": 0.241,
+          "far": 0.387,
+          "csi": 0.209,
+          "freq_bias": 0.392
         },
         "p06_prob": {
-          "n": 16,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0014,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.032,
-          "auc": null
+          "n": 148,
+          "n_pos": 26,
+          "base_rate": 0.176,
+          "brier": 0.0328,
+          "brier_climo": 0.1448,
+          "bss": 0.773,
+          "prob_bias": -0.029,
+          "auc": 0.9964
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2347,82 +2346,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 256,
+        "n_rows": 295,
         "n_cycles": 18,
-        "n_valid_hours": 40,
+        "n_valid_hours": 45,
         "tmp_f": {
-          "n": 256,
-          "bias": -1.128,
-          "mae": 2.106,
-          "rmse": 2.587,
-          "corr": 0.93
+          "n": 295,
+          "bias": -1.017,
+          "mae": 2.027,
+          "rmse": 2.508,
+          "corr": 0.943
         },
         "dpt_f": {
-          "n": 256,
-          "bias": 0.377,
-          "mae": 2.589,
-          "rmse": 3.293,
-          "corr": 0.866
+          "n": 295,
+          "bias": 0.281,
+          "mae": 2.424,
+          "rmse": 3.153,
+          "corr": 0.88
         },
         "wsp_kt": {
-          "n": 256,
-          "bias": -0.977,
-          "mae": 2.109,
-          "rmse": 2.801,
-          "corr": 0.652
+          "n": 295,
+          "bias": -0.769,
+          "mae": 2.024,
+          "rmse": 2.704,
+          "corr": 0.682
         },
         "wdir": {
-          "n": 74,
-          "mae_deg": 20.3
+          "n": 93,
+          "mae_deg": 19.9
         },
         "cld_bkn_cat": {
-          "n": 256,
-          "n_obs": 64,
-          "hits": 48,
-          "misses": 16,
-          "false_alarms": 43,
-          "accuracy": 0.77,
-          "pod": 0.75,
-          "far": 0.473,
-          "csi": 0.449,
-          "freq_bias": 1.422
+          "n": 295,
+          "n_obs": 109,
+          "hits": 77,
+          "misses": 32,
+          "false_alarms": 41,
+          "accuracy": 0.753,
+          "pod": 0.706,
+          "far": 0.347,
+          "csi": 0.513,
+          "freq_bias": 1.083
         },
         "cig_mvfr_cat": {
-          "n": 256,
-          "n_obs": 39,
-          "hits": 26,
-          "misses": 13,
-          "false_alarms": 52,
-          "accuracy": 0.746,
-          "pod": 0.667,
-          "far": 0.667,
-          "csi": 0.286,
-          "freq_bias": 2.0
+          "n": 295,
+          "n_obs": 70,
+          "hits": 46,
+          "misses": 24,
+          "false_alarms": 50,
+          "accuracy": 0.749,
+          "pod": 0.657,
+          "far": 0.521,
+          "csi": 0.383,
+          "freq_bias": 1.371
         },
         "vis_mvfr_cat": {
-          "n": 256,
-          "n_obs": 54,
-          "hits": 23,
-          "misses": 31,
-          "false_alarms": 12,
-          "accuracy": 0.832,
-          "pod": 0.426,
-          "far": 0.343,
-          "csi": 0.348,
-          "freq_bias": 0.648
+          "n": 295,
+          "n_obs": 70,
+          "hits": 29,
+          "misses": 41,
+          "false_alarms": 19,
+          "accuracy": 0.797,
+          "pod": 0.414,
+          "far": 0.396,
+          "csi": 0.326,
+          "freq_bias": 0.686
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 17,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.0,
-          "auc": null
+          "n": 166,
+          "n_pos": 27,
+          "base_rate": 0.163,
+          "brier": 0.0411,
+          "brier_climo": 0.1362,
+          "bss": 0.698,
+          "prob_bias": -0.055,
+          "auc": 0.9907
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2435,147 +2434,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 256,
+        "n_rows": 295,
         "n_cycles": 18,
-        "n_valid_hours": 40,
+        "n_valid_hours": 45,
         "tmp_f": {
-          "n": 256,
-          "bias": -0.292,
-          "mae": 2.379,
-          "rmse": 2.975,
-          "corr": 0.886
+          "n": 295,
+          "bias": -0.214,
+          "mae": 2.369,
+          "rmse": 2.956,
+          "corr": 0.907
         },
         "dpt_f": {
-          "n": 256,
-          "bias": 0.553,
-          "mae": 2.884,
-          "rmse": 3.531,
-          "corr": 0.879
+          "n": 295,
+          "bias": 0.444,
+          "mae": 2.749,
+          "rmse": 3.403,
+          "corr": 0.891
         },
         "wsp_kt": {
-          "n": 256,
-          "bias": -0.344,
-          "mae": 1.711,
-          "rmse": 2.231,
-          "corr": 0.668
+          "n": 295,
+          "bias": -0.254,
+          "mae": 1.637,
+          "rmse": 2.156,
+          "corr": 0.7
         },
         "wdir": {
-          "n": 72,
-          "mae_deg": 27.8
+          "n": 90,
+          "mae_deg": 24.4
         },
         "cld_bkn_cat": {
-          "n": 256,
-          "n_obs": 64,
-          "hits": 38,
-          "misses": 26,
-          "false_alarms": 37,
-          "accuracy": 0.754,
-          "pod": 0.594,
-          "far": 0.493,
-          "csi": 0.376,
-          "freq_bias": 1.172
+          "n": 295,
+          "n_obs": 109,
+          "hits": 63,
+          "misses": 46,
+          "false_alarms": 36,
+          "accuracy": 0.722,
+          "pod": 0.578,
+          "far": 0.364,
+          "csi": 0.434,
+          "freq_bias": 0.908
         },
         "cig_mvfr_cat": {
-          "n": 256,
-          "n_obs": 39,
-          "hits": 14,
-          "misses": 25,
+          "n": 295,
+          "n_obs": 70,
+          "hits": 31,
+          "misses": 39,
           "false_alarms": 19,
-          "accuracy": 0.828,
-          "pod": 0.359,
-          "far": 0.576,
-          "csi": 0.241,
-          "freq_bias": 0.846
+          "accuracy": 0.803,
+          "pod": 0.443,
+          "far": 0.38,
+          "csi": 0.348,
+          "freq_bias": 0.714
         },
         "vis_mvfr_cat": {
-          "n": 256,
-          "n_obs": 54,
-          "hits": 1,
-          "misses": 53,
+          "n": 295,
+          "n_obs": 70,
+          "hits": 3,
+          "misses": 67,
           "false_alarms": 0,
-          "accuracy": 0.793,
-          "pod": 0.019,
+          "accuracy": 0.773,
+          "pod": 0.043,
           "far": 0.0,
-          "csi": 0.019,
-          "freq_bias": 0.019
+          "csi": 0.043,
+          "freq_bias": 0.043
         },
         "obv_cat": {
-          "n": 256,
-          "n_obs": 63,
-          "hits": 27,
-          "misses": 36,
-          "false_alarms": 2,
-          "accuracy": 0.852,
-          "pod": 0.429,
-          "far": 0.069,
-          "csi": 0.415,
-          "freq_bias": 0.46
+          "n": 295,
+          "n_obs": 79,
+          "hits": 35,
+          "misses": 44,
+          "false_alarms": 5,
+          "accuracy": 0.834,
+          "pod": 0.443,
+          "far": 0.125,
+          "csi": 0.417,
+          "freq_bias": 0.506
         },
         "p06_prob": {
-          "n": 16,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.008,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.039,
-          "auc": null
+          "n": 148,
+          "n_pos": 26,
+          "base_rate": 0.176,
+          "brier": 0.0311,
+          "brier_climo": 0.1448,
+          "bss": 0.785,
+          "prob_bias": -0.034,
+          "auc": 0.9943
         },
         "cld_bkn_prob": {
-          "n": 256,
-          "n_pos": 64,
-          "base_rate": 0.25,
-          "brier": 0.1367,
-          "brier_climo": 0.1875,
-          "bss": 0.271,
-          "prob_bias": 0.123,
-          "auc": 0.8786
+          "n": 295,
+          "n_pos": 109,
+          "base_rate": 0.369,
+          "brier": 0.1501,
+          "brier_climo": 0.233,
+          "bss": 0.356,
+          "prob_bias": 0.04,
+          "auc": 0.8551
         },
         "cig_mvfr_prob": {
-          "n": 256,
-          "n_pos": 39,
-          "base_rate": 0.152,
-          "brier": 0.1141,
-          "brier_climo": 0.1291,
-          "bss": 0.116,
-          "prob_bias": 0.045,
-          "auc": 0.8243
+          "n": 295,
+          "n_pos": 70,
+          "base_rate": 0.237,
+          "brier": 0.1318,
+          "brier_climo": 0.181,
+          "bss": 0.272,
+          "prob_bias": -0.014,
+          "auc": 0.849
         },
         "vis_mvfr_prob": {
-          "n": 256,
-          "n_pos": 54,
-          "base_rate": 0.211,
-          "brier": 0.149,
-          "brier_climo": 0.1664,
-          "bss": 0.105,
-          "prob_bias": -0.119,
-          "auc": 0.8662
+          "n": 295,
+          "n_pos": 70,
+          "base_rate": 0.237,
+          "brier": 0.1575,
+          "brier_climo": 0.181,
+          "bss": 0.13,
+          "prob_bias": -0.129,
+          "auc": 0.8712
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 256,
+        "n_rows": 295,
         "n_cycles": 18,
-        "n_valid_hours": 40,
+        "n_valid_hours": 45,
         "tmp_f": {
-          "n": 256,
+          "n": 295,
           "bias": -0.671,
-          "mae": 2.845,
-          "rmse": 3.556,
-          "corr": 0.847
+          "mae": 2.942,
+          "rmse": 3.658,
+          "corr": 0.873
         },
         "dpt_f": {
-          "n": 256,
-          "bias": 3.443,
-          "mae": 3.918,
-          "rmse": 4.85,
-          "corr": 0.879
+          "n": 295,
+          "bias": 3.288,
+          "mae": 3.763,
+          "rmse": 4.685,
+          "corr": 0.891
         },
         "wsp_kt": {
-          "n": 256,
-          "bias": 2.883,
-          "mae": 3.453,
-          "rmse": 4.287,
-          "corr": 0.583
+          "n": 295,
+          "bias": 2.885,
+          "mae": 3.4,
+          "rmse": 4.253,
+          "corr": 0.624
         },
         "wdir": {
           "n": 0
@@ -2593,14 +2592,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 16,
-          "n_pos": 0,
-          "base_rate": 0.0,
-          "brier": 0.0,
-          "brier_climo": 0.0,
-          "bss": null,
-          "prob_bias": 0.0,
-          "auc": null
+          "n": 148,
+          "n_pos": 26,
+          "base_rate": 0.176,
+          "brier": 0.0454,
+          "brier_climo": 0.1448,
+          "bss": 0.687,
+          "prob_bias": -0.069,
+          "auc": 0.9423
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2617,91 +2616,91 @@
   "by_lead": {
     "f006-f024": {
       "GFS MOS (MAV)": {
-        "n_rows": 483,
+        "n_rows": 543,
         "n_cycles": 21,
-        "n_valid_hours": 178,
+        "n_valid_hours": 204,
         "tmp_f": {
-          "n": 483,
-          "bias": -0.393,
-          "mae": 1.939,
-          "rmse": 2.537,
-          "corr": 0.917
+          "n": 543,
+          "bias": -0.459,
+          "mae": 1.987,
+          "rmse": 2.585,
+          "corr": 0.932
         },
         "dpt_f": {
-          "n": 483,
-          "bias": 0.172,
-          "mae": 1.887,
-          "rmse": 2.44,
-          "corr": 0.962
+          "n": 543,
+          "bias": 0.068,
+          "mae": 1.924,
+          "rmse": 2.5,
+          "corr": 0.964
         },
         "wsp_kt": {
-          "n": 474,
-          "bias": 0.979,
-          "mae": 1.937,
-          "rmse": 2.553,
-          "corr": 0.799
+          "n": 534,
+          "bias": 0.919,
+          "mae": 1.878,
+          "rmse": 2.492,
+          "corr": 0.813
         },
         "wdir": {
-          "n": 169,
-          "mae_deg": 16.9
+          "n": 190,
+          "mae_deg": 16.3
         },
         "cld_bkn_cat": {
-          "n": 483,
-          "n_obs": 219,
-          "hits": 195,
-          "misses": 24,
-          "false_alarms": 51,
-          "accuracy": 0.845,
-          "pod": 0.89,
-          "far": 0.207,
-          "csi": 0.722,
-          "freq_bias": 1.123
+          "n": 543,
+          "n_obs": 265,
+          "hits": 228,
+          "misses": 37,
+          "false_alarms": 49,
+          "accuracy": 0.842,
+          "pod": 0.86,
+          "far": 0.177,
+          "csi": 0.726,
+          "freq_bias": 1.045
         },
         "cig_mvfr_cat": {
-          "n": 483,
-          "n_obs": 108,
-          "hits": 86,
-          "misses": 22,
-          "false_alarms": 35,
-          "accuracy": 0.882,
-          "pod": 0.796,
-          "far": 0.289,
-          "csi": 0.601,
-          "freq_bias": 1.12
+          "n": 543,
+          "n_obs": 132,
+          "hits": 100,
+          "misses": 32,
+          "false_alarms": 39,
+          "accuracy": 0.869,
+          "pod": 0.758,
+          "far": 0.281,
+          "csi": 0.585,
+          "freq_bias": 1.053
         },
         "vis_mvfr_cat": {
-          "n": 483,
-          "n_obs": 36,
-          "hits": 13,
-          "misses": 23,
-          "false_alarms": 30,
-          "accuracy": 0.89,
-          "pod": 0.361,
-          "far": 0.698,
-          "csi": 0.197,
-          "freq_bias": 1.194
+          "n": 543,
+          "n_obs": 53,
+          "hits": 18,
+          "misses": 35,
+          "false_alarms": 33,
+          "accuracy": 0.875,
+          "pod": 0.34,
+          "far": 0.647,
+          "csi": 0.209,
+          "freq_bias": 0.962
         },
         "obv_cat": {
-          "n": 483,
-          "n_obs": 52,
-          "hits": 14,
-          "misses": 38,
-          "false_alarms": 26,
-          "accuracy": 0.867,
-          "pod": 0.269,
-          "far": 0.65,
-          "csi": 0.179,
-          "freq_bias": 0.769
+          "n": 543,
+          "n_obs": 72,
+          "hits": 19,
+          "misses": 53,
+          "false_alarms": 28,
+          "accuracy": 0.851,
+          "pod": 0.264,
+          "far": 0.596,
+          "csi": 0.19,
+          "freq_bias": 0.653
         },
         "p06_prob": {
-          "n": 68,
-          "n_pos": 1,
-          "base_rate": 0.015,
-          "brier": 0.0112,
-          "brier_climo": 0.0145,
-          "bss": 0.228,
-          "prob_bias": 0.045,
-          "auc": 1.0
+          "n": 231,
+          "n_pos": 23,
+          "base_rate": 0.1,
+          "brier": 0.0239,
+          "brier_climo": 0.0897,
+          "bss": 0.734,
+          "prob_bias": -0.005,
+          "auc": 0.991
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2714,82 +2713,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 483,
+        "n_rows": 543,
         "n_cycles": 21,
-        "n_valid_hours": 178,
+        "n_valid_hours": 204,
         "tmp_f": {
-          "n": 483,
-          "bias": -1.035,
-          "mae": 2.222,
-          "rmse": 2.726,
-          "corr": 0.917
+          "n": 543,
+          "bias": -1.0,
+          "mae": 2.204,
+          "rmse": 2.714,
+          "corr": 0.934
         },
         "dpt_f": {
-          "n": 483,
-          "bias": 0.067,
-          "mae": 2.127,
-          "rmse": 2.681,
-          "corr": 0.954
+          "n": 543,
+          "bias": 0.114,
+          "mae": 2.11,
+          "rmse": 2.666,
+          "corr": 0.959
         },
         "wsp_kt": {
-          "n": 474,
-          "bias": -0.259,
-          "mae": 1.694,
-          "rmse": 2.414,
-          "corr": 0.794
+          "n": 534,
+          "bias": -0.273,
+          "mae": 1.674,
+          "rmse": 2.393,
+          "corr": 0.805
         },
         "wdir": {
-          "n": 162,
-          "mae_deg": 17.4
+          "n": 181,
+          "mae_deg": 16.5
         },
         "cld_bkn_cat": {
-          "n": 483,
-          "n_obs": 219,
-          "hits": 166,
-          "misses": 53,
-          "false_alarms": 64,
-          "accuracy": 0.758,
-          "pod": 0.758,
-          "far": 0.278,
-          "csi": 0.587,
-          "freq_bias": 1.05
+          "n": 543,
+          "n_obs": 265,
+          "hits": 202,
+          "misses": 63,
+          "false_alarms": 73,
+          "accuracy": 0.75,
+          "pod": 0.762,
+          "far": 0.265,
+          "csi": 0.598,
+          "freq_bias": 1.038
         },
         "cig_mvfr_cat": {
-          "n": 483,
-          "n_obs": 108,
-          "hits": 102,
-          "misses": 6,
-          "false_alarms": 73,
-          "accuracy": 0.836,
-          "pod": 0.944,
-          "far": 0.417,
-          "csi": 0.564,
-          "freq_bias": 1.62
+          "n": 543,
+          "n_obs": 132,
+          "hits": 122,
+          "misses": 10,
+          "false_alarms": 75,
+          "accuracy": 0.843,
+          "pod": 0.924,
+          "far": 0.381,
+          "csi": 0.589,
+          "freq_bias": 1.492
         },
         "vis_mvfr_cat": {
-          "n": 483,
-          "n_obs": 36,
-          "hits": 16,
-          "misses": 20,
-          "false_alarms": 22,
-          "accuracy": 0.913,
-          "pod": 0.444,
-          "far": 0.579,
-          "csi": 0.276,
-          "freq_bias": 1.056
+          "n": 543,
+          "n_obs": 53,
+          "hits": 24,
+          "misses": 29,
+          "false_alarms": 25,
+          "accuracy": 0.901,
+          "pod": 0.453,
+          "far": 0.51,
+          "csi": 0.308,
+          "freq_bias": 0.925
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 97,
-          "n_pos": 3,
-          "base_rate": 0.031,
-          "brier": 0.0302,
-          "brier_climo": 0.03,
-          "bss": -0.007,
-          "prob_bias": 0.067,
-          "auc": 0.9894
+          "n": 312,
+          "n_pos": 32,
+          "base_rate": 0.103,
+          "brier": 0.0323,
+          "brier_climo": 0.092,
+          "bss": 0.649,
+          "prob_bias": -0.005,
+          "auc": 0.9724
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2802,147 +2801,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 483,
+        "n_rows": 543,
         "n_cycles": 21,
-        "n_valid_hours": 178,
+        "n_valid_hours": 204,
         "tmp_f": {
-          "n": 483,
-          "bias": 0.203,
-          "mae": 1.97,
-          "rmse": 2.506,
-          "corr": 0.917
+          "n": 543,
+          "bias": 0.173,
+          "mae": 1.996,
+          "rmse": 2.58,
+          "corr": 0.933
         },
         "dpt_f": {
-          "n": 483,
-          "bias": 0.607,
-          "mae": 2.733,
-          "rmse": 3.433,
-          "corr": 0.942
+          "n": 543,
+          "bias": 0.558,
+          "mae": 2.783,
+          "rmse": 3.491,
+          "corr": 0.944
         },
         "wsp_kt": {
-          "n": 474,
-          "bias": -0.23,
-          "mae": 1.719,
-          "rmse": 2.193,
-          "corr": 0.816
+          "n": 534,
+          "bias": -0.3,
+          "mae": 1.704,
+          "rmse": 2.21,
+          "corr": 0.821
         },
         "wdir": {
-          "n": 155,
-          "mae_deg": 15.3
+          "n": 170,
+          "mae_deg": 14.9
         },
         "cld_bkn_cat": {
-          "n": 483,
-          "n_obs": 219,
-          "hits": 151,
-          "misses": 68,
-          "false_alarms": 36,
-          "accuracy": 0.785,
-          "pod": 0.689,
-          "far": 0.193,
-          "csi": 0.592,
-          "freq_bias": 0.854
+          "n": 543,
+          "n_obs": 265,
+          "hits": 182,
+          "misses": 83,
+          "false_alarms": 39,
+          "accuracy": 0.775,
+          "pod": 0.687,
+          "far": 0.176,
+          "csi": 0.599,
+          "freq_bias": 0.834
         },
         "cig_mvfr_cat": {
-          "n": 483,
-          "n_obs": 108,
-          "hits": 45,
-          "misses": 63,
-          "false_alarms": 11,
-          "accuracy": 0.847,
+          "n": 543,
+          "n_obs": 132,
+          "hits": 55,
+          "misses": 77,
+          "false_alarms": 12,
+          "accuracy": 0.836,
           "pod": 0.417,
-          "far": 0.196,
-          "csi": 0.378,
-          "freq_bias": 0.519
+          "far": 0.179,
+          "csi": 0.382,
+          "freq_bias": 0.508
         },
         "vis_mvfr_cat": {
-          "n": 483,
-          "n_obs": 36,
-          "hits": 1,
-          "misses": 35,
+          "n": 543,
+          "n_obs": 53,
+          "hits": 3,
+          "misses": 50,
           "false_alarms": 0,
-          "accuracy": 0.928,
-          "pod": 0.028,
+          "accuracy": 0.908,
+          "pod": 0.057,
           "far": 0.0,
-          "csi": 0.028,
-          "freq_bias": 0.028
+          "csi": 0.057,
+          "freq_bias": 0.057
         },
         "obv_cat": {
-          "n": 483,
-          "n_obs": 52,
-          "hits": 16,
-          "misses": 36,
-          "false_alarms": 3,
-          "accuracy": 0.919,
-          "pod": 0.308,
-          "far": 0.158,
-          "csi": 0.291,
-          "freq_bias": 0.365
+          "n": 543,
+          "n_obs": 72,
+          "hits": 21,
+          "misses": 51,
+          "false_alarms": 6,
+          "accuracy": 0.895,
+          "pod": 0.292,
+          "far": 0.222,
+          "csi": 0.269,
+          "freq_bias": 0.375
         },
         "p06_prob": {
-          "n": 68,
-          "n_pos": 1,
-          "base_rate": 0.015,
-          "brier": 0.0405,
-          "brier_climo": 0.0145,
-          "bss": -1.792,
-          "prob_bias": 0.095,
-          "auc": 0.9851
+          "n": 231,
+          "n_pos": 23,
+          "base_rate": 0.1,
+          "brier": 0.03,
+          "brier_climo": 0.0897,
+          "bss": 0.665,
+          "prob_bias": 0.014,
+          "auc": 0.9789
         },
         "cld_bkn_prob": {
-          "n": 483,
-          "n_pos": 219,
-          "base_rate": 0.453,
-          "brier": 0.1412,
-          "brier_climo": 0.2478,
-          "bss": 0.43,
-          "prob_bias": -0.03,
-          "auc": 0.8844
+          "n": 543,
+          "n_pos": 265,
+          "base_rate": 0.488,
+          "brier": 0.143,
+          "brier_climo": 0.2499,
+          "bss": 0.428,
+          "prob_bias": -0.043,
+          "auc": 0.8862
         },
         "cig_mvfr_prob": {
-          "n": 483,
-          "n_pos": 108,
-          "base_rate": 0.224,
-          "brier": 0.1007,
-          "brier_climo": 0.1736,
-          "bss": 0.42,
-          "prob_bias": -0.042,
-          "auc": 0.9207
+          "n": 543,
+          "n_pos": 132,
+          "base_rate": 0.243,
+          "brier": 0.1064,
+          "brier_climo": 0.184,
+          "bss": 0.421,
+          "prob_bias": -0.055,
+          "auc": 0.9197
         },
         "vis_mvfr_prob": {
-          "n": 483,
-          "n_pos": 36,
-          "base_rate": 0.075,
-          "brier": 0.0593,
-          "brier_climo": 0.069,
-          "bss": 0.14,
-          "prob_bias": -0.014,
-          "auc": 0.8309
+          "n": 543,
+          "n_pos": 53,
+          "base_rate": 0.098,
+          "brier": 0.0729,
+          "brier_climo": 0.0881,
+          "bss": 0.172,
+          "prob_bias": -0.03,
+          "auc": 0.8441
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 483,
+        "n_rows": 543,
         "n_cycles": 21,
-        "n_valid_hours": 178,
+        "n_valid_hours": 204,
         "tmp_f": {
-          "n": 483,
-          "bias": -0.18,
-          "mae": 2.157,
-          "rmse": 2.732,
-          "corr": 0.904
+          "n": 543,
+          "bias": -0.157,
+          "mae": 2.215,
+          "rmse": 2.826,
+          "corr": 0.921
         },
         "dpt_f": {
-          "n": 483,
-          "bias": 2.698,
-          "mae": 3.267,
-          "rmse": 4.33,
+          "n": 543,
+          "bias": 2.564,
+          "mae": 3.304,
+          "rmse": 4.376,
           "corr": 0.928
         },
         "wsp_kt": {
-          "n": 474,
-          "bias": 1.844,
-          "mae": 2.755,
-          "rmse": 3.43,
-          "corr": 0.676
+          "n": 534,
+          "bias": 1.788,
+          "mae": 2.747,
+          "rmse": 3.406,
+          "corr": 0.685
         },
         "wdir": {
           "n": 0
@@ -2960,14 +2959,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 68,
-          "n_pos": 1,
-          "base_rate": 0.015,
-          "brier": 0.0305,
-          "brier_climo": 0.0145,
-          "bss": -1.106,
-          "prob_bias": 0.067,
-          "auc": 1.0
+          "n": 231,
+          "n_pos": 23,
+          "base_rate": 0.1,
+          "brier": 0.0409,
+          "brier_climo": 0.0897,
+          "bss": 0.544,
+          "prob_bias": -0.015,
+          "auc": 0.876
         },
         "cld_bkn_prob": {
           "n": 0
@@ -2982,91 +2981,91 @@
     },
     "f027-f048": {
       "GFS MOS (MAV)": {
-        "n_rows": 440,
+        "n_rows": 512,
         "n_cycles": 18,
-        "n_valid_hours": 156,
+        "n_valid_hours": 176,
         "tmp_f": {
-          "n": 440,
-          "bias": -0.431,
-          "mae": 2.065,
-          "rmse": 2.672,
-          "corr": 0.874
+          "n": 512,
+          "bias": -0.469,
+          "mae": 2.094,
+          "rmse": 2.696,
+          "corr": 0.902
         },
         "dpt_f": {
-          "n": 440,
-          "bias": 0.096,
-          "mae": 1.854,
-          "rmse": 2.402,
-          "corr": 0.957
+          "n": 512,
+          "bias": 0.076,
+          "mae": 1.896,
+          "rmse": 2.458,
+          "corr": 0.953
         },
         "wsp_kt": {
-          "n": 432,
-          "bias": 1.181,
-          "mae": 1.968,
-          "rmse": 2.636,
-          "corr": 0.776
+          "n": 504,
+          "bias": 1.218,
+          "mae": 1.952,
+          "rmse": 2.613,
+          "corr": 0.777
         },
         "wdir": {
-          "n": 131,
-          "mae_deg": 24.3
+          "n": 152,
+          "mae_deg": 22.5
         },
         "cld_bkn_cat": {
-          "n": 440,
-          "n_obs": 216,
-          "hits": 191,
-          "misses": 25,
+          "n": 512,
+          "n_obs": 269,
+          "hits": 229,
+          "misses": 40,
           "false_alarms": 71,
-          "accuracy": 0.782,
-          "pod": 0.884,
-          "far": 0.271,
-          "csi": 0.666,
-          "freq_bias": 1.213
+          "accuracy": 0.783,
+          "pod": 0.851,
+          "far": 0.237,
+          "csi": 0.674,
+          "freq_bias": 1.115
         },
         "cig_mvfr_cat": {
-          "n": 440,
-          "n_obs": 115,
-          "hits": 93,
-          "misses": 22,
-          "false_alarms": 48,
-          "accuracy": 0.841,
-          "pod": 0.809,
-          "far": 0.34,
-          "csi": 0.571,
-          "freq_bias": 1.226
+          "n": 512,
+          "n_obs": 137,
+          "hits": 106,
+          "misses": 31,
+          "false_alarms": 55,
+          "accuracy": 0.832,
+          "pod": 0.774,
+          "far": 0.342,
+          "csi": 0.552,
+          "freq_bias": 1.175
         },
         "vis_mvfr_cat": {
-          "n": 440,
-          "n_obs": 46,
-          "hits": 24,
-          "misses": 22,
-          "false_alarms": 29,
-          "accuracy": 0.884,
-          "pod": 0.522,
-          "far": 0.547,
-          "csi": 0.32,
-          "freq_bias": 1.152
+          "n": 512,
+          "n_obs": 64,
+          "hits": 33,
+          "misses": 31,
+          "false_alarms": 36,
+          "accuracy": 0.869,
+          "pod": 0.516,
+          "far": 0.522,
+          "csi": 0.33,
+          "freq_bias": 1.078
         },
         "obv_cat": {
-          "n": 440,
-          "n_obs": 63,
-          "hits": 24,
-          "misses": 39,
-          "false_alarms": 23,
-          "accuracy": 0.859,
-          "pod": 0.381,
-          "far": 0.489,
-          "csi": 0.279,
-          "freq_bias": 0.746
+          "n": 512,
+          "n_obs": 84,
+          "hits": 33,
+          "misses": 51,
+          "false_alarms": 30,
+          "accuracy": 0.842,
+          "pod": 0.393,
+          "far": 0.476,
+          "csi": 0.289,
+          "freq_bias": 0.75
         },
         "p06_prob": {
-          "n": 76,
-          "n_pos": 3,
-          "base_rate": 0.039,
-          "brier": 0.034,
-          "brier_climo": 0.0379,
-          "bss": 0.103,
-          "prob_bias": 0.097,
-          "auc": 0.9909
+          "n": 256,
+          "n_pos": 36,
+          "base_rate": 0.141,
+          "brier": 0.0462,
+          "brier_climo": 0.1208,
+          "bss": 0.617,
+          "prob_bias": 0.017,
+          "auc": 0.9759
         },
         "cld_bkn_prob": {
           "n": 0
@@ -3079,82 +3078,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 440,
+        "n_rows": 512,
         "n_cycles": 18,
-        "n_valid_hours": 156,
+        "n_valid_hours": 176,
         "tmp_f": {
-          "n": 440,
-          "bias": -0.818,
-          "mae": 2.392,
-          "rmse": 2.961,
-          "corr": 0.855
+          "n": 512,
+          "bias": -0.859,
+          "mae": 2.395,
+          "rmse": 2.962,
+          "corr": 0.89
         },
         "dpt_f": {
-          "n": 440,
-          "bias": 0.071,
-          "mae": 2.12,
-          "rmse": 2.741,
-          "corr": 0.944
+          "n": 512,
+          "bias": 0.18,
+          "mae": 2.059,
+          "rmse": 2.689,
+          "corr": 0.943
         },
         "wsp_kt": {
-          "n": 432,
-          "bias": -0.102,
-          "mae": 1.718,
-          "rmse": 2.459,
-          "corr": 0.763
+          "n": 504,
+          "bias": -0.004,
+          "mae": 1.706,
+          "rmse": 2.428,
+          "corr": 0.759
         },
         "wdir": {
-          "n": 117,
-          "mae_deg": 20.5
+          "n": 136,
+          "mae_deg": 19.5
         },
         "cld_bkn_cat": {
-          "n": 440,
-          "n_obs": 216,
-          "hits": 157,
-          "misses": 59,
-          "false_alarms": 58,
-          "accuracy": 0.734,
-          "pod": 0.727,
-          "far": 0.27,
-          "csi": 0.573,
-          "freq_bias": 0.995
+          "n": 512,
+          "n_obs": 269,
+          "hits": 199,
+          "misses": 70,
+          "false_alarms": 71,
+          "accuracy": 0.725,
+          "pod": 0.74,
+          "far": 0.263,
+          "csi": 0.585,
+          "freq_bias": 1.004
         },
         "cig_mvfr_cat": {
-          "n": 440,
-          "n_obs": 115,
-          "hits": 105,
-          "misses": 10,
-          "false_alarms": 87,
-          "accuracy": 0.78,
-          "pod": 0.913,
-          "far": 0.453,
-          "csi": 0.52,
-          "freq_bias": 1.67
+          "n": 512,
+          "n_obs": 137,
+          "hits": 121,
+          "misses": 16,
+          "false_alarms": 100,
+          "accuracy": 0.773,
+          "pod": 0.883,
+          "far": 0.452,
+          "csi": 0.511,
+          "freq_bias": 1.613
         },
         "vis_mvfr_cat": {
-          "n": 440,
-          "n_obs": 46,
-          "hits": 24,
-          "misses": 22,
-          "false_alarms": 36,
-          "accuracy": 0.868,
-          "pod": 0.522,
-          "far": 0.6,
-          "csi": 0.293,
-          "freq_bias": 1.304
+          "n": 512,
+          "n_obs": 64,
+          "hits": 32,
+          "misses": 32,
+          "false_alarms": 46,
+          "accuracy": 0.848,
+          "pod": 0.5,
+          "far": 0.59,
+          "csi": 0.291,
+          "freq_bias": 1.219
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 76,
-          "n_pos": 3,
-          "base_rate": 0.039,
-          "brier": 0.0245,
-          "brier_climo": 0.0379,
-          "bss": 0.354,
-          "prob_bias": 0.051,
-          "auc": 0.9886
+          "n": 256,
+          "n_pos": 36,
+          "base_rate": 0.141,
+          "brier": 0.0489,
+          "brier_climo": 0.1208,
+          "bss": 0.595,
+          "prob_bias": -0.012,
+          "auc": 0.9761
         },
         "cld_bkn_prob": {
           "n": 0
@@ -3167,147 +3166,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 440,
+        "n_rows": 512,
         "n_cycles": 18,
-        "n_valid_hours": 156,
+        "n_valid_hours": 176,
         "tmp_f": {
-          "n": 440,
-          "bias": 0.48,
-          "mae": 2.199,
-          "rmse": 2.825,
-          "corr": 0.852
+          "n": 512,
+          "bias": 0.379,
+          "mae": 2.219,
+          "rmse": 2.861,
+          "corr": 0.888
         },
         "dpt_f": {
-          "n": 440,
-          "bias": 0.994,
-          "mae": 2.985,
-          "rmse": 3.767,
-          "corr": 0.925
+          "n": 512,
+          "bias": 1.107,
+          "mae": 3.053,
+          "rmse": 3.859,
+          "corr": 0.914
         },
         "wsp_kt": {
-          "n": 432,
-          "bias": -0.083,
-          "mae": 1.639,
-          "rmse": 2.183,
-          "corr": 0.788
+          "n": 504,
+          "bias": -0.065,
+          "mae": 1.581,
+          "rmse": 2.127,
+          "corr": 0.783
         },
         "wdir": {
-          "n": 109,
-          "mae_deg": 20.6
+          "n": 126,
+          "mae_deg": 19.1
         },
         "cld_bkn_cat": {
-          "n": 440,
-          "n_obs": 216,
-          "hits": 146,
-          "misses": 70,
-          "false_alarms": 34,
-          "accuracy": 0.764,
-          "pod": 0.676,
-          "far": 0.189,
-          "csi": 0.584,
-          "freq_bias": 0.833
+          "n": 512,
+          "n_obs": 269,
+          "hits": 179,
+          "misses": 90,
+          "false_alarms": 37,
+          "accuracy": 0.752,
+          "pod": 0.665,
+          "far": 0.171,
+          "csi": 0.585,
+          "freq_bias": 0.803
         },
         "cig_mvfr_cat": {
-          "n": 440,
-          "n_obs": 115,
-          "hits": 44,
-          "misses": 71,
+          "n": 512,
+          "n_obs": 137,
+          "hits": 55,
+          "misses": 82,
           "false_alarms": 6,
-          "accuracy": 0.825,
-          "pod": 0.383,
-          "far": 0.12,
-          "csi": 0.364,
-          "freq_bias": 0.435
+          "accuracy": 0.828,
+          "pod": 0.401,
+          "far": 0.098,
+          "csi": 0.385,
+          "freq_bias": 0.445
         },
         "vis_mvfr_cat": {
-          "n": 440,
-          "n_obs": 46,
-          "hits": 1,
-          "misses": 45,
+          "n": 512,
+          "n_obs": 64,
+          "hits": 5,
+          "misses": 59,
           "false_alarms": 2,
-          "accuracy": 0.893,
-          "pod": 0.022,
-          "far": 0.667,
-          "csi": 0.021,
-          "freq_bias": 0.065
+          "accuracy": 0.881,
+          "pod": 0.078,
+          "far": 0.286,
+          "csi": 0.076,
+          "freq_bias": 0.109
         },
         "obv_cat": {
-          "n": 440,
-          "n_obs": 63,
-          "hits": 11,
-          "misses": 52,
-          "false_alarms": 3,
-          "accuracy": 0.875,
-          "pod": 0.175,
-          "far": 0.214,
-          "csi": 0.167,
-          "freq_bias": 0.222
+          "n": 512,
+          "n_obs": 84,
+          "hits": 17,
+          "misses": 67,
+          "false_alarms": 7,
+          "accuracy": 0.855,
+          "pod": 0.202,
+          "far": 0.292,
+          "csi": 0.187,
+          "freq_bias": 0.286
         },
         "p06_prob": {
-          "n": 76,
-          "n_pos": 3,
-          "base_rate": 0.039,
-          "brier": 0.0477,
-          "brier_climo": 0.0379,
-          "bss": -0.258,
-          "prob_bias": 0.095,
-          "auc": 0.9726
+          "n": 256,
+          "n_pos": 36,
+          "base_rate": 0.141,
+          "brier": 0.0466,
+          "brier_climo": 0.1208,
+          "bss": 0.614,
+          "prob_bias": -0.003,
+          "auc": 0.9703
         },
         "cld_bkn_prob": {
-          "n": 440,
-          "n_pos": 216,
-          "base_rate": 0.491,
-          "brier": 0.1473,
-          "brier_climo": 0.2499,
-          "bss": 0.411,
-          "prob_bias": -0.044,
-          "auc": 0.8754
+          "n": 512,
+          "n_pos": 269,
+          "base_rate": 0.525,
+          "brier": 0.1487,
+          "brier_climo": 0.2494,
+          "bss": 0.404,
+          "prob_bias": -0.063,
+          "auc": 0.8781
         },
         "cig_mvfr_prob": {
-          "n": 440,
-          "n_pos": 115,
-          "base_rate": 0.261,
-          "brier": 0.1146,
-          "brier_climo": 0.1931,
-          "bss": 0.407,
-          "prob_bias": -0.061,
-          "auc": 0.908
+          "n": 512,
+          "n_pos": 137,
+          "base_rate": 0.268,
+          "brier": 0.1121,
+          "brier_climo": 0.196,
+          "bss": 0.428,
+          "prob_bias": -0.069,
+          "auc": 0.9174
         },
         "vis_mvfr_prob": {
-          "n": 440,
-          "n_pos": 46,
-          "base_rate": 0.105,
-          "brier": 0.0789,
-          "brier_climo": 0.0936,
-          "bss": 0.157,
-          "prob_bias": -0.031,
-          "auc": 0.8387
+          "n": 512,
+          "n_pos": 64,
+          "base_rate": 0.125,
+          "brier": 0.0886,
+          "brier_climo": 0.1094,
+          "bss": 0.19,
+          "prob_bias": -0.044,
+          "auc": 0.8579
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 440,
+        "n_rows": 512,
         "n_cycles": 18,
-        "n_valid_hours": 156,
+        "n_valid_hours": 176,
         "tmp_f": {
-          "n": 440,
-          "bias": 0.066,
-          "mae": 2.379,
-          "rmse": 3.106,
-          "corr": 0.814
+          "n": 512,
+          "bias": -0.029,
+          "mae": 2.494,
+          "rmse": 3.224,
+          "corr": 0.856
         },
         "dpt_f": {
-          "n": 440,
-          "bias": 2.875,
-          "mae": 3.359,
-          "rmse": 4.455,
-          "corr": 0.918
+          "n": 512,
+          "bias": 2.906,
+          "mae": 3.457,
+          "rmse": 4.591,
+          "corr": 0.903
         },
         "wsp_kt": {
-          "n": 432,
-          "bias": 1.947,
-          "mae": 2.743,
-          "rmse": 3.476,
-          "corr": 0.651
+          "n": 504,
+          "bias": 1.933,
+          "mae": 2.722,
+          "rmse": 3.447,
+          "corr": 0.646
         },
         "wdir": {
           "n": 0
@@ -3325,14 +3324,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 76,
-          "n_pos": 3,
-          "base_rate": 0.039,
-          "brier": 0.0573,
-          "brier_climo": 0.0379,
-          "bss": -0.511,
-          "prob_bias": 0.105,
-          "auc": 0.9886
+          "n": 256,
+          "n_pos": 36,
+          "base_rate": 0.141,
+          "brier": 0.058,
+          "brier_climo": 0.1208,
+          "bss": 0.52,
+          "prob_bias": -0.024,
+          "auc": 0.8927
         },
         "cld_bkn_prob": {
           "n": 0
@@ -3347,91 +3346,91 @@
     },
     "f051-f072": {
       "GFS MOS (MAV)": {
-        "n_rows": 263,
+        "n_rows": 314,
         "n_cycles": 15,
-        "n_valid_hours": 121,
+        "n_valid_hours": 140,
         "tmp_f": {
-          "n": 263,
-          "bias": -0.383,
-          "mae": 2.482,
-          "rmse": 3.136,
-          "corr": 0.782
+          "n": 314,
+          "bias": -0.261,
+          "mae": 2.503,
+          "rmse": 3.157,
+          "corr": 0.829
         },
         "dpt_f": {
-          "n": 263,
-          "bias": -0.205,
-          "mae": 2.433,
-          "rmse": 3.051,
-          "corr": 0.895
+          "n": 314,
+          "bias": 0.061,
+          "mae": 2.506,
+          "rmse": 3.132,
+          "corr": 0.888
         },
         "wsp_kt": {
-          "n": 262,
-          "bias": 2.462,
-          "mae": 3.05,
-          "rmse": 4.013,
-          "corr": 0.541
+          "n": 313,
+          "bias": 2.521,
+          "mae": 3.045,
+          "rmse": 4.027,
+          "corr": 0.569
         },
         "wdir": {
-          "n": 52,
-          "mae_deg": 40.6
+          "n": 65,
+          "mae_deg": 37.2
         },
         "cld_bkn_cat": {
-          "n": 263,
-          "n_obs": 156,
-          "hits": 152,
-          "misses": 4,
-          "false_alarms": 54,
-          "accuracy": 0.779,
-          "pod": 0.974,
-          "far": 0.262,
-          "csi": 0.724,
-          "freq_bias": 1.321
+          "n": 314,
+          "n_obs": 192,
+          "hits": 177,
+          "misses": 15,
+          "false_alarms": 59,
+          "accuracy": 0.764,
+          "pod": 0.922,
+          "far": 0.25,
+          "csi": 0.705,
+          "freq_bias": 1.229
         },
         "cig_mvfr_cat": {
-          "n": 263,
-          "n_obs": 99,
-          "hits": 91,
-          "misses": 8,
-          "false_alarms": 50,
-          "accuracy": 0.779,
-          "pod": 0.919,
-          "far": 0.355,
-          "csi": 0.611,
-          "freq_bias": 1.424
+          "n": 314,
+          "n_obs": 115,
+          "hits": 100,
+          "misses": 15,
+          "false_alarms": 64,
+          "accuracy": 0.748,
+          "pod": 0.87,
+          "far": 0.39,
+          "csi": 0.559,
+          "freq_bias": 1.426
         },
         "vis_mvfr_cat": {
-          "n": 263,
-          "n_obs": 33,
-          "hits": 16,
-          "misses": 17,
-          "false_alarms": 39,
-          "accuracy": 0.787,
-          "pod": 0.485,
-          "far": 0.709,
-          "csi": 0.222,
-          "freq_bias": 1.667
+          "n": 314,
+          "n_obs": 48,
+          "hits": 22,
+          "misses": 26,
+          "false_alarms": 46,
+          "accuracy": 0.771,
+          "pod": 0.458,
+          "far": 0.676,
+          "csi": 0.234,
+          "freq_bias": 1.417
         },
         "obv_cat": {
-          "n": 263,
-          "n_obs": 47,
-          "hits": 18,
-          "misses": 29,
-          "false_alarms": 31,
-          "accuracy": 0.772,
-          "pod": 0.383,
-          "far": 0.633,
-          "csi": 0.231,
-          "freq_bias": 1.043
+          "n": 314,
+          "n_obs": 65,
+          "hits": 22,
+          "misses": 43,
+          "false_alarms": 34,
+          "accuracy": 0.755,
+          "pod": 0.338,
+          "far": 0.607,
+          "csi": 0.222,
+          "freq_bias": 0.862
         },
         "p06_prob": {
-          "n": 59,
-          "n_pos": 4,
-          "base_rate": 0.068,
-          "brier": 0.0556,
-          "brier_climo": 0.0632,
-          "bss": 0.12,
-          "prob_bias": 0.092,
-          "auc": 0.9864
+          "n": 204,
+          "n_pos": 41,
+          "base_rate": 0.201,
+          "brier": 0.0915,
+          "brier_climo": 0.1606,
+          "bss": 0.43,
+          "prob_bias": -0.011,
+          "auc": 0.9314
         },
         "cld_bkn_prob": {
           "n": 0
@@ -3444,82 +3443,82 @@
         }
       },
       "NBM (NBS)": {
-        "n_rows": 263,
+        "n_rows": 314,
         "n_cycles": 15,
-        "n_valid_hours": 121,
+        "n_valid_hours": 140,
         "tmp_f": {
-          "n": 263,
-          "bias": -0.812,
-          "mae": 2.849,
-          "rmse": 3.53,
-          "corr": 0.759
+          "n": 314,
+          "bias": -0.943,
+          "mae": 2.809,
+          "rmse": 3.485,
+          "corr": 0.818
         },
         "dpt_f": {
-          "n": 263,
-          "bias": -0.95,
-          "mae": 2.744,
-          "rmse": 3.447,
-          "corr": 0.875
+          "n": 314,
+          "bias": -0.662,
+          "mae": 2.694,
+          "rmse": 3.389,
+          "corr": 0.874
         },
         "wsp_kt": {
-          "n": 262,
-          "bias": -0.21,
-          "mae": 2.073,
-          "rmse": 2.877,
-          "corr": 0.527
+          "n": 313,
+          "bias": -0.003,
+          "mae": 2.042,
+          "rmse": 2.807,
+          "corr": 0.552
         },
         "wdir": {
-          "n": 38,
-          "mae_deg": 36.6
+          "n": 51,
+          "mae_deg": 35.5
         },
         "cld_bkn_cat": {
-          "n": 263,
-          "n_obs": 156,
-          "hits": 106,
-          "misses": 50,
+          "n": 314,
+          "n_obs": 192,
+          "hits": 127,
+          "misses": 65,
           "false_alarms": 8,
-          "accuracy": 0.779,
-          "pod": 0.679,
-          "far": 0.07,
-          "csi": 0.646,
-          "freq_bias": 0.731
+          "accuracy": 0.768,
+          "pod": 0.661,
+          "far": 0.059,
+          "csi": 0.635,
+          "freq_bias": 0.703
         },
         "cig_mvfr_cat": {
-          "n": 263,
-          "n_obs": 99,
-          "hits": 85,
-          "misses": 14,
-          "false_alarms": 55,
-          "accuracy": 0.738,
-          "pod": 0.859,
-          "far": 0.393,
-          "csi": 0.552,
-          "freq_bias": 1.414
+          "n": 314,
+          "n_obs": 115,
+          "hits": 95,
+          "misses": 20,
+          "false_alarms": 69,
+          "accuracy": 0.717,
+          "pod": 0.826,
+          "far": 0.421,
+          "csi": 0.516,
+          "freq_bias": 1.426
         },
         "vis_mvfr_cat": {
-          "n": 263,
-          "n_obs": 33,
-          "hits": 14,
-          "misses": 19,
-          "false_alarms": 29,
-          "accuracy": 0.817,
-          "pod": 0.424,
-          "far": 0.674,
-          "csi": 0.226,
-          "freq_bias": 1.303
+          "n": 314,
+          "n_obs": 48,
+          "hits": 18,
+          "misses": 30,
+          "false_alarms": 33,
+          "accuracy": 0.799,
+          "pod": 0.375,
+          "far": 0.647,
+          "csi": 0.222,
+          "freq_bias": 1.062
         },
         "obv_cat": {
           "n": 0
         },
         "p06_prob": {
-          "n": 59,
-          "n_pos": 4,
-          "base_rate": 0.068,
-          "brier": 0.0437,
-          "brier_climo": 0.0632,
-          "bss": 0.309,
-          "prob_bias": 0.027,
-          "auc": 0.9545
+          "n": 204,
+          "n_pos": 41,
+          "base_rate": 0.201,
+          "brier": 0.0965,
+          "brier_climo": 0.1606,
+          "bss": 0.399,
+          "prob_bias": -0.062,
+          "auc": 0.9395
         },
         "cld_bkn_prob": {
           "n": 0
@@ -3532,147 +3531,147 @@
         }
       },
       "RRFS/REFS MOS": {
-        "n_rows": 263,
+        "n_rows": 314,
         "n_cycles": 15,
-        "n_valid_hours": 121,
+        "n_valid_hours": 140,
         "tmp_f": {
-          "n": 263,
-          "bias": 0.359,
-          "mae": 2.507,
-          "rmse": 3.136,
-          "corr": 0.771
+          "n": 314,
+          "bias": 0.28,
+          "mae": 2.535,
+          "rmse": 3.161,
+          "corr": 0.825
         },
         "dpt_f": {
-          "n": 263,
-          "bias": 0.164,
-          "mae": 2.689,
-          "rmse": 3.481,
-          "corr": 0.883
+          "n": 314,
+          "bias": 0.513,
+          "mae": 2.889,
+          "rmse": 3.717,
+          "corr": 0.859
         },
         "wsp_kt": {
-          "n": 262,
-          "bias": 0.756,
-          "mae": 1.878,
-          "rmse": 2.434,
-          "corr": 0.646
+          "n": 313,
+          "bias": 0.693,
+          "mae": 1.818,
+          "rmse": 2.36,
+          "corr": 0.652
         },
         "wdir": {
-          "n": 48,
-          "mae_deg": 30.8
+          "n": 59,
+          "mae_deg": 27.6
         },
         "cld_bkn_cat": {
-          "n": 263,
-          "n_obs": 156,
-          "hits": 118,
-          "misses": 38,
+          "n": 314,
+          "n_obs": 192,
+          "hits": 143,
+          "misses": 49,
           "false_alarms": 23,
-          "accuracy": 0.768,
-          "pod": 0.756,
-          "far": 0.163,
-          "csi": 0.659,
-          "freq_bias": 0.904
+          "accuracy": 0.771,
+          "pod": 0.745,
+          "far": 0.139,
+          "csi": 0.665,
+          "freq_bias": 0.865
         },
         "cig_mvfr_cat": {
-          "n": 263,
-          "n_obs": 99,
-          "hits": 50,
-          "misses": 49,
-          "false_alarms": 8,
-          "accuracy": 0.783,
-          "pod": 0.505,
-          "far": 0.138,
-          "csi": 0.467,
-          "freq_bias": 0.586
+          "n": 314,
+          "n_obs": 115,
+          "hits": 60,
+          "misses": 55,
+          "false_alarms": 12,
+          "accuracy": 0.787,
+          "pod": 0.522,
+          "far": 0.167,
+          "csi": 0.472,
+          "freq_bias": 0.626
         },
         "vis_mvfr_cat": {
-          "n": 263,
-          "n_obs": 33,
-          "hits": 0,
-          "misses": 33,
-          "false_alarms": 0,
-          "accuracy": 0.875,
-          "pod": 0.0,
-          "far": null,
-          "csi": 0.0,
-          "freq_bias": 0.0
+          "n": 314,
+          "n_obs": 48,
+          "hits": 3,
+          "misses": 45,
+          "false_alarms": 1,
+          "accuracy": 0.854,
+          "pod": 0.062,
+          "far": 0.25,
+          "csi": 0.061,
+          "freq_bias": 0.083
         },
         "obv_cat": {
-          "n": 263,
-          "n_obs": 47,
-          "hits": 10,
-          "misses": 37,
-          "false_alarms": 12,
-          "accuracy": 0.814,
-          "pod": 0.213,
-          "far": 0.545,
-          "csi": 0.169,
-          "freq_bias": 0.468
+          "n": 314,
+          "n_obs": 65,
+          "hits": 17,
+          "misses": 48,
+          "false_alarms": 18,
+          "accuracy": 0.79,
+          "pod": 0.262,
+          "far": 0.514,
+          "csi": 0.205,
+          "freq_bias": 0.538
         },
         "p06_prob": {
-          "n": 59,
-          "n_pos": 4,
-          "base_rate": 0.068,
-          "brier": 0.0707,
-          "brier_climo": 0.0632,
-          "bss": -0.119,
-          "prob_bias": 0.124,
-          "auc": 0.9409
+          "n": 204,
+          "n_pos": 41,
+          "base_rate": 0.201,
+          "brier": 0.0945,
+          "brier_climo": 0.1606,
+          "bss": 0.411,
+          "prob_bias": 0.012,
+          "auc": 0.9278
         },
         "cld_bkn_prob": {
-          "n": 263,
-          "n_pos": 156,
-          "base_rate": 0.593,
-          "brier": 0.1356,
-          "brier_climo": 0.2413,
-          "bss": 0.438,
-          "prob_bias": -0.052,
-          "auc": 0.8875
+          "n": 314,
+          "n_pos": 192,
+          "base_rate": 0.611,
+          "brier": 0.1343,
+          "brier_climo": 0.2376,
+          "bss": 0.435,
+          "prob_bias": -0.063,
+          "auc": 0.8926
         },
         "cig_mvfr_prob": {
-          "n": 263,
-          "n_pos": 99,
-          "base_rate": 0.376,
-          "brier": 0.1382,
-          "brier_climo": 0.2347,
-          "bss": 0.411,
-          "prob_bias": -0.092,
-          "auc": 0.9042
+          "n": 314,
+          "n_pos": 115,
+          "base_rate": 0.366,
+          "brier": 0.138,
+          "brier_climo": 0.2321,
+          "bss": 0.405,
+          "prob_bias": -0.082,
+          "auc": 0.898
         },
         "vis_mvfr_prob": {
-          "n": 263,
-          "n_pos": 33,
-          "base_rate": 0.125,
-          "brier": 0.1015,
-          "brier_climo": 0.1097,
-          "bss": 0.075,
-          "prob_bias": -0.033,
-          "auc": 0.7618
+          "n": 314,
+          "n_pos": 48,
+          "base_rate": 0.153,
+          "brier": 0.1147,
+          "brier_climo": 0.1295,
+          "bss": 0.114,
+          "prob_bias": -0.044,
+          "auc": 0.7786
         }
       },
       "Raw RRFS DMO": {
-        "n_rows": 263,
+        "n_rows": 314,
         "n_cycles": 15,
-        "n_valid_hours": 121,
+        "n_valid_hours": 140,
         "tmp_f": {
-          "n": 263,
-          "bias": -0.204,
-          "mae": 2.535,
-          "rmse": 3.217,
-          "corr": 0.744
+          "n": 314,
+          "bias": -0.21,
+          "mae": 2.573,
+          "rmse": 3.259,
+          "corr": 0.808
         },
         "dpt_f": {
-          "n": 263,
-          "bias": 2.252,
-          "mae": 3.024,
-          "rmse": 3.967,
-          "corr": 0.884
+          "n": 314,
+          "bias": 2.42,
+          "mae": 3.204,
+          "rmse": 4.2,
+          "corr": 0.867
         },
         "wsp_kt": {
-          "n": 262,
-          "bias": 2.756,
-          "mae": 3.229,
-          "rmse": 3.859,
-          "corr": 0.571
+          "n": 313,
+          "bias": 2.757,
+          "mae": 3.23,
+          "rmse": 3.922,
+          "corr": 0.548
         },
         "wdir": {
           "n": 0
@@ -3690,14 +3689,14 @@
           "n": 0
         },
         "p06_prob": {
-          "n": 59,
-          "n_pos": 4,
-          "base_rate": 0.068,
-          "brier": 0.0773,
-          "brier_climo": 0.0632,
-          "bss": -0.223,
-          "prob_bias": 0.055,
-          "auc": 0.8523
+          "n": 204,
+          "n_pos": 41,
+          "base_rate": 0.201,
+          "brier": 0.1115,
+          "brier_climo": 0.1606,
+          "bss": 0.305,
+          "prob_bias": -0.05,
+          "auc": 0.836
         },
         "cld_bkn_prob": {
           "n": 0
