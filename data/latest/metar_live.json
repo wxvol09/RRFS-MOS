@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T11:38:33Z",
+  "updated_utc": "2026-12-31T12:42:37Z",
   "source": "aviationweather.gov",
   "stations": {
     "KOQT": {
@@ -23,13 +23,13 @@
     },
     "KTYS": {
       "icao": "KTYS",
-      "obs_time_utc": "2026-12-31T10:53:00Z",
+      "obs_time_utc": "2026-12-31T11:53:00Z",
       "report_type": "METAR",
-      "raw": "METAR KTYS 311053Z 06003KT 10SM CLR M04/M06 A3028 RMK AO2 SLP260 T10441061",
-      "temp_c": -4.4,
-      "temp_f": 24.1,
-      "dewp_c": -6.1,
-      "dewp_f": 21.0,
+      "raw": "METAR KTYS 311153Z 06003KT 10SM CLR M06/M07 A3029 RMK AO2 SLP264 T10561067 11022 21056 53009",
+      "temp_c": -5.6,
+      "temp_f": 21.9,
+      "dewp_c": -6.7,
+      "dewp_f": 19.9,
       "wdir": 60,
       "wspd_kt": 3,
       "wgst_kt": null,
@@ -37,18 +37,18 @@
       "cover": "CLR",
       "ceiling_ft": null,
       "flt_cat": "VFR",
-      "altim_hpa": 1025.5,
+      "altim_hpa": 1025.8,
       "wx_string": null
     },
     "KCSV": {
       "icao": "KCSV",
-      "obs_time_utc": "2026-12-31T10:53:00Z",
+      "obs_time_utc": "2026-12-31T11:53:00Z",
       "report_type": "METAR",
-      "raw": "METAR KCSV 311053Z AUTO 00000KT 10SM CLR M07/M08 A3025 RMK AO2 SLP259 I1001 T10721078",
-      "temp_c": -7.2,
-      "temp_f": 19.0,
-      "dewp_c": -7.8,
-      "dewp_f": 18.0,
+      "raw": "METAR KCSV 311153Z AUTO 00000KT 10SM CLR M07/M08 A3025 RMK AO2 SLP260 I6001 T10671083 11050 21072 52002",
+      "temp_c": -6.7,
+      "temp_f": 19.9,
+      "dewp_c": -8.3,
+      "dewp_f": 17.1,
       "wdir": 0,
       "wspd_kt": 0,
       "wgst_kt": null,
@@ -61,9 +61,9 @@
     },
     "KPAH": {
       "icao": "KPAH",
-      "obs_time_utc": "2026-12-31T11:11:00Z",
+      "obs_time_utc": "2026-12-31T12:28:00Z",
       "report_type": "SPECI",
-      "raw": "SPECI KPAH 311111Z AUTO 00000KT 1/4SM FZFG VV002 M05/M06 A3027 RMK AO2 T10501056 $",
+      "raw": "SPECI KPAH 311228Z 00000KT 1/4SM FZFG VV001 M05/M06 A3029 RMK AO2 T10501056 $",
       "temp_c": -5,
       "temp_f": 23.0,
       "dewp_c": -5.6,
@@ -75,7 +75,7 @@
       "cover": "OVX",
       "ceiling_ft": null,
       "flt_cat": "LIFR",
-      "altim_hpa": 1025.1,
+      "altim_hpa": 1025.8,
       "wx_string": "FZFG"
     }
   }
