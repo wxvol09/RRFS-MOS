@@ -6,9 +6,9 @@
   "mos_trained_utc": "2026-12-30T13:24:55Z",
   "verification_file": "mos_verification.json",
   "rrfs_source": "s3",
-  "cycle_utc": "2026-12-31T00:00:00Z",
-  "cycle_label": "12/31/2026  0000 UTC",
-  "generated_utc": "2026-12-31T03:40:14Z",
+  "cycle_utc": "2026-12-31T06:00:00Z",
+  "cycle_label": "12/31/2026  0600 UTC",
+  "generated_utc": "2026-12-31T09:40:42Z",
   "combined_txt_file": "combined_rrfs_mav.txt",
   "stations": [
     {
@@ -22,9 +22,9 @@
       "has_taf": false,
       "json_file": "stations/KOQT.json",
       "txt_file": "stations/KOQT_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T18:00:00Z",
+      "gfs_cycle_utc": "2026-12-31T00:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 28.0
+      "latest_temp_f": 23.0
     },
     {
       "icao": "KTYS",
@@ -37,9 +37,9 @@
       "has_taf": true,
       "json_file": "stations/KTYS.json",
       "txt_file": "stations/KTYS_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T18:00:00Z",
+      "gfs_cycle_utc": "2026-12-31T00:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 32.0
+      "latest_temp_f": 23.0
     },
     {
       "icao": "KCSV",
@@ -52,9 +52,9 @@
       "has_taf": true,
       "json_file": "stations/KCSV.json",
       "txt_file": "stations/KCSV_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T18:00:00Z",
+      "gfs_cycle_utc": "2026-12-31T00:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 27.0
+      "latest_temp_f": 21.0
     },
     {
       "icao": "KPAH",
@@ -67,14 +67,14 @@
       "has_taf": true,
       "json_file": "stations/KPAH.json",
       "txt_file": "stations/KPAH_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-30T18:00:00Z",
-      "latest_flt_cat": "MVFR",
-      "latest_temp_f": 27.0
+      "gfs_cycle_utc": "2026-12-31T00:00:00Z",
+      "latest_flt_cat": "LIFR",
+      "latest_temp_f": 24.1
     }
   ],
   "archive_stats": {
-    "forecast_rows": 2268,
-    "rrfs_cycles": 27,
-    "metar_rows": 828
+    "forecast_rows": 2352,
+    "rrfs_cycles": 28,
+    "metar_rows": 867
   }
 }
