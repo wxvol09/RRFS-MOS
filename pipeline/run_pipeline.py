@@ -199,7 +199,7 @@ def run(args: argparse.Namespace) -> int:
                 "has_taf": st.has_taf,
                 "json_file": f"stations/{st.icao}.json",
                 "txt_file": f"stations/{st.icao}_rrfs_mav.txt",
-                "gfs_cycle_utc": st_fc["gfs_mav"]["cycle_utc"] if st_fc.get("gfs_mav") else None,
+                "gfs_cycle_utc": st_fc["gfs_mav"].get("cycle_utc") if st_fc.get("gfs_mav") else None,
                 "latest_flt_cat": latest_obs.get("flt_cat") if latest_obs else None,
                 "latest_temp_f": latest_obs.get("temp_f") if latest_obs else None,
             }

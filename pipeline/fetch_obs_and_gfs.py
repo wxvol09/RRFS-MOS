@@ -112,8 +112,10 @@ def parse_gfs_mav_block(raw_text: str) -> dict[str, Any]:
         return {}
 
     header = lines[0]
-    m = re.search(r"([A-Z0-9]{4})\s+GFS MOS GUIDANCE\s+(\d{2}/\d{2}/\d{4})\s+(\d{4})\s+UTC", header)
+    # NCEP space-pads single-digit months/days (e.g., " 1/01/2027", Jan–Sep), so use \d{1,2}.
+    m = re.search(r"([A-Z0-9]{4})\s+GFS MOS GUIDANCE\s+(\d{1,2}/\d{1,2}/\d{4})\s+(\d{4})\s+UTC", header)
     if not m:
+        logger.warning("Could not parse GFS MAV header: %r", header)
         return {"raw_text": raw_text}
 
     icao = m.group(1)
@@ -367,8 +369,10 @@ def parse_nbm_nbs_block(raw_text: str, keep_leads: set[int] | None = None) -> di
     if not lines:
         return {}
 
-    m = re.search(r"([A-Z0-9]{4})\s+NBM\s+NBS\s+GUIDANCE\s+(\d{2}/\d{2}/\d{4})\s+(\d{4})\s+UTC", lines[0])
+    # NBM NBS also space-pads single-digit months/days (e.g., " 1/01/2027", Jan–Sep), so use \d{1,2}.
+    m = re.search(r"([A-Z0-9]{4})\s+NBM\s+NBS\s+GUIDANCE\s+(\d{1,2}/\d{1,2}/\d{4})\s+(\d{4})\s+UTC", lines[0])
     if not m:
+        logger.warning("Could not parse NBM NBS header: %r", lines[0])
         return {"raw_text": raw_text}
 
     icao = m.group(1)
