@@ -2,13 +2,13 @@
   "model": "RRFS/REFS MOS",
   "source_mode": "rrfs_refs_mos",
   "refs_enabled": true,
-  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 18 RRFS+REFS hrs, 3 RRFS-only hrs",
-  "mos_trained_utc": "2026-12-30T13:24:55Z",
+  "phase_label": "True Statistical MOS (Ridge + L2 Logistic) \u00b7 19 RRFS+REFS hrs, 2 RRFS-only hrs",
+  "mos_trained_utc": "2027-01-01T08:31:54Z",
   "verification_file": "mos_verification.json",
   "rrfs_source": "s3",
-  "cycle_utc": "2027-01-01T00:00:00Z",
-  "cycle_label": "01/01/2027  0000 UTC",
-  "generated_utc": "2027-01-01T03:43:41Z",
+  "cycle_utc": "2027-01-01T12:00:00Z",
+  "cycle_label": "01/01/2027  1200 UTC",
+  "generated_utc": "2027-01-01T16:14:09Z",
   "combined_txt_file": "combined_rrfs_mav.txt",
   "stations": [
     {
@@ -22,9 +22,9 @@
       "has_taf": false,
       "json_file": "stations/KOQT.json",
       "txt_file": "stations/KOQT_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-31T18:00:00Z",
+      "gfs_cycle_utc": "2027-01-01T12:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 28.9
+      "latest_temp_f": 37.9
     },
     {
       "icao": "KTYS",
@@ -37,9 +37,9 @@
       "has_taf": true,
       "json_file": "stations/KTYS.json",
       "txt_file": "stations/KTYS_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-31T18:00:00Z",
+      "gfs_cycle_utc": "2027-01-01T12:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 32.0
+      "latest_temp_f": 41.0
     },
     {
       "icao": "KCSV",
@@ -52,9 +52,9 @@
       "has_taf": true,
       "json_file": "stations/KCSV.json",
       "txt_file": "stations/KCSV_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-31T18:00:00Z",
+      "gfs_cycle_utc": "2027-01-01T12:00:00Z",
       "latest_flt_cat": "VFR",
-      "latest_temp_f": 33.1
+      "latest_temp_f": 46.9
     },
     {
       "icao": "KPAH",
@@ -67,14 +67,14 @@
       "has_taf": true,
       "json_file": "stations/KPAH.json",
       "txt_file": "stations/KPAH_rrfs_mav.txt",
-      "gfs_cycle_utc": "2026-12-31T18:00:00Z",
-      "latest_flt_cat": "VFR",
-      "latest_temp_f": 35.1
+      "gfs_cycle_utc": "2027-01-01T12:00:00Z",
+      "latest_flt_cat": "MVFR",
+      "latest_temp_f": 46.0
     }
   ],
   "archive_stats": {
-    "forecast_rows": 2604,
-    "rrfs_cycles": 31,
-    "metar_rows": 948
+    "forecast_rows": 2688,
+    "rrfs_cycles": 32,
+    "metar_rows": 972
   }
 }
