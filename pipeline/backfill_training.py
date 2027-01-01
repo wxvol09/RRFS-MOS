@@ -152,25 +152,18 @@ def _derive_cover_and_ceiling(row: dict[str, str]) -> tuple[str | None, float | 
 
 
 def backfill_iem_metars(conn: sqlite3.Connection, stations: list[Station], start_date: str, end_date: str) -> int:
-    """Fetch complete historical routine ASOS/METAR observations from IEM (IPv4-safe + resumable)."""
-    max_row = conn.execute("SELECT MAX(valid_utc), COUNT(*) FROM iem_metar").fetchone()
-    if max_row and max_row[1] and max_row[1] > 80000:
-        logger.info("IEM METAR table already complete (%d rows, max=%s); skipping full backfill.", max_row[1], max_row[0])
-        return 0
-    if max_row and max_row[0]:
-        # Resume from 2 days before latest stored timestamp to guarantee zero gaps.
-        resume_dt = datetime.strptime(max_row[0][:10], "%Y-%m-%d") - timedelta(days=2)
-        if resume_dt.strftime("%Y-%m-%d") > start_date:
-            start_date = resume_dt.strftime("%Y-%m-%d")
+    """Fetch historical and incremental routine ASOS/METAR observations from IEM (IPv4-safe).
 
-    s_dt = datetime.strptime(start_date, "%Y-%m-%d")
-    e_dt = datetime.strptime(end_date, "%Y-%m-%d") + timedelta(days=1)
-    # IEM uses 3-letter FAA IDs for US CONUS stations (OQT, TYS, CSV).
-    iem_ids = [s.icao[1:] if len(s.icao) == 4 and s.icao.startswith("K") else s.icao for s in stations]
+    Window logic:
+      1. Closed retro window (`2023-07-01` -> `2024-06-05`): skipped once each station has >= 3000 rows.
+      2. Open ops window (`2026-08-10` -> `end_date`): if a station is missing (< 2800 rows), fetches
+         from `2026-08-10`; otherwise incrementally resumes from 2 days before the oldest station's
+         latest stored `valid_utc` up through `end_date + 1 day` (exclusive) so monthly retrains
+         ALWAYS pull newly observed METARs!
+    """
+    del start_date
     id_to_icao = {s.icao[1:]: s.icao for s in stations}
 
-    # Only download METAR windows matching actual training data:
-    # (1) 2023-07-01..2024-06-05 (retro) and (2) 2026-08-10..today (ops).
     target_windows = [("2023-07-01", "2024-06-05"), ("2026-08-10", end_date)]
     # Force IPv4 for IEM to avoid Windows WinError 10051 on unreachable IPv6 DNS records.
     orig_gai = urllib3_cn.allowed_gai_family
@@ -179,19 +172,43 @@ def backfill_iem_metars(conn: sqlite3.Connection, stations: list[Station], start
         total_written = 0
         for w_start, w_end in target_windows:
             missing_ids = []
-            for st in stations:
-                sid = st.icao[1:] if len(st.icao) == 4 and st.icao.startswith("K") else st.icao
-                cnt = conn.execute(
-                    "SELECT COUNT(*) FROM iem_metar WHERE icao = ? AND valid_utc >= ? AND valid_utc <= ?",
-                    (st.icao, f"{w_start}T00:00:00Z", f"{w_end}T23:59:59Z"),
-                ).fetchone()[0]
-                expected_min = 3000 if w_start == "2023-07-01" else 2800
-                if cnt < expected_min:
-                    missing_ids.append(sid)
+            fetch_start = w_start
+            if w_start == "2023-07-01":
+                for st in stations:
+                    sid = st.icao[1:] if len(st.icao) == 4 and st.icao.startswith("K") else st.icao
+                    cnt = conn.execute(
+                        "SELECT COUNT(*) FROM iem_metar WHERE icao = ? AND valid_utc >= ? AND valid_utc <= ?",
+                        (st.icao, f"{w_start}T00:00:00Z", f"{w_end}T23:59:59Z"),
+                    ).fetchone()[0]
+                    if cnt < 3000:
+                        missing_ids.append(sid)
+            else:
+                # Open ops window: check both completeness and freshness (MAX(valid_utc)) per station.
+                full_needed = False
+                oldest_max_dt: datetime | None = None
+                for st in stations:
+                    sid = st.icao[1:] if len(st.icao) == 4 and st.icao.startswith("K") else st.icao
+                    cnt, max_v = conn.execute(
+                        "SELECT COUNT(*), MAX(valid_utc) FROM iem_metar WHERE icao = ? AND valid_utc >= ?",
+                        (st.icao, f"{w_start}T00:00:00Z"),
+                    ).fetchone()
+                    if cnt < 2800 or not max_v:
+                        full_needed = True
+                        missing_ids.append(sid)
+                    elif max_v[:10] < w_end:
+                        missing_ids.append(sid)
+                        m_dt = datetime.strptime(max_v[:10], "%Y-%m-%d")
+                        oldest_max_dt = m_dt if oldest_max_dt is None else min(oldest_max_dt, m_dt)
+                if not full_needed and oldest_max_dt is not None:
+                    # Overlap by 2 days so no boundary observations or late ASOS updates are missed.
+                    resume_dt = oldest_max_dt - timedelta(days=2)
+                    floor_dt = datetime.strptime(w_start, "%Y-%m-%d")
+                    fetch_start = max(resume_dt, floor_dt).strftime("%Y-%m-%d")
+                    logger.info("Incremental IEM ops METAR update: %s -> %s for %s", fetch_start, w_end, missing_ids)
             if not missing_ids:
-                logger.info("IEM window %s -> %s already complete for all requested stations.", w_start, w_end)
+                logger.info("IEM window %s -> %s already up to date for all requested stations.", w_start, w_end)
                 continue
-            cur = datetime.strptime(w_start, "%Y-%m-%d")
+            cur = datetime.strptime(fetch_start, "%Y-%m-%d")
             e_dt = datetime.strptime(w_end, "%Y-%m-%d") + timedelta(days=1)
             params: list[tuple[str, str]] = [("station", sid) for sid in missing_ids]
             params.extend(
