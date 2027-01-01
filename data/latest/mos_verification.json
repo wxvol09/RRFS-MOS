@@ -1,5 +1,5 @@
 {
-  "trained_utc": "2026-12-30T13:24:55Z",
+  "trained_utc": "2027-01-01T08:31:54Z",
   "method": "Classic NWS-style Ridge linear + pooled L2 logistic regression (chronological block CV)",
   "split": "Chronological hold-out: final 25% of cycles inside each dataset (no temporal leakage)",
   "tiers": {
